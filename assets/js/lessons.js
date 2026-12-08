@@ -118,29 +118,7 @@
     if (dots && dots.children[i]) dots.children[i].classList.add("done");
   });
 
-  document.querySelectorAll(".steps").forEach(function (box) {
-    const steps = Array.prototype.slice.call(box.querySelectorAll(".step"));
-    if (steps.length < 2) return;
-    let shown = 1;
-    steps.forEach(function (s, i) { if (i > 0) s.classList.add("hidden"); });
-    let btn = box.querySelector(".step-next");
-    if (!btn) {
-      btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "step-next";
-      box.appendChild(btn);
-    }
-    btn.textContent = "Следующий шаг";
-    btn.addEventListener("click", function () {
-      if (shown >= steps.length) return;
-      steps[shown].classList.remove("hidden");
-      shown += 1;
-      if (shown >= steps.length) {
-        btn.textContent = "Все шаги открыты";
-        btn.disabled = true;
-      }
-    });
-  });
+  /* Пошаговые примеры (.steps) запускает app.js (ESOApp.initSteps) — на любой странице сайта. */
 
   document.querySelectorAll("[data-times]").forEach(function (host) {
     const n = parseInt(host.dataset.times, 10) || 10;
@@ -191,15 +169,33 @@
     });
   });
 
+  /* Свайп листает уроки. Но не тогда, когда палец двигает то, что само листается вбок
+     (широкая таблица .table-wrap, таблица умножения .times, pre, длинная .formula, .tetrad),
+     и не в полях ввода, и не двумя пальцами (масштаб). */
+  function inSideScroller(node) {
+    let el = node && node.nodeType === 1 ? node : node && node.parentElement;
+    for (; el && el !== main && el !== document.body; el = el.parentElement) {
+      if (el.matches("input, textarea, select")) return true;
+      if (el.scrollWidth > el.clientWidth + 1) {
+        const ox = getComputedStyle(el).overflowX;
+        if (ox === "auto" || ox === "scroll") return true;
+      }
+    }
+    return false;
+  }
+
   let x0 = 0;
   let y0 = 0;
+  let skipSwipe = false;
   const main = document.getElementById("content");
   if (main) {
     main.addEventListener("touchstart", function (e) {
       x0 = e.changedTouches[0].clientX;
       y0 = e.changedTouches[0].clientY;
+      skipSwipe = e.touches.length > 1 || inSideScroller(e.target);
     }, { passive: true });
     main.addEventListener("touchend", function (e) {
+      if (skipSwipe || e.touches.length > 0) return;
       const dx = e.changedTouches[0].clientX - x0;
       const dy = e.changedTouches[0].clientY - y0;
       if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.4) return;

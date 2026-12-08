@@ -6,7 +6,9 @@
     s = s.replace(/[−–—]/g, "-");
     s = s.replace(/,/g, ".");
     s = s.replace(/²/g, "2").replace(/³/g, "3");
-    s = s.replace(/(cm²|cm2|m²|m2|mm²|km2|dm²|см²|см2|м²|м2|cm|mm|dm|km|kg|см|мм|дм|км|кг|grados|grado|euros|euro|€|%|º|°|m|g|l|м|г|л)$/i, "");
+    /* Единицы в конце ответа отбрасываем. Длинные — раньше коротких (иначе от «cm3» отрежется только «3»…);
+       «g/cm3» — раньше, чем «/» станет знаком дроби. */
+    s = s.replace(/(g\/cm3|kg\/m3|kg\/dm3|g\/ml|kg\/l|г\/см3|кг\/м3|cm2|mm2|km2|dm2|m2|см2|мм2|дм2|м2|cm3|mm3|dm3|m3|см3|мм3|дм3|м3|litros|litro|litres|litre|литров|литра|литр|ml|мл|cm|mm|dm|km|kg|см|мм|дм|км|кг|grados|grado|euros|euro|€|%|º|°|m|g|l|м|г|л)$/i, "");
     s = s.replace(/^\+/, "");
     s = s.replace(/:/g, "/");
     if (!s) return null;
@@ -107,7 +109,11 @@
       } else {
         const row = el("div", "num-row");
         const input = document.createElement("input");
-        input.inputMode = "decimal";
+        /* На iPhone у клавиатуры "decimal" нет «/» и «−»: если ответ — дробь или отрицательное число,
+           даём обычную клавиатуру (цифры и знаки — на её вкладке «123»). */
+        const answers = Array.isArray(item.answer) ? item.answer : [item.answer];
+        const needsSigns = answers.some(function (a) { return /[\/:]|^\s*[-−–]/.test(String(a)); });
+        input.inputMode = item.keyboard || (needsSigns ? "text" : "decimal");
         input.autocomplete = "off";
         input.setAttribute("aria-label", "Ответ");
         input.placeholder = "Ответ";
@@ -128,7 +134,8 @@
             if (step) art.appendChild(nextBtn());
           } else {
             st.attempts += 1;
-            feedback(art, "bad", "Пока не то. Проверь запятую, знак и не забыл ли корень.");
+            /* Своя подсказка: поле "retry" у вопроса или data-retry у теста; иначе общая фраза. */
+            feedback(art, "bad", item.retry || root.dataset.retry || "Пока не то. Проверь запятую и знак.");
             extras(art, i);
           }
         }
@@ -211,10 +218,19 @@
       return 1;
     }
 
+    /* Итоговый тест страницы «Из тетради» (data-notebook) — звёзды в "nb:<slug>". */
+    function saveNotebookStars(n) {
+      const nb = document.body.dataset.notebook;
+      if (nb && root.dataset.save === "final" && window.ESOApp && window.ESOApp.Store.setNbStars) {
+        window.ESOApp.Store.setNbStars(nb, n);
+      }
+    }
+
     function finishMaybe() {
       if (!state.every(function (s) { return s.resolved; })) return;
       if (!step) {
         root.classList.add("is-done");
+        saveNotebookStars(stars());
         root.dispatchEvent(new CustomEvent("quizdone", { bubbles: true, detail: { stars: stars(), items: items, state: state } }));
       }
     }
@@ -251,6 +267,7 @@
       } else {
         const slug = document.body.dataset.topic;
         if (slug && root.dataset.save === "final") window.ESOApp.Store.setStars(slug, nStars);
+        saveNotebookStars(nStars);
         const box = el("div", "summary");
         box.innerHTML = "<h3>" + window.ESOApp.starsHtml(nStars) + "</h3><p>С первого раза верно: " + correctFirst + " из " + items.length + ".</p><p>Три звезды — ни одной ошибки. Две — дошёл сам, с подсказками. Одна — где-то открыл решение. Это тоже учёба.</p>";
         root.appendChild(box);

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!--
+  ШАБЛОН СТРАНИЦЫ РАЗДЕЛА «ИЗ ТЕТРАДИ» — clase/<slug>.html
+  ===========================================================
+  Правила проекта (обозначения, термины, контракт страницы, проверки, запрет на фото) — в CLAUDE.md в корне
+  репозитория.
+
+  Как пользоваться:
+  1. Скопируй файл в clase/<slug>.html (slug — латиница, цифры и дефисы, например fracciones-suma).
+  2. Замени пример про дроби своей темой. Порядок секций и их id НЕ меняй.
+  3. Удали все HTML-комментарии с правилами (этот блок тоже) или оставь короткие — на вид страницы они не влияют.
+  4. Запись в реестр assets/js/notebook.js добавляет этап сборки; страница должна работать и без неё
+     (заголовок в верхней панели тогда берётся из <h1>, подзаголовок — из .clase-es).
+  5. Проверка: node tools/check-site.mjs --pages clase/<slug>.html
+
+  Главное правило раздела: объясняем ТЕМУ, которую проходили в школе. Ошибки в тетради ничего не «оценивают» —
+  это только подсказка, что было непонятно; такие места превращаются в «Ловушки» и в пояснения, без упрёков.
+
+  Текст:
+  - Язык страницы — русский, коротко и просто: ученик 2º ESO сильно отстал. Одна мысль — одно предложение.
+  - Обращаемся на «ты». Без канцелярита и без «очевидно», «легко видеть».
+  - Запись как в испанской школе: умножение «·», деление «:», десятичная запятая (1,5),
+    точка отделяет тысячи (42.875 = 42875). Если это может запутать — объясни прямо в тексте.
+  - Термин при первом упоминании: <b class="term">русский <i>español / valencià</i></b>.
+    Если в тетради слово только на одном языке — всё равно дай оба, если знаешь точно; иначе только известное.
+  - Никаких фотографий тетради (и вырезок из них). Только набранный текст, свои SVG-рисунки.
+  - Все ссылки относительные: ../temas/<slug>.html#leccion-N (N — существующий номер урока), ../glosario.html.
+
+  Компоненты (стили уже есть в assets/css/styles.css):
+  - Дробь в тексте: <span class="frac"><span class="n">3</span><span class="d">4</span></span>
+  - ОБЯЗАТЕЛЬНО: выражение с дробями не должно рваться по строкам. На телефоне перенос может встать
+    между дробью и знаком («2/3 ⏎ + 1/4», «1/4 ⏎ :», «4/6 − ⏎ 3/6»), и пример читается как два разных.
+    Поэтому каждое выражение с дробью оборачиваем в <span class="nw">…</span>:
+      короткое (≈16 знаков) — целиком: <span class="nw">2/3 + 1/4 = 11/12</span>;
+      длинная цепочка — звеньями по «=», перенос только перед «=»:
+        <span class="nw">1/6 + 5/9 = 3/18 + 10/18</span> <span class="nw">= 13/18</span>;
+      знак препинания или кавычка вплотную к дроби — внутрь того же .nw: <span class="nw">«1/3</span> от 51.000»,
+        <span class="nw">… = 3/12.</span>
+    (здесь 2/3 и т. п. — сокращённо; на странице это span.frac). Расставить .nw автоматически:
+    node tools/nw-math.mjs clase/<slug>.html; check-site находит оставшиеся разрывы (ошибка «дробь и знак на разных строках»).
+  - Формула крупно: <div class="formula">…</div>
+  - Заметки: <div class="note idea|life|watch"><b>Заголовок</b>текст</div>
+      Заголовок — ПЕРВЫЙ элемент заметки (он один встаёт отдельной строкой); термины <b class="term"> внутри — в строке.
+      idea — главная мысль, life — пример из жизни, watch — осторожно, частая путаница.
+  - Запись «как в тетради»: <div class="tetrad"><span class="tag">Как записано в тетради</span><p>…</p></div>
+  - Пошаговый пример: <div class="steps"><div class="step"><span class="tag">Шаг 1</span><p>…</p></div>…</div>
+      кнопка «Следующий шаг» появится сама, первый шаг виден сразу.
+  - Картинка: <figure class="figure"><svg viewBox="…" role="img" aria-label="…">…</svg><figcaption>…</figcaption></figure>
+      Цвета в SVG — только currentColor и CSS-переменные (var(--ink), var(--accent), var(--muted), var(--card)),
+      чтобы рисунок работал в тёмной теме. Полупрозрачные заливки долей — классами class="fill-light"
+      (светлая: «осталось»), "fill-mid", "fill-strong" (яркая: «выбрано»): в тёмной теме они сами становятся
+      плотнее, а fill-opacity="0.18" там почти сливается с пустой клеткой. Подпись поверх линий — на
+      подложке <rect fill="var(--card)"> под текстом; от рамки до текста — не меньше 8 единиц. Шрифт в SVG — не меньше 19–20 единиц при viewBox шириной 360:
+      на телефоне 360 px рисунок занимает ~310 px, это ~16–17 px на экране. Если viewBox шире, шрифт
+      пропорционально крупнее (check-site считает реальный размер и ругается, если подпись мельче 16 px).
+  - Видео: <div class="yt" data-yt="ID_11_символов" data-start="секунды" data-end="секунды или пусто"
+           data-title="…" data-channel="…" data-dur="м:сс"></div>
+      и сразу за ним <p class="yt-why">зачем смотреть и что именно там объясняют</p>.
+      Только реальные видео на русском, проверенные по названию и каналу (check-site проверяет, что ID существует).
+  - Словарик: <div class="table-wrap"><table class="vocab">… 3 колонки: Русский | Español | Valencià …</table></div>
+  - Ловушка: <div class="trap"><p class="wrong"><span class="lbl">Так неправильно</span>…</p>
+                               <p class="right"><span class="lbl">Так правильно</span>…</p></div>
+  - Тест: <div class="check" data-save="final"><h3>…</h3><script type="application/json">[ … ]</script></div>
+      {"type":"choice","q":"…","options":["…","…"],"answer":ИНДЕКС_С_НУЛЯ,"hint":"…","solution":"…"}
+      {"type":"number","q":"…","answer":"13/18" | "0,25" | ["3/2","1,5"],"tolerance":0.01,"hint":"…","solution":"…"}
+      {"type":"tf","q":"…","answer":true,"hint":"…","solution":"…"}
+      Числовой ответ проверяется гибко: 0,5 = 0.5 = 1/2, единицы в конце (cm, €, %) отбрасываются.
+      На неверный числовой ответ пишется «Пока не то. Проверь запятую и знак.» Свою подсказку можно задать
+      полем "retry" у вопроса или data-retry="…" у всего теста (например, «…и не забыл ли корень» в теме о корнях).
+      В solution обязательно повтори верный ответ (вариант или число): check-site сверяет это эвристикой.
+      Внутри JSON — только обычный текст (без HTML), кавычки внутри строк экранируй \".
+  - Связанные уроки: <div class="related"><a href="../temas/…#leccion-N"><b>Тема · урок N</b><span>что там</span></a></div>
+      Другие страницы этой же школьной темы сюда не ставь: notebook-page.js добавит их сам из реестра.
+  - Помощники вместо inline-стилей:
+      <span class="nw">…</span> — не переносить внутри (выражение с дробями, см. правило выше; «51 : 3»);
+      <span class="pi">π</span> — π шрифтом с засечками (в Avenir Next она похожа на русскую «п»);
+      <span class="boxed">20</span> — ответ в рамке, как в тетради; <p class="gap"> в .tetrad — отступ между группами;
+      class="arc-digit" — маленький SVG внутри строки текста.
+  - Рисунки на планшете сами ограничены 480 px (styles.css); свой max-width ставь, только если нужно ещё уже.
+  - Тест: если ответ — дробь или отрицательное число, поле само откроет обычную клавиатуру (не цифровую).
+      Единицы в ответе (cm³, l, g/cm³ …) отбрасываются. «8.000» тест читает как 8: просим писать без точки.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<!-- <title>: «Название темы · Из тетради» -->
+<title>Сложение и вычитание дробей · Из тетради</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<!-- data-notebook = slug страницы = имя файла без .html = slug в реестре -->
+<body data-page="clase" data-notebook="fracciones-suma">
+<main id="content" class="wrap clase">
+
+<!-- ШАПКА: kicker со школьной темой, h1, ES / VAL, дата урока, «что ты узнаешь».
+     Дата — как в тетради; если прочитана неуверенно, ставь «≈». -->
+<header class="clase-head">
+  <p class="kicker">Из тетради · Tema 3 · Fracciones / Fraccions</p>
+  <h1>Сложение и вычитание дробей</h1>
+  <p class="clase-es"><span lang="es">Suma y resta de fracciones</span> / <span lang="ca">Suma i resta de fraccions</span></p>
+  <p class="clase-meta"><span>Урок: ≈ 16 октября</span><span>15 минут</span></p>
+  <div class="clase-learn">
+    <b>Что ты узнаешь</b>
+    <ul>
+      <li>почему нельзя просто сложить числители и знаменатели;</li>
+      <li>как привести дроби к общему знаменателю через m.c.m.;</li>
+      <li>как решать такие задания, как в тетради, шаг за шагом.</li>
+    </ul>
+  </div>
+</header>
+<!-- Оглавление-чипы вставляется само после шапки: из section[id] > h2. Короткую подпись чипа можно задать data-toc="…" у section. -->
+
+<!-- 1. ЧТО БЫЛО НА УРОКЕ: пересказ по тетради. Что писали на доске, какие правила и примеры. Своими словами + набранная запись. -->
+<section id="urok">
+  <h2>Что было на уроке</h2>
+  <p>На уроке складывали и вычитали дроби с <b>разными</b> знаменателями. Сначала учитель напомнил, как найти m.c.m. — наименьшее общее кратное. Потом его использовали как общий знаменатель.</p>
+  <div class="tetrad">
+    <span class="tag">Как записано в тетради</span>
+    <p>Suma y resta de fracciones con distinto denominador:</p>
+    <p>1) m.c.m. de los denominadores</p>
+    <p>2) fracciones equivalentes</p>
+    <p>3) sumamos los numeradores</p>
+    <p><span class="nw"><span class="frac"><span class="n">1</span><span class="d">2</span></span> + <span class="frac"><span class="n">1</span><span class="d">3</span></span> = <span class="frac"><span class="n">3</span><span class="d">6</span></span> + <span class="frac"><span class="n">2</span><span class="d">6</span></span></span> <span class="nw">= <span class="frac"><span class="n">5</span><span class="d">6</span></span></span></p>
+  </div>
+  <p>Ниже то же самое — по-русски и с самого начала.</p>
+</section>
+
+<!-- 2. ОБЪЯСНЯЕМ С НУЛЯ: смысл, картинка, правило. Термины в формате «русский — español / valencià». -->
+<section id="obyasnyaem">
+  <h2>Объясняем с нуля</h2>
+  <p>Дробь показывает, на сколько равных частей разрезали целое и сколько частей взяли. Нижнее число — <b class="term">знаменатель <i>denominador / denominador</i></b>: на сколько частей резали. Верхнее — <b class="term">числитель <i>numerador / numerador</i></b>: сколько частей взяли.</p>
+  <p>Складывать можно только одинаковые части. Половинка и треть пиццы — куски разного размера. Чтобы их сложить, режем обе пиццы на одинаковые куски — на шестые доли.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 200" role="img" aria-label="Половина и треть — это три шестых и две шестых, вместе пять шестых">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="70" y="14" width="270" height="40" rx="6"/>
+        <rect x="70" y="80" width="270" height="40" rx="6"/>
+        <rect x="70" y="146" width="270" height="40" rx="6"/>
+      </g>
+      <rect x="71" y="15" width="134" height="38" fill="var(--accent)" fill-opacity="0.35"/>
+      <rect x="71" y="81" width="89" height="38" fill="var(--accent)" fill-opacity="0.35"/>
+      <rect x="71" y="147" width="224" height="38" fill="var(--accent)" fill-opacity="0.35"/>
+      <g stroke="currentColor" stroke-width="2">
+        <path d="M205 14 V54"/>
+        <path d="M160 80 V120 M250 80 V120"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1" stroke-dasharray="4 4">
+        <path d="M115 146 V186 M160 146 V186 M205 146 V186 M250 146 V186 M295 146 V186"/>
+      </g>
+      <g fill="currentColor" font-size="20" font-weight="700">
+        <text x="12" y="41">1/2</text>
+        <text x="12" y="107">1/3</text>
+        <text x="12" y="173">5/6</text>
+      </g>
+    </svg>
+    <figcaption>Половина — это 3 шестых, треть — 2 шестых. Вместе 5 шестых.</figcaption>
+  </figure>
+  <p>Одинаковый размер кусков дают общий знаменатель. Удобнее всего брать <b class="term">наименьшее общее кратное <i>mínimo común múltiplo, m.c.m. / mínim comú múltiple</i></b> знаменателей.</p>
+  <div class="formula"><span class="nw"><span class="frac"><span class="n">a</span><span class="d">b</span></span> + <span class="frac"><span class="n">c</span><span class="d">b</span></span> = <span class="frac"><span class="n">a + c</span><span class="d">b</span></span></span></div>
+  <div class="note idea"><b>Главное</b>Знаменатели не складывают. Сначала делаем их одинаковыми, потом складываем только числители.</div>
+  <div class="note life"><b>Из жизни</b>Полчаса и четверть часа — это 30 и 15 минут, вместе 45 минут, то есть <span class="frac"><span class="n">3</span><span class="d">4</span></span> часа. Минуты здесь и есть общий «знаменатель».</div>
+  <div class="note watch"><b>Осторожно с записью</b>В испанской тетради деление пишут двоеточием: 6 : 2 = 3. Это то же деление, что и черта дроби.</div>
+</section>
+
+<!-- 3. РЕШАЕМ ТАКИЕ ЗАДАНИЯ: 2–3 примера как в тетради, каждый — .steps. Числа можно взять из тетради или похожие. -->
+<section id="zadaniya">
+  <h2>Решаем такие задания</h2>
+  <p>Попробуй решить сам, а потом открывай шаги по одному.</p>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>Посчитай <span class="nw"><span class="frac"><span class="n">2</span><span class="d">3</span></span> + <span class="frac"><span class="n">1</span><span class="d">4</span></span>.</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p>Знаменатели 3 и 4. m.c.m. (3, 4) = 12.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p>12 : 3 = 4, поэтому <span class="nw"><span class="frac"><span class="n">2</span><span class="d">3</span></span> = <span class="frac"><span class="n">2 · 4</span><span class="d">3 · 4</span></span> = <span class="frac"><span class="n">8</span><span class="d">12</span></span>.</span> 12 : 4 = 3, поэтому <span class="nw"><span class="frac"><span class="n">1</span><span class="d">4</span></span> = <span class="frac"><span class="n">3</span><span class="d">12</span></span>.</span></p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw"><span class="frac"><span class="n">8</span><span class="d">12</span></span> + <span class="frac"><span class="n">3</span><span class="d">12</span></span> = <span class="frac"><span class="n">11</span><span class="d">12</span></span>.</span> Сократить нельзя.</p></div>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>Посчитай <span class="nw"><span class="frac"><span class="n">5</span><span class="d">6</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span>.</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p>m.c.m. (6, 4) = 12. Не 24: 12 уже делится и на 6, и на 4.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><span class="nw"><span class="frac"><span class="n">5</span><span class="d">6</span></span> = <span class="frac"><span class="n">10</span><span class="d">12</span></span>,</span> <span class="nw"><span class="frac"><span class="n">1</span><span class="d">4</span></span> = <span class="frac"><span class="n">3</span><span class="d">12</span></span>.</span></p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw"><span class="frac"><span class="n">10</span><span class="d">12</span></span> − <span class="frac"><span class="n">3</span><span class="d">12</span></span> = <span class="frac"><span class="n">7</span><span class="d">12</span></span>.</span></p></div>
+  </div>
+</section>
+
+<!-- 4. ВИДЕО НА РУССКОМ: 1–2 коротких видео. data-start/data-end — нужный кусок в секундах (data-end можно оставить пустым).
+     data-yt — настоящий ID из адреса youtube.com/watch?v=ID (11 символов). XXXXXXXXXXX ниже — заглушка шаблона, её обязательно заменить.
+     Если подходящего видео нет — удали .yt и .yt-why и напиши одной фразой, что видео пока нет (секцию не удаляй). -->
+<section id="video">
+  <h2>Видео на русском</h2>
+  <div class="yt" data-yt="XXXXXXXXXXX" data-start="35" data-end="290" data-title="Сложение дробей с разными знаменателями" data-channel="Название канала" data-dur="8:15"></div>
+  <p class="yt-why">Посмотри кусок с 0:35 до 4:50: там на пицце показывают, почему знаменатели не складывают, и разбирают два примера с общим знаменателем.</p>
+</section>
+
+<!-- 5. СЛОВАРИК ТЕМЫ: 5–12 слов, которые встречаются в тетради по этой теме. Русский | Español | Valencià. -->
+<section id="slovar">
+  <h2>Словарик темы</h2>
+  <div class="table-wrap">
+    <table class="vocab">
+      <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
+      <tbody>
+        <tr><td>дробь</td><td lang="es">fracción</td><td lang="ca">fracció</td></tr>
+        <tr><td>числитель</td><td lang="es">numerador</td><td lang="ca">numerador</td></tr>
+        <tr><td>знаменатель</td><td lang="es">denominador</td><td lang="ca">denominador</td></tr>
+        <tr><td>общий знаменатель</td><td lang="es">denominador común</td><td lang="ca">denominador comú</td></tr>
+        <tr><td>наименьшее общее кратное</td><td lang="es">mínimo común múltiplo (m.c.m.)</td><td lang="ca">mínim comú múltiple (m.c.m.)</td></tr>
+        <tr><td>равные дроби</td><td lang="es">fracciones equivalentes</td><td lang="ca">fraccions equivalents</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. ЛОВУШКИ: 2–4 типичные путаницы этой темы. Если в тетради видно, что что-то не получалось, —
+     опиши это как общую ловушку («часто делают так…»), без упрёков и без «в тетради ошибка». -->
+<section id="lovushki">
+  <h2>Ловушки</h2>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw"><span class="frac"><span class="n">1</span><span class="d">2</span></span> + <span class="frac"><span class="n">1</span><span class="d">3</span></span> = <span class="frac"><span class="n">2</span><span class="d">5</span></span></span> — сложили и числители, и знаменатели.</p>
+    <p class="right"><span class="lbl">Так правильно</span><span class="nw"><span class="frac"><span class="n">3</span><span class="d">6</span></span> + <span class="frac"><span class="n">2</span><span class="d">6</span></span> = <span class="frac"><span class="n">5</span><span class="d">6</span></span></span> — сначала общий знаменатель, потом только числители.</p>
+  </div>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Знаменатель поменяли, а числитель оставили: <span class="nw"><span class="frac"><span class="n">1</span><span class="d">4</span></span> = <span class="frac"><span class="n">1</span><span class="d">12</span></span>.</span></p>
+    <p class="right"><span class="lbl">Так правильно</span>Умножаем на одно и то же число и верх, и низ: <span class="nw"><span class="frac"><span class="n">1 · 3</span><span class="d">4 · 3</span></span> = <span class="frac"><span class="n">3</span><span class="d">12</span></span>.</span></p>
+  </div>
+</section>
+
+<!-- 7. ПРОВЕРЬ СЕБЯ: 4–8 вопросов разных типов по теме урока, от простого к сложному. data-save="final" обязателен:
+     звёзды сохраняются в прогресс страницы. hint — подсказка без ответа, solution — полное решение. -->
+<section id="proverka">
+  <h2>Проверь себя</h2>
+  <div class="check" data-save="final">
+    <h3>Три вопроса по теме</h3>
+    <script type="application/json">
+[
+  {"type":"choice","q":"Какой общий знаменатель удобнее всего взять для 1/6 и 1/4?","options":["10","12","24","4"],"answer":1,"hint":"Нужно наименьшее число, которое делится и на 6, и на 4.","solution":"m.c.m. (6, 4) = 12. 24 тоже подходит, но числа будут больше."},
+  {"type":"number","q":"Посчитай 1/2 + 1/3. Ответ запиши дробью.","answer":"5/6","hint":"Общий знаменатель 6: 1/2 = 3/6, 1/3 = 2/6.","solution":"3/6 + 2/6 = 5/6."},
+  {"type":"tf","q":"При сложении дробей знаменатели тоже складывают.","answer":false,"hint":"Вспомни пиццу: куски должны быть одинаковыми.","solution":"Неверно. Знаменатель показывает размер куска. Складывают только числители, когда знаменатели уже одинаковые."}
+]
+    </script>
+  </div>
+</section>
+
+<!-- 8. СВЯЗАННЫЕ УРОКИ: 2–4 урока основного курса (temas/). Номер урока N — порядковый номер section.lesson в файле темы.
+     Ниже автоматически появятся другие страницы этой же школьной темы (из реестра). -->
+<section id="svyaz">
+  <h2>Связанные уроки</h2>
+  <div class="related">
+    <a href="../temas/fracciones.html#leccion-5"><b>Дроби · урок 5</b><span>Сложение и вычитание с одним знаменателем</span></a>
+    <a href="../temas/fracciones.html#leccion-6"><b>Дроби · урок 6</b><span>Разные знаменатели</span></a>
+    <a href="../temas/divisibilidad.html#leccion-6"><b>Делимость · урок 6</b><span>Наименьшее общее кратное, m.c.m.</span></a>
+  </div>
+</section>
+
+<!-- ДЛЯ РОДИТЕЛЕЙ: что проходили, какие слова звучат на уроке (es / val), как проверить понимание за 5 минут дома. -->
+<details class="parents">
+  <summary>Для родителей</summary>
+  <p>На уроке складывали дроби с разными знаменателями. Слова: fracción, numerador, denominador, mínimo común múltiplo (m.c.m.). По-валенсийски: fracció, numerador, denominador, mínim comú múltiple.</p>
+  <p>Проверка за пять минут: попросите сложить половину и четверть и объяснить на круге, почему получилось три четверти, а не две шестых.</p>
+</details>
+
+</main>
+<!-- Порядок скриптов важен. notebook-page.js подключается только на страницах clase/. -->
+<script src="../assets/js/topics.js"></script>
+<script src="../assets/js/notebook.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/notebook-page.js"></script>
+</body>
+</html>

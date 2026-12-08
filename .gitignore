@@ -1,1 +1,6 @@
 .DS_Store
+fotos/
+tools/node_modules/
+tools/shots/
+tools/report*.json
+tools/crop

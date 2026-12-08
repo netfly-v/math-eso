@@ -1,5 +1,5 @@
 window.ESO = {
-  current: "pitagoras",
+  current: "algebra",
   blocks: [
     { id: "fundamento", title: "Фундамент", es: "La base", blurb: "Это из начальной школы. На этом держится всё остальное." },
     { id: "numeros", title: "Числа", es: "Números", val: "Nombres", blurb: "Как считают в 1º ESO и повторяют в начале 2º." },
@@ -24,7 +24,7 @@ window.ESO = {
     { slug: "angulos", block: "geometria", course: "ESO 1", lessons: 7, title: "Прямые и углы", es: "Rectas y ángulos", val: "Rectes i angles", blurb: "Прямой, острый, тупой и сумма углов треугольника." },
     { slug: "triangulos", block: "geometria", course: "ESO 1", lessons: 7, title: "Треугольники и фигуры", es: "Triángulos y polígonos", val: "Triangles i polígons", blurb: "Виды треугольников, катеты, гипотенуза и окружность." },
     { slug: "areas", block: "geometria", course: "ESO 1", lessons: 7, title: "Периметры и площади", es: "Perímetros y áreas", val: "Perímetres i àrees", blurb: "Прямоугольник, треугольник, трапеция и круг." },
-    { slug: "pitagoras", block: "geometria", course: "ESO 2", lessons: 9, title: "Теорема Пифагора", es: "Teorema de Pitágoras", val: "Teorema de Pitàgores", blurb: "Прямоугольный треугольник: a² + b² = c². Тема этой недели." },
+    { slug: "pitagoras", block: "geometria", course: "ESO 2", lessons: 9, title: "Теорема Пифагора", es: "Teorema de Pitágoras", val: "Teorema de Pitàgores", blurb: "Прямоугольный треугольник: a² + b² = c²." },
     { slug: "semejanza", block: "geometria", course: "ESO 2", lessons: 7, title: "Подобие и Фалес", es: "Semejanza y Tales", val: "Semblança i Tales", blurb: "Одинаковая форма, разный размер и параллельные прямые." },
     { slug: "volumen", block: "geometria", course: "ESO 2", lessons: 7, title: "Тела и объёмы", es: "Cuerpos y volúmenes", val: "Cossos i volums", blurb: "Куб, призма, цилиндр, пирамида, конус и шар." },
     { slug: "funciones", block: "datos", course: "ESO 1", lessons: 6, title: "Координаты и графики", es: "Coordenadas y gráficas", val: "Coordenades i gràfiques", blurb: "Оси, точки и как читать график из жизни." },
