@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Язык алгебры: буквы вместо чисел · Из тетради</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="clase" data-notebook="lenguaje-algebraico">
+<main id="content" class="wrap clase">
+
+<header class="clase-head">
+  <p class="kicker">Из тетради · Tema 4 · Álgebra / Àlgebra</p>
+  <h1>Язык алгебры: буквы вместо чисел</h1>
+  <p class="clase-es"><span lang="es">Lenguaje algebraico</span> / <span lang="ca">Llenguatge algebraic</span></p>
+  <p class="clase-meta"><span>Урок: ≈ 1 декабря</span><span>20 минут</span></p>
+  <div class="clase-learn">
+    <b>Что ты узнаешь</b>
+    <ul>
+      <li>что буква в математике — это обычное число, которое пока не назвали;</li>
+      <li>как читать записи 2<var>b</var>, <var>n</var>&nbsp;+&nbsp;7 и 6<var>x</var>&nbsp;+&nbsp;20 и как сказать их словами по-испански и по-валенсийски;</li>
+      <li>как превратить фразу <span lang="es">«el doble de un número más 7»</span> в короткую запись с буквой и зачем это вообще нужно.</li>
+    </ul>
+  </div>
+</header>
+
+<section id="urok">
+  <h2>Что было на уроке</h2>
+  <p>В декабре в классе началась новая тема. В тетради она подписана так: <span lang="es">«Tema 4. Álgebra»</span>. Это четвёртая тема года — алгебра.</p>
+  <p>Первый урок был про язык. Не про испанский и не про валенсийский, а про язык самой математики. На нём можно коротко записать то, что словами говорить долго.</p>
+  <p>На уроке было четыре дела:</p>
+  <ol>
+    <li><b lang="es">Lectura</b> — «чтение». В классе читали вводный текст о том, что такое алгебра. Сам текст в тетрадь не переписывали.</li>
+    <li><b>Вопросы к тексту.</b> В чём состоит этот язык? Какая от него польза? (В тетради это пункты a) и c); пункта b) там нет.)</li>
+    <li><b>Таблица.</b> Слева — запись с буквой. Справа надо написать её словами.</li>
+    <li><b>«Соедини стрелками».</b> Слева — фраза, справа — действие. Нужно провести стрелку от фразы к её действию.</li>
+  </ol>
+  <div class="tetrad">
+    <span class="tag">Как записано в тетради</span>
+    <p lang="es">¡Matemática!</p>
+    <p lang="es">Tema 4. Álgebra</p>
+    <p lang="es">1. Lectura</p>
+    <p lang="es">2. a) ¿En qué consiste este lenguaje?</p>
+    <p><span lang="es">c) ¿Qué utilidad tiene?</span> (по-валенсийски: <span lang="ca">Quina utilitat té?</span>)</p>
+    <p>Таблица (две колонки):</p>
+    <p>2<var>b</var> — <span lang="es">el doble de <var>b</var></span></p>
+    <p><span class="frac"><span class="n">2<var>d</var></span><span class="d">3</span></span> — …</p>
+    <p><var>n</var>&nbsp;+&nbsp;7 — …</p>
+    <p><var>h</var>&nbsp;−&nbsp;2 — …</p>
+    <p>6<var>x</var>&nbsp;+&nbsp;20 — …</p>
+  </div>
+  <p>В четвёртой строке буква похожа и на <var>h</var>, и на <var>n</var>. Это не важно: читается одинаково — <span lang="es">«un número menos 2»</span>. Ниже мы пишем <var>n</var>&nbsp;−&nbsp;2.</p>
+  <p>В таблице заполнена первая строка. Остальные четыре мы заполним вместе в разделе <a href="#zadaniya">«Решаем такие задания»</a>.</p>
+  <p>Задание со стрелками в тетради только начато. Первая стрелка идёт от первой фразы к действию «mult&nbsp;·&nbsp;2», то есть «умножить на 2». Значит, по смыслу это фраза <span lang="es">«el doble de…»</span>. Остальные пары мы подобрали такие же по смыслу — ты найдёшь их в <a href="#zadanie-4">задании 4</a>.</p>
+  <p>Ниже всё то же самое — по-русски, медленно и с самого начала.</p>
+</section>
+
+<section id="obyasnyaem">
+  <h2>Объясняем с нуля</h2>
+
+  <h3 id="blok-1">1. Буква — это число в закрытой коробке</h3>
+  <p>На столе стоит закрытая коробка с конфетами. Сколько в ней конфет? Ты не знаешь. Может быть, 5. Может быть, 12. Может быть, 30. Но какое-то число там точно есть.</p>
+  <p>Как записать число, которое ты пока не знаешь? В математике придумали простую вещь: вместо числа пишут букву. Например, <var>n</var>.</p>
+  <p>«В коробке <var>n</var> конфет» значит: «в коробке сколько-то конфет, точное число пока не назвали».</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 206" role="img" aria-label="Закрытая коробка с буквой n: в ней может быть 5, 12 или 30 конфет">
+      <defs><marker id="la-ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs>
+      <text x="85" y="34" font-size="20" text-anchor="middle" fill="var(--muted)">сколько конфет?</text>
+      <text x="274" y="34" font-size="20" text-anchor="middle" fill="var(--muted)">может быть:</text>
+      <rect x="30" y="92" width="110" height="80" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <rect x="24" y="70" width="122" height="22" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <text x="85" y="150" font-size="52" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)">n</text>
+      <g fill="var(--card)" stroke="currentColor" stroke-width="2">
+        <rect x="200" y="52" width="148" height="40" rx="12"/>
+        <rect x="200" y="102" width="148" height="40" rx="12"/>
+        <rect x="200" y="152" width="148" height="40" rx="12"/>
+      </g>
+      <g font-size="20" font-weight="600" text-anchor="middle" fill="currentColor">
+        <text x="274" y="79">5 конфет</text>
+        <text x="274" y="129">12 конфет</text>
+        <text x="274" y="179">30 конфет</text>
+      </g>
+      <g fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#la-ar1)">
+        <path d="M144 128L195 75"/>
+        <path d="M144 128L195 122"/>
+        <path d="M144 132L195 169"/>
+      </g>
+    </svg>
+    <figcaption>Буква <var>n</var> — это число конфет в закрытой коробке. Число есть, просто его пока не видно.</figcaption>
+  </figure>
+  <p>Запомни главное: буква — это не что-то новое и страшное. Это обычное число. Просто оно пока «под крышкой».</p>
+  <p>Теперь на крышку положили ещё 7 конфет. Сколько конфет всего? Те, что в коробке, и ещё 7:</p>
+  <div class="formula"><var>n</var>&nbsp;+&nbsp;7</div>
+  <p>А если из коробки взяли 2 конфеты? Было <var>n</var>, стало на 2 меньше:</p>
+  <div class="formula"><var>n</var>&nbsp;−&nbsp;2</div>
+  <figure class="figure">
+    <svg viewBox="0 0 360 206" role="img" aria-label="Коробка и ещё семь конфет — n плюс 7. Из коробки взяли две конфеты — n минус 2">
+      <defs><marker id="la-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs>
+      <g fill="var(--card)" stroke="currentColor" stroke-width="2.5">
+        <rect x="14" y="36" width="72" height="46"/>
+        <rect x="10" y="22" width="80" height="14" rx="3"/>
+        <rect x="14" y="134" width="72" height="46"/>
+        <rect x="10" y="120" width="80" height="14" rx="3"/>
+      </g>
+      <g font-size="34" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)">
+        <text x="50" y="71">n</text>
+        <text x="50" y="169">n</text>
+      </g>
+      <g font-size="32" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="110" y="69">+</text>
+        <text x="110" y="168">−</text>
+      </g>
+      <g fill="var(--accent)" fill-opacity="0.45" stroke="currentColor" stroke-width="1.5">
+        <circle cx="140" cy="58" r="11"/><circle cx="168" cy="58" r="11"/><circle cx="196" cy="58" r="11"/><circle cx="224" cy="58" r="11"/><circle cx="252" cy="58" r="11"/><circle cx="280" cy="58" r="11"/><circle cx="308" cy="58" r="11"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3">
+        <circle cx="148" cy="157" r="11"/><circle cx="176" cy="157" r="11"/>
+      </g>
+      <path d="M88 126Q120 96 150 140" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#la-ar2)"/>
+      <text x="224" y="106" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor"><tspan font-style="italic">n</tspan> + 7</text>
+      <text x="344" y="166" font-size="24" font-weight="700" text-anchor="end" fill="currentColor"><tspan font-style="italic">n</tspan> − 2</text>
+    </svg>
+    <figcaption>Коробку так и не открыли. А сколько конфет стало — уже записали.</figcaption>
+  </figure>
+  <p>Заметь, что произошло. Мы не знаем, сколько конфет в коробке. Но мы уже записали, сколько их стало. В этом и весь фокус.</p>
+  <p>Теперь три новых слова. Два из них есть в твоей тетради, а третье понадобится в каждом задании этой темы.</p>
+  <ul>
+    <li><b class="term">Алгебра <i>álgebra / àlgebra</i></b> — часть математики, где неизвестные или любые числа обозначают буквами.</li>
+    <li><b class="term">Алгебраическое выражение <i>expresión algebraica / expressió algebraica</i></b> — запись, в которой есть числа, буквы и знаки действий. Знаки действий — это «+», «−», «·» и «:». Примеры выражений: <var>n</var>&nbsp;+&nbsp;7, <var>n</var>&nbsp;−&nbsp;2, 2<var>b</var>. Запись 2<var>b</var> — это короткое 2&nbsp;·&nbsp;<var>b</var>; о ней — в <a href="#blok-3">пункте 3</a>.</li>
+    <li><b class="term">Алгебраический язык <i>lenguaje algebraico / llenguatge algebraic</i></b> — сам способ так писать: буквами, числами и знаками вместо длинных фраз.</li>
+  </ul>
+  <p>Какую букву брать? Любую. Часто берут <var>n</var> — с неё начинается слово <span lang="es">«número»</span> (число). Часто берут <var>x</var>. В твоей таблице есть ещё <var>b</var> и <var>d</var>. Буква — это просто имя для числа. Как имя для коробки.</p>
+  <div class="note watch"><b>Буква любая, но в одном примере — одна и та же</b>Если в выражении стоит <var>b</var>, то и словами говорим про <var>b</var>: 2<var>b</var> — это <span lang="es">«el doble de <var>b</var>»</span>. Нельзя по дороге превратить <var>b</var> в <var>d</var>. Это как взять одну коробку, а рассказывать про другую. И пиши буквы чётко: <var>b</var> и <var>d</var>, <var>n</var> и <var>h</var> очень похожи, а значат разное.</div>
+
+  <h3 id="blok-2">2. Зачем это нужно: одна запись на все случаи</h3>
+  <p>Шестеро друзей идут в кино. Сколько стоит билет, они ещё не знают: кассу пока не видно. Зато они точно купят одно большое ведро попкорна на всех. Оно стоит 20&nbsp;€. Сколько денег нужно взять?</p>
+  <p>Назовём цену одного билета буквой <var>x</var>. Билетов шесть. Шесть билетов — это 6 раз по <var>x</var>. И ещё 20&nbsp;€ за попкорн. Всего:</p>
+  <div class="formula">6&nbsp;·&nbsp;<var>x</var>&nbsp;+&nbsp;20</div>
+  <figure class="figure">
+    <svg viewBox="0 0 360 228" role="img" aria-label="Шесть билетов по x евро и ведро попкорна за 20 евро">
+      <g fill="var(--card)" stroke="currentColor" stroke-width="2">
+        <rect x="33" y="14" width="44" height="60" rx="6"/>
+        <rect x="83" y="14" width="44" height="60" rx="6"/>
+        <rect x="133" y="14" width="44" height="60" rx="6"/>
+        <rect x="183" y="14" width="44" height="60" rx="6"/>
+        <rect x="233" y="14" width="44" height="60" rx="6"/>
+        <rect x="283" y="14" width="44" height="60" rx="6"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3">
+        <path d="M37 28H73M87 28H123M137 28H173M187 28H223M237 28H273M287 28H323"/>
+      </g>
+      <g font-size="28" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)">
+        <text x="55" y="62">x</text><text x="105" y="62">x</text><text x="155" y="62">x</text><text x="205" y="62">x</text><text x="255" y="62">x</text><text x="305" y="62">x</text>
+      </g>
+      <path d="M35 82Q35 92 50 92H165Q180 92 180 102Q180 92 195 92H310Q325 92 325 82" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="180" y="128" font-size="20" text-anchor="middle" fill="currentColor">6 билетов: 6 · <tspan font-style="italic">x</tspan></text>
+      <text x="112" y="206" font-size="32" font-weight="700" text-anchor="middle" fill="currentColor">+</text>
+      <g fill="var(--card)" stroke="currentColor" stroke-width="1.5">
+        <circle cx="144" cy="164" r="9"/><circle cx="158" cy="156" r="9"/><circle cx="173" cy="159" r="9"/><circle cx="186" cy="164" r="9"/><circle cx="165" cy="166" r="9"/>
+      </g>
+      <path d="M134 168H194L186 216H142Z" fill="var(--card)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M155 169L157 215M173 169L171 215" stroke="var(--accent)" stroke-width="4"/>
+      <text x="206" y="202" font-size="26" font-weight="700" fill="currentColor">20 €</text>
+    </svg>
+    <figcaption>Шесть билетов по <var>x</var> евро и попкорн за 20&nbsp;€. Всего 6&nbsp;·&nbsp;<var>x</var>&nbsp;+&nbsp;20.</figcaption>
+  </figure>
+  <p>И вот друзья подошли к кассе. Билет стоит 5&nbsp;€. Теперь ставим число 5 на место буквы <var>x</var> и считаем:</p>
+  <p>6&nbsp;·&nbsp;5&nbsp;+&nbsp;20&nbsp;=&nbsp;30&nbsp;+&nbsp;20&nbsp;=&nbsp;50. Нужно 50&nbsp;€.</p>
+  <p>А в другом кинотеатре билет стоит 7&nbsp;€. Запись та же, число другое: 6&nbsp;·&nbsp;7&nbsp;+&nbsp;20&nbsp;=&nbsp;42&nbsp;+&nbsp;20&nbsp;=&nbsp;62.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Цена билета, <var>x</var></th><th>Ставим на место <var>x</var></th><th>Всего</th></tr></thead>
+      <tbody>
+        <tr><td>5&nbsp;€</td><td>6&nbsp;·&nbsp;5&nbsp;+&nbsp;20 = 30&nbsp;+&nbsp;20</td><td>50&nbsp;€</td></tr>
+        <tr><td>7&nbsp;€</td><td>6&nbsp;·&nbsp;7&nbsp;+&nbsp;20 = 42&nbsp;+&nbsp;20</td><td>62&nbsp;€</td></tr>
+        <tr><td>10&nbsp;€</td><td>6&nbsp;·&nbsp;10&nbsp;+&nbsp;20 = 60&nbsp;+&nbsp;20</td><td>80&nbsp;€</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Видишь? Запись одна, а подходит к любой цене. Не надо каждый раз придумывать решение заново. Поставил число — получил ответ. Вот она, <b class="term">польза <i>utilidad / utilitat</i></b> этого языка.</p>
+  <p>В твоей таблице эта запись стоит чуть короче: 6<var>x</var>&nbsp;+&nbsp;20, без точки. Это одно и то же. Почему точку можно не писать, разберём в <a href="#blok-3">пункте 3</a>. Теперь ты знаешь, какая история может стоять за этой строчкой.</p>
+  <div class="note idea"><b>Ответы на вопросы из тетради</b>
+    <p>Точные слова зависят от текста, который вы читали в классе. Но смысл будет такой.</p>
+    <p>a) <span lang="es">«¿En qué consiste este lenguaje?»</span> — «В чём состоит этот язык?» Ответ: это способ записывать числа и действия буквами, числами и знаками. По-испански: <span lang="es">«El lenguaje algebraico consiste en usar letras, números y signos de operaciones para escribir información de forma corta»</span>. По-валенсийски: <span lang="ca">«El llenguatge algebraic consistix a utilitzar lletres, nombres i signes d'operacions per a escriure informació de manera curta»</span>.</p>
+    <p>c) <span lang="es">«¿Qué utilidad tiene?»</span> / <span lang="ca">«Quina utilitat té?»</span> — «Какая от него польза?» Ответ: одна запись подходит сразу ко всем числам, и с ней легче решать задачи. По-испански: <span lang="es">«Sirve para escribir con una sola expresión algo que vale para cualquier número, y para resolver problemas»</span>. По-валенсийски: <span lang="ca">«Servix per a escriure amb una sola expressió una cosa que val per a qualsevol nombre, i per a resoldre problemes»</span>.</p>
+  </div>
+  <div class="note life"><b>Ты уже писал на этом языке</b>Помнишь <a href="volumen-cubo-ortoedro.html">объём куба</a>? <var>V</var>&nbsp;=&nbsp;<var>a</var>&nbsp;·&nbsp;<var>a</var>&nbsp;·&nbsp;<var>a</var>. Здесь <var>a</var> — длина ребра любого куба, а <var>V</var> — его объём. А <a href="densidad.html">плотность</a>? <var>d</var>&nbsp;=&nbsp;<var>m</var>&nbsp;:&nbsp;<var>V</var>. Это и есть алгебраический язык: одна короткая запись для всех кубов и всех предметов сразу.</div>
+
+  <h3 id="blok-3">3. Как это записывают: три договорённости</h3>
+  <p>Возьмём две одинаковые коробки. В каждой <var>b</var> конфет. Сколько конфет всего? <var>b</var> и ещё <var>b</var>. Это 2 раза по <var>b</var>, то есть 2&nbsp;·&nbsp;<var>b</var>.</p>
+  <p>Точку между числом и буквой в алгебре не пишут. Пишут коротко: 2<var>b</var>.</p>
+  <div class="formula">2<var>b</var>&nbsp;=&nbsp;2&nbsp;·&nbsp;<var>b</var>&nbsp;=&nbsp;<var>b</var>&nbsp;+&nbsp;<var>b</var></div>
+  <figure class="figure">
+    <svg viewBox="0 0 360 164" role="img" aria-label="Две одинаковые коробки, в каждой b конфет. Вместе 2b">
+      <g fill="var(--card)" stroke="currentColor" stroke-width="2.5">
+        <rect x="20" y="42" width="80" height="58"/>
+        <rect x="14" y="26" width="92" height="16" rx="3"/>
+        <rect x="144" y="42" width="80" height="58"/>
+        <rect x="138" y="26" width="92" height="16" rx="3"/>
+      </g>
+      <g font-size="38" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)">
+        <text x="60" y="86">b</text>
+        <text x="184" y="86">b</text>
+      </g>
+      <g font-size="32" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="122" y="81">+</text>
+        <text x="252" y="81">=</text>
+      </g>
+      <text x="308" y="88" font-size="46" font-weight="700" text-anchor="middle" fill="currentColor">2<tspan font-style="italic">b</tspan></text>
+      <text x="180" y="144" font-size="22" text-anchor="middle" fill="currentColor"><tspan font-style="italic">b</tspan> + <tspan font-style="italic">b</tspan> = 2 · <tspan font-style="italic">b</tspan> = 2<tspan font-style="italic">b</tspan></text>
+    </svg>
+    <figcaption>Две коробки по <var>b</var> конфет — это 2<var>b</var>. Между 2 и <var>b</var> спрятано умножение.</figcaption>
+  </figure>
+  <p>Почему точку не пишут? Так короче. А крестик «×», которым умножение писали раньше, вообще опасен: он похож на букву <var>x</var>. Поэтому договорились: если число и буква стоят рядом — между ними умножение.</p>
+  <p><b>Договорённость 1. Число рядом с буквой — это умножение.</b> 2<var>b</var> значит 2&nbsp;·&nbsp;<var>b</var>. 6<var>x</var> значит 6&nbsp;·&nbsp;<var>x</var>. Число пишут впереди: 2<var>b</var>, а не <var>b</var>2.</p>
+  <p>Но осторожно. Когда на место буквы ставишь число, точку надо вернуть. Пусть <var>b</var>&nbsp;=&nbsp;5. Тогда 2<var>b</var>&nbsp;=&nbsp;2&nbsp;·&nbsp;5&nbsp;=&nbsp;10. Не 25! Без точки две цифры склеятся в одно число.</p>
+  <p><b>Договорённость 2. Дробная черта — это деление.</b> Ты это уже знаешь по дробям: <span class="frac"><span class="n">6</span><span class="d">2</span></span> — это 6&nbsp;:&nbsp;2&nbsp;=&nbsp;3. С буквами то же самое: <span class="frac"><span class="n"><var>b</var></span><span class="d">2</span></span> значит <var>b</var>&nbsp;:&nbsp;2. Всё, что над чертой, делят на то, что под чертой. Иногда, например в тесте внизу страницы, дробь пишут в одну строчку через косую черту: <var>n</var>/2 — это то же самое, что <var>n</var>&nbsp;:&nbsp;2, а 2<var>d</var>/3 — это 2<var>d</var>&nbsp;:&nbsp;3.</p>
+  <p><b>Договорённость 3. Единицу не пишут.</b> Одна коробка — это просто <var>b</var>. Никто не пишет 1<var>b</var>.</p>
+  <p>Сравни четыре похожие записи. Пусть <var>b</var>&nbsp;=&nbsp;6.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Пишут</th><th>Что это значит</th><th>Если <var>b</var>&nbsp;=&nbsp;6</th></tr></thead>
+      <tbody>
+        <tr><td>2<var>b</var></td><td>2&nbsp;·&nbsp;<var>b</var>, два раза по <var>b</var></td><td>2&nbsp;·&nbsp;6&nbsp;=&nbsp;12</td></tr>
+        <tr><td><span class="frac"><span class="n"><var>b</var></span><span class="d">2</span></span></td><td><var>b</var>&nbsp;:&nbsp;2, половина <var>b</var></td><td>6&nbsp;:&nbsp;2&nbsp;=&nbsp;3</td></tr>
+        <tr><td><var>b</var>&nbsp;+&nbsp;2</td><td>к <var>b</var> прибавили 2</td><td>6&nbsp;+&nbsp;2&nbsp;=&nbsp;8</td></tr>
+        <tr><td><var>b</var>&nbsp;−&nbsp;2</td><td>от <var>b</var> отняли 2</td><td>6&nbsp;−&nbsp;2&nbsp;=&nbsp;4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Число 2 есть во всех четырёх записях. А ответы все разные. Важно не только какое число стоит рядом с буквой, но и как оно стоит.</p>
+
+  <h3 id="blok-4">4. Словарь: слова превращаются в знаки</h3>
+  <p>В школьных заданиях действия часто названы словами. По-испански или по-валенсийски. Хорошая новость: слов немного. У каждого есть свой знак.</p>
+  <p>Представь плитку шоколада. Сколько в ней долек — неизвестно. Пусть это <var>n</var>.</p>
+  <ul>
+    <li><b class="term">Число <i>un número / un nombre</i></b> — какое-то число. Пишем букву: <var>n</var>.</li>
+    <li><b class="term">Удвоенное <i>el doble / el doble</i></b> — в 2 раза больше. Две такие плитки. Умножаем на 2: 2<var>n</var>.</li>
+    <li><b class="term">Утроенное <i>el triple / el triple</i></b> — в 3 раза больше. Три плитки. Умножаем на 3: 3<var>n</var>.</li>
+    <li><b class="term">Половина <i>la mitad / la meitat</i></b> — плитку делят на 2 равные части и берут одну. Делим на 2: <span class="nw"><span class="frac"><span class="n"><var>n</var></span><span class="d">2</span></span>.</span></li>
+    <li><b class="term">Третья часть <i>la tercera parte / la tercera part</i></b> — плитку делят на 3 равные части и берут одну. Делим на 3: <span class="nw"><span class="frac"><span class="n"><var>n</var></span><span class="d">3</span></span>.</span></li>
+  </ul>
+  <figure class="figure">
+    <svg viewBox="0 0 360 344" role="img" aria-label="Полоска n. Удвоенное — две полоски, 2n. Утроенное — три полоски, 3n. Половина — половина полоски, n делить на 2. Третья часть — треть полоски, n делить на 3">
+      <g font-size="20" fill="currentColor">
+        <text x="14" y="26"><tspan font-weight="700">un número</tspan><tspan fill="var(--muted)"> / un nombre</tspan></text>
+        <text x="14" y="90" font-weight="700">el doble</text>
+        <text x="14" y="154" font-weight="700">el triple</text>
+        <text x="14" y="218"><tspan font-weight="700">la mitad</tspan><tspan fill="var(--muted)"> / la meitat</tspan></text>
+        <text x="14" y="282"><tspan font-weight="700">la tercera parte</tspan><tspan fill="var(--muted)"> / la tercera part</tspan></text>
+      </g>
+      <g fill="var(--accent)" fill-opacity="0.35">
+        <rect x="20" y="36" width="70" height="26"/>
+        <rect x="20" y="100" width="140" height="26"/>
+        <rect x="20" y="164" width="210" height="26"/>
+        <rect x="20" y="228" width="35" height="26"/>
+        <rect x="20" y="292" width="23.33" height="26"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="20" y="36" width="70" height="26"/>
+        <rect x="20" y="100" width="140" height="26"/>
+        <rect x="20" y="164" width="210" height="26"/>
+        <rect x="20" y="228" width="70" height="26"/>
+        <rect x="20" y="292" width="70" height="26"/>
+        <path d="M90 100V126M90 164V190M160 164V190"/>
+      </g>
+      <path d="M55 228V254M43.33 292V318M66.67 292V318" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <g font-size="24" font-weight="700" text-anchor="middle" fill="var(--accent)">
+        <text x="322" y="57" font-style="italic">n</text>
+        <text x="322" y="121">2<tspan font-style="italic">n</tspan></text>
+        <text x="322" y="185">3<tspan font-style="italic">n</tspan></text>
+        <text x="322" y="236" font-style="italic">n</text>
+        <text x="322" y="265">2</text>
+        <text x="322" y="302" font-style="italic">n</text>
+        <text x="322" y="331">3</text>
+      </g>
+      <path d="M310 242H334M310 308H334" stroke="var(--accent)" stroke-width="2.5"/>
+    </svg>
+    <figcaption><span lang="es">Doble</span> и <span lang="es">triple</span> делают больше — это умножение. <span lang="es">Mitad</span> и <span lang="es">tercera parte</span> делают меньше — это деление.</figcaption>
+  </figure>
+  <p>Теперь слова для сложения и вычитания.</p>
+  <ul>
+    <li><b class="term">Плюс <i>más / més</i></b>. Знак «+». <span lang="es">«Un número más 7»</span> — это <var>n</var>&nbsp;+&nbsp;7.</li>
+    <li><b class="term">Минус <i>menos / menys</i></b>. Знак «−». <span lang="es">«Un número menos 2»</span> — это <var>n</var>&nbsp;−&nbsp;2.</li>
+  </ul>
+  <p>Сами действия называются так: <b class="term">прибавить <i>sumar / sumar</i></b>, <b class="term">вычесть <i>restar / restar</i></b>, <b class="term">умножить <i>multiplicar / multiplicar</i></b>, <b class="term">разделить <i>dividir / dividir</i></b>. Эти четыре слова в испанском и валенсийском одинаковые.</p>
+  <p>Весь словарь в одной таблице. В первом столбце сверху — по-испански, снизу курсивом — по-валенсийски. Если строчка одна, в обоих языках говорят одинаково. В последнем столбце — знак действия и запись с буквой <var>n</var>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Español<br><i>Valencià</i></th><th>По-русски</th><th>Знак → запись</th></tr></thead>
+      <tbody>
+        <tr><td><span lang="es">un número</span><br><i lang="ca">un nombre</i></td><td>какое-то число</td><td>— → <var>n</var></td></tr>
+        <tr><td><span lang="es">el doble de…</span></td><td>удвоенное, в 2 раза больше</td><td>·&nbsp;2 → 2<var>n</var></td></tr>
+        <tr><td><span lang="es">el triple de…</span></td><td>утроенное, в 3 раза больше</td><td>·&nbsp;3 → 3<var>n</var></td></tr>
+        <tr><td><span lang="es">la mitad de…</span><br><i lang="ca">la meitat de…</i></td><td>половина</td><td>:&nbsp;2 → <span class="frac"><span class="n"><var>n</var></span><span class="d">2</span></span></td></tr>
+        <tr><td><span lang="es">la tercera parte de…</span><br><i lang="ca">la tercera part de…</i></td><td>третья часть</td><td>:&nbsp;3 → <span class="frac"><span class="n"><var>n</var></span><span class="d">3</span></span></td></tr>
+        <tr><td><span lang="es">… más 7</span><br><i lang="ca">… més 7</i></td><td>плюс 7, на 7 больше</td><td>+&nbsp;7 → <var>n</var>&nbsp;+&nbsp;7</td></tr>
+        <tr><td><span lang="es">… menos 2</span><br><i lang="ca">… menys 2</i></td><td>минус 2, на 2 меньше</td><td>−&nbsp;2 → <var>n</var>&nbsp;−&nbsp;2</td></tr>
+        <tr><td><span lang="es">seis veces…</span><br><i lang="ca">sis vegades…</i></td><td>шесть раз по…</td><td>·&nbsp;6 → 6<var>n</var></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Маленькое слово <span lang="es">«de»</span> значит «от» или «чего». <span lang="es">«El doble de <var>b</var>»</span> — «удвоенное <var>b</var>». <span lang="es">«La mitad de un número»</span> — «половина числа». По-валенсийски перед гласной <span lang="ca">«de»</span> сокращается до <span lang="ca">«d'»</span>: <span lang="ca">«el triple d'un nombre»</span> — это <span lang="ca">«el triple de un nombre»</span>.</p>
+  <div class="note watch"><b>Слово «nombre» — хитрое</b>По-валенсийски <span lang="ca">«nombre»</span> значит «число». А по-испански <span lang="es">«nombre»</span> — это «имя»! Число по-испански — <span lang="es">«número»</span>. Если в задании на валенсийском написано <span lang="ca">«un nombre»</span>, это не чьё-то имя. Это число. Пиши букву.</div>
+
+  <h3 id="blok-5">5. «На 3 больше» и «в 3 раза больше» — это разное</h3>
+  <p>Это место путают чаще всего. И по-русски, и по-испански. Разберём на кубиках.</p>
+  <p>У тебя 4 кубика. Пусть <var>n</var>&nbsp;=&nbsp;4.</p>
+  <p>У брата <b>на 3 больше</b>. Берём твои 4 кубика и добавляем ещё 3. Получается 4&nbsp;+&nbsp;3&nbsp;=&nbsp;7. Это сложение: <var>n</var>&nbsp;+&nbsp;3.</p>
+  <p>У сестры <b>в 3 раза больше</b>. Берём твои 4 кубика три раза. Получается 3&nbsp;·&nbsp;4&nbsp;=&nbsp;12. Это умножение: 3<var>n</var>.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 272" role="img" aria-label="Четыре кубика. На три больше — семь кубиков. В три раза больше — двенадцать кубиков">
+      <g font-size="20" fill="currentColor">
+        <text x="20" y="24">у тебя: <tspan font-style="italic">n</tspan> = 4</text>
+        <text x="20" y="96" font-weight="700">на 3 больше: <tspan font-style="italic">n</tspan> + 3</text>
+        <text x="20" y="168" font-weight="700">в 3 раза больше: 3<tspan font-style="italic">n</tspan></text>
+        <text x="346" y="126" font-weight="700" text-anchor="end">4 + 3 = 7</text>
+        <text x="346" y="228" font-weight="700" text-anchor="end">3 · 4 = 12</text>
+      </g>
+      <g fill="var(--accent)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5">
+        <rect x="20" y="34" width="26" height="26" rx="3"/><rect x="50" y="34" width="26" height="26" rx="3"/><rect x="80" y="34" width="26" height="26" rx="3"/><rect x="110" y="34" width="26" height="26" rx="3"/>
+        <rect x="20" y="106" width="26" height="26" rx="3"/><rect x="50" y="106" width="26" height="26" rx="3"/><rect x="80" y="106" width="26" height="26" rx="3"/><rect x="110" y="106" width="26" height="26" rx="3"/>
+        <rect x="20" y="178" width="26" height="26" rx="3"/><rect x="50" y="178" width="26" height="26" rx="3"/><rect x="80" y="178" width="26" height="26" rx="3"/><rect x="110" y="178" width="26" height="26" rx="3"/>
+        <rect x="20" y="208" width="26" height="26" rx="3"/><rect x="50" y="208" width="26" height="26" rx="3"/><rect x="80" y="208" width="26" height="26" rx="3"/><rect x="110" y="208" width="26" height="26" rx="3"/>
+        <rect x="20" y="238" width="26" height="26" rx="3"/><rect x="50" y="238" width="26" height="26" rx="3"/><rect x="80" y="238" width="26" height="26" rx="3"/><rect x="110" y="238" width="26" height="26" rx="3"/>
+      </g>
+      <g fill="var(--accent)" fill-opacity="0.85" stroke="currentColor" stroke-width="1.5">
+        <rect x="150" y="106" width="26" height="26" rx="3"/><rect x="180" y="106" width="26" height="26" rx="3"/><rect x="210" y="106" width="26" height="26" rx="3"/>
+      </g>
+    </svg>
+    <figcaption>На 3 больше — добавили три кубика. В 3 раза больше — взяли всю кучку три раза.</figcaption>
+  </figure>
+  <p>7 и 12 — разные числа. Значит, <var>n</var>&nbsp;+&nbsp;3 и 3<var>n</var> — разные выражения.</p>
+  <p>Как их различать по словам:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>По-русски</th><th>Español<br><i>Valencià</i></th><th>Запись</th></tr></thead>
+      <tbody>
+        <tr><td>на 3 больше</td><td><span lang="es">un número más 3</span><br><i lang="ca">un nombre més 3</i></td><td><var>n</var>&nbsp;+&nbsp;3</td></tr>
+        <tr><td>в 3 раза больше</td><td><span lang="es">el triple de un número</span><br><i lang="ca">el triple d'un nombre</i></td><td>3<var>n</var></td></tr>
+        <tr><td>на 2 меньше</td><td><span lang="es">un número menos 2</span><br><i lang="ca">un nombre menys 2</i></td><td><var>n</var>&nbsp;−&nbsp;2</td></tr>
+        <tr><td>в 2 раза меньше</td><td><span lang="es">la mitad de un número</span><br><i lang="ca">la meitat d'un nombre</i></td><td><span class="frac"><span class="n"><var>n</var></span><span class="d">2</span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note idea"><b>Слова-подсказки</b>По-русски: «на» — это плюс или минус, «в … раза» — это умножить или разделить. По-испански: <span lang="es">«más»</span> и <span lang="es">«menos»</span> — это плюс и минус. <span lang="es">«Doble»</span>, <span lang="es">«triple»</span>, <span lang="es">«veces»</span> — умножить. <span lang="es">«Mitad»</span>, <span lang="es">«tercera parte»</span> — разделить.</div>
+
+  <h3 id="blok-6">6. Длинное выражение читаем по кускам</h3>
+  <p>В таблице из тетради есть две строчки подлиннее: 6<var>x</var>&nbsp;+&nbsp;20 и <span class="nw"><span class="frac"><span class="n">2<var>d</var></span><span class="d">3</span></span>.</span> Их читают по кускам.</p>
+  <p><b>Первая строчка: 6<var>x</var>&nbsp;+&nbsp;20.</b></p>
+  <p>Здесь два куска. Первый кусок — 6<var>x</var>. Это «шесть раз по <var>x</var>», по-испански <span lang="es">«seis veces <var>x</var>»</span>. Второй кусок — «+&nbsp;20», <span lang="es">«más 20»</span>.</p>
+  <p>Вместе: <span lang="es">«seis veces <var>x</var> más 20»</span>. По-валенсийски: <span lang="ca">«sis vegades <var>x</var> més 20»</span>. По-русски: «шесть раз по <var>x</var> и ещё 20».</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 224" role="img" aria-label="Выражение 6x плюс 20 разобрано на два куска: 6x — seis veces x, сначала умножаем; плюс 20 — más 20, потом прибавляем">
+      <text x="143" y="62" font-size="46" font-weight="700" text-anchor="end" fill="var(--accent)">6<tspan font-style="italic">x</tspan></text>
+      <text x="165" y="62" font-size="46" font-weight="700" fill="currentColor">+ 20</text>
+      <path d="M86 76V84H145V76" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      <path d="M163 76V84H276V76" fill="none" stroke="var(--muted)" stroke-width="3"/>
+      <path d="M100 84V104" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M240 84V160" stroke="var(--muted)" stroke-width="2"/>
+      <g font-size="20" fill="currentColor">
+        <text x="12" y="128" font-weight="700" lang="es">seis veces <tspan font-style="italic">x</tspan></text>
+        <text x="12" y="154" fill="var(--muted)">1. сначала умножаем</text>
+        <text x="240" y="186" font-weight="700" text-anchor="middle" lang="es">más 20</text>
+        <text x="240" y="212" text-anchor="middle" fill="var(--muted)">2. потом прибавляем</text>
+      </g>
+    </svg>
+    <figcaption>Два куска — два действия. Сначала умножение, потом сложение.</figcaption>
+  </figure>
+  <p>Почему сначала умножение? Вспомни кино. Сначала считаем билеты: 6&nbsp;·&nbsp;5&nbsp;=&nbsp;30. Потом добавляем попкорн: 30&nbsp;+&nbsp;20&nbsp;=&nbsp;50.</p>
+  <p>А если сначала сложить 5&nbsp;+&nbsp;20&nbsp;=&nbsp;25 и потом умножить на 6? Получится 150. Выходит, каждый из шести друзей купил себе отдельное ведро попкорна за 20&nbsp;€. Но ведро было одно на всех.</p>
+  <p>Это общее правило: если нет скобок, умножение и деление делают раньше, чем сложение и вычитание. О нём есть <a href="../temas/naturales.html#leccion-3">отдельный урок</a>.</p>
+  <p><b>Вторая строчка: <span class="nw"><span class="frac"><span class="n">2<var>d</var></span><span class="d">3</span></span>.</span></b></p>
+  <p>Смотрим сверху вниз. Над чертой стоит 2<var>d</var> — это <span lang="es">«el doble de <var>d</var>»</span>. Сама черта — деление, по-испански <span lang="es">«dividido entre»</span>. Под чертой стоит 3.</p>
+  <p>Вместе: <span lang="es">«el doble de <var>d</var>, dividido entre 3»</span>. По-валенсийски: <span lang="ca">«el doble de <var>d</var> dividit entre 3»</span>. По-русски: «удвоенное <var>d</var> разделить на 3».</p>
+  <p>У этой записи есть и второе имя: <span lang="es">«dos tercios de <var>d</var>»</span> (по-валенсийски <span lang="ca">«dos terços de <var>d</var>»</span>) — «две трети от <var>d</var>». Почему это одно и то же? Проверим на числе. Пусть <var>d</var>&nbsp;=&nbsp;6.</p>
+  <ul>
+    <li>Первый способ. Удваиваем: 2&nbsp;·&nbsp;6&nbsp;=&nbsp;12. Делим на 3: 12&nbsp;:&nbsp;3&nbsp;=&nbsp;4.</li>
+    <li>Второй способ. Одна треть от 6 — это 6&nbsp;:&nbsp;3&nbsp;=&nbsp;2. Две трети — это 2&nbsp;·&nbsp;2&nbsp;=&nbsp;4.</li>
+  </ul>
+  <p>Оба раза вышло 4.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 272" role="img" aria-label="Два способа посчитать 2d делить на 3 при d равном 6. В обоих закрашено четыре клетки">
+      <text x="36" y="26" font-size="20" fill="var(--muted)"><tspan font-style="italic">d</tspan> = 6</text>
+      <text x="36" y="58" font-size="20" font-weight="700" fill="currentColor" lang="es">el doble de <tspan font-style="italic">d</tspan>, dividido entre 3</text>
+      <path d="M38 96V90H178V96M182 96V90H322V96" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <g font-size="20" font-style="italic" font-weight="700" text-anchor="middle" fill="var(--muted)">
+        <text x="108" y="84">d</text>
+        <text x="252" y="84">d</text>
+      </g>
+      <rect x="36" y="100" width="96" height="24" fill="var(--accent)" fill-opacity="0.45"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M60 100V124M84 100V124M108 100V124M156 100V124M180 100V124M204 100V124M252 100V124M276 100V124M300 100V124"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="3">
+        <rect x="36" y="100" width="288" height="24"/>
+        <path d="M132 100V124M228 100V124"/>
+      </g>
+      <text x="36" y="152" font-size="20" fill="currentColor">2 · 6 = 12,&#160;&#160;&#160;12 : 3 = 4</text>
+      <text x="36" y="192" font-size="20" font-weight="700" fill="currentColor" lang="es">dos tercios de <tspan font-style="italic">d</tspan></text>
+      <rect x="36" y="204" width="96" height="24" fill="var(--accent)" fill-opacity="0.45"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M60 204V228M108 204V228M156 204V228"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="3">
+        <rect x="36" y="204" width="144" height="24"/>
+        <path d="M84 204V228M132 204V228"/>
+      </g>
+      <text x="36" y="256" font-size="20" fill="currentColor">6 : 3 = 2,&#160;&#160;&#160;2 · 2 = 4</text>
+    </svg>
+    <figcaption>Сверху: два <var>d</var> разделили на три части и взяли одну. Снизу: одно <var>d</var> разделили на три части и взяли две. Закрашено одинаково — 4 клетки.</figcaption>
+  </figure>
+  <p>О том, как находить дробь от числа, есть <a href="../temas/fracciones.html#leccion-8">урок «Дробь от числа»</a>.</p>
+  <p><b>И последнее слово.</b> Когда на место буквы ставят число и считают, получается <b class="term">значение выражения <i>valor numérico / valor numèric</i></b>. Поставить число на место буквы по-русски называют «подставить» (по-испански <span lang="es">sustituir</span>, по-валенсийски <span lang="ca">substituir</span>). Значение выражения 6<var>x</var>&nbsp;+&nbsp;20 при <var>x</var>&nbsp;=&nbsp;5 равно 50. При <var>x</var>&nbsp;=&nbsp;7 оно равно 62. Выражение одно, а значений у него много: какое число подставишь, такое и получишь.</p>
+  <div class="note idea"><b>Как найти значение выражения</b>Три шага.
+    <ol>
+      <li>Перепиши выражение, но вместо буквы поставь число. Между числами верни точку: 6<var>x</var> превращается в 6&nbsp;·&nbsp;5.</li>
+      <li>Сделай умножение и деление.</li>
+      <li>Сделай сложение и вычитание.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="zadaniya">
+  <h2>Решаем такие задания</h2>
+  <p>Попробуй сначала ответить сам — вслух или на листочке. Потом открывай шаги по одному и сравнивай.</p>
+
+  <h3 id="zadanie-1">Задание 1. Три короткие строчки таблицы</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span lang="es">Completa la tabla</span> (по-валенсийски: <span lang="ca">Completa la taula</span>) — заполни таблицу. Напиши словами, что значит каждое выражение: 2<var>b</var>, <var>n</var>&nbsp;+&nbsp;7, <var>n</var>&nbsp;−&nbsp;2.</p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Что нужно сделать.</b> Слева стоит выражение. Справа надо написать его словами — так, как его читают по-испански или по-валенсийски.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>2<var>b</var> — ищем действие.</b> Число 2 и буква <var>b</var> стоят рядом. Между ними спрятано умножение: 2<var>b</var>&nbsp;=&nbsp;2&nbsp;·&nbsp;<var>b</var>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>2<var>b</var> — подбираем слово.</b> «Умножить на 2» — это <span lang="es">«el doble»</span>. После него идёт <span lang="es">«de»</span> и буква. Получается <span lang="es">«el doble de <var>b</var>»</span>. Буква та же, что в выражении: <var>b</var>.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b><var>n</var>&nbsp;+&nbsp;7 — ищем действие.</b> Здесь знак «+». По-испански <span lang="es">«más»</span>, по-валенсийски <span lang="ca">«més»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b><var>n</var>&nbsp;+&nbsp;7 — читаем слева направо.</b> <span lang="es">«<var>n</var> más 7»</span>. Если хочешь сказать без буквы: <span lang="es">«un número más 7»</span> — «какое-то число плюс 7». По-валенсийски: <span lang="ca">«un nombre més 7»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 6</span><p><b><var>n</var>&nbsp;−&nbsp;2 — то же самое с минусом.</b> Знак «−» — это <span lang="es">«menos»</span> (<span lang="ca">«menys»</span>). Получается <span lang="es">«<var>n</var> menos 2»</span>, или <span lang="es">«un número menos 2»</span>. Порядок важен: сначала число <var>n</var>, потом 2. От <var>n</var> отнимают 2, а не наоборот.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p><b>Проверяем числом.</b> Пусть <var>b</var>&nbsp;=&nbsp;4. Тогда 2<var>b</var>&nbsp;=&nbsp;2&nbsp;·&nbsp;4&nbsp;=&nbsp;8. Удвоенная четвёрка — тоже 8. Слова и запись говорят одно и то же.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p>2<var>b</var> — <span lang="es">el doble de <var>b</var></span>. <var>n</var>&nbsp;+&nbsp;7 — <span lang="es">un número más 7</span>. <var>n</var>&nbsp;−&nbsp;2 — <span lang="es">un número menos 2</span>.</p></div>
+  </div>
+
+  <h3 id="zadanie-2">Задание 2. Строчка с двумя действиями</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>Напиши словами, что значит 6<var>x</var>&nbsp;+&nbsp;20.</p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Делим на куски.</b> В выражении два куска. Первый — 6<var>x</var>. Второй — «+&nbsp;20».</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>Первый кусок.</b> 6<var>x</var> — это 6&nbsp;·&nbsp;<var>x</var>. «Шесть раз по <var>x</var>». По-испански <span lang="es">«seis veces <var>x</var>»</span>, по-валенсийски <span lang="ca">«sis vegades <var>x</var>»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>Второй кусок.</b> «+&nbsp;20» — это <span lang="es">«más 20»</span> (<span lang="ca">«més 20»</span>).</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>Собираем.</b> <span lang="es">«Seis veces <var>x</var> más 20»</span>. По-валенсийски: <span lang="ca">«sis vegades <var>x</var> més 20»</span>.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p><b>Проверяем порядок.</b> Сначала умножение, потом сложение. Пусть <var>x</var>&nbsp;=&nbsp;3. Тогда 6&nbsp;·&nbsp;3&nbsp;=&nbsp;18, и 18&nbsp;+&nbsp;20&nbsp;=&nbsp;38. Шесть билетов по 3&nbsp;€ и попкорн за 20&nbsp;€ — как раз 38&nbsp;€.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p>6<var>x</var>&nbsp;+&nbsp;20 — <span lang="es">seis veces <var>x</var> más 20</span>. По-русски: шесть раз по <var>x</var> и ещё 20.</p></div>
+  </div>
+
+  <h3 id="zadanie-3">Задание 3. Строчка с дробной чертой</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>Напиши словами, что значит <span class="nw"><span class="frac"><span class="n">2<var>d</var></span><span class="d">3</span></span>.</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Что над чертой.</b> Над чертой стоит 2<var>d</var>. Это 2&nbsp;·&nbsp;<var>d</var>, <span lang="es">«el doble de <var>d</var>»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>Что значит черта.</b> Черта — это деление. Всё, что сверху, делят на то, что снизу. По-испански <span lang="es">«dividido entre»</span>, по-валенсийски <span lang="ca">«dividit entre»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>Что под чертой.</b> Под чертой число 3.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>Собираем.</b> <span lang="es">«El doble de <var>d</var>, dividido entre 3»</span>. По-валенсийски: <span lang="ca">«el doble de <var>d</var> dividit entre 3»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>Второе имя.</b> Это же выражение можно назвать <span lang="es">«dos tercios de <var>d</var>»</span> — «две трети от <var>d</var>» (по-валенсийски <span lang="ca">«dos terços de <var>d</var>»</span>). Оба ответа правильные.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p><b>Проверяем числом.</b> Пусть <var>d</var>&nbsp;=&nbsp;12. Удваиваем: 2&nbsp;·&nbsp;12&nbsp;=&nbsp;24. Делим: 24&nbsp;:&nbsp;3&nbsp;=&nbsp;8. А две трети от 12? Одна треть — 12&nbsp;:&nbsp;3&nbsp;=&nbsp;4, две трети — 4&nbsp;·&nbsp;2&nbsp;=&nbsp;8. Сошлось.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="frac"><span class="n">2<var>d</var></span><span class="d">3</span></span> — <span lang="es">el doble de <var>d</var>, dividido entre 3</span>. Или: <span lang="es">dos tercios de <var>d</var></span>.</p></div>
+  </div>
+
+  <h3 id="zadanie-4">Задание 4. Соедини фразу с действием</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span>
+      <p><span lang="es">Une con flechas</span> (по-валенсийски: <span lang="ca">Unix amb fletxes</span>) — соедини стрелками. Слева фразы, справа действия. Действия стоят вперемешку: пару каждой фразе надо найти.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Фраза</th><th>Действие</th></tr></thead>
+          <tbody>
+            <tr><td lang="es">① el doble de <var>n</var></td><td>+&nbsp;3</td></tr>
+            <tr><td lang="es">② sumarle 3 a <var>n</var></td><td>·&nbsp;2</td></tr>
+            <tr><td lang="es">③ la mitad de <var>n</var></td><td>+&nbsp;5</td></tr>
+            <tr><td lang="es">④ <var>n</var> más 5</td><td>:&nbsp;2</td></tr>
+            <tr><td lang="es">⑤ la tercera parte de <var>n</var></td><td>:&nbsp;3</td></tr>
+            <tr><td lang="es">⑥ el triple de <var>n</var></td><td>·&nbsp;3</td></tr>
+            <tr><td lang="es">⑦ restarle 2 a <var>n</var></td><td>−&nbsp;2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Как искать пару.</b> В каждой фразе есть главное слово. Оно называет действие. Находим его и вспоминаем его знак.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b><span lang="es">① el doble de <var>n</var></span>.</b> Главное слово — <span lang="es">«doble»</span>, удвоенное. Это умножить на 2. Стрелка к «·&nbsp;2». В тетради это действие записано как «mult&nbsp;·&nbsp;2» — сокращение от <span lang="es">«multiplicar por 2»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b><span lang="es">② sumarle 3 a <var>n</var></span>.</b> <span lang="es">«Sumar»</span> — прибавить. <span lang="es">«Sumarle 3 a <var>n</var>»</span> — «прибавить 3 к <var>n</var>». Стрелка к «+&nbsp;3».</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b><span lang="es">③ la mitad de <var>n</var></span>.</b> <span lang="es">«Mitad»</span> — половина. Половина — это разделить на 2. Стрелка к «:&nbsp;2». Не перепутай с «·&nbsp;2»: половина меньше целого.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b><span lang="es">④ <var>n</var> más 5</span>.</b> <span lang="es">«Más»</span> — плюс. Стрелка к «+&nbsp;5». Заметь: <span lang="es">«más»</span> и <span lang="es">«sumar»</span> ведут к одному и тому же знаку «+».</p></div>
+    <div class="step"><span class="tag">Шаг 6</span><p><b><span lang="es">⑤ la tercera parte de <var>n</var></span>.</b> <span lang="es">«Tercera parte»</span> — третья часть. Делим на 3. Стрелка к «:&nbsp;3».</p></div>
+    <div class="step"><span class="tag">Шаг 7</span><p><b><span lang="es">⑥ el triple de <var>n</var></span>.</b> <span lang="es">«Triple»</span> — утроенное. Умножаем на 3. Стрелка к «·&nbsp;3».</p></div>
+    <div class="step"><span class="tag">Шаг 8</span><p><b><span lang="es">⑦ restarle 2 a <var>n</var></span>.</b> <span lang="es">«Restar»</span> — вычесть. <span lang="es">«Restarle 2 a <var>n</var>»</span> — «отнять 2 от <var>n</var>». Стрелка к «−&nbsp;2».</p></div>
+    <div class="step"><span class="tag">Ответ</span>
+      <p>①&nbsp;·&nbsp;2; ②&nbsp;+&nbsp;3; ③&nbsp;:&nbsp;2; ④&nbsp;+&nbsp;5; ⑤&nbsp;:&nbsp;3; ⑥&nbsp;·&nbsp;3; ⑦&nbsp;−&nbsp;2.</p>
+      <figure class="figure">
+        <svg viewBox="0 0 360 348" role="img" aria-label="Соединили стрелками: el doble — умножить на 2; sumarle 3 — плюс 3; la mitad — разделить на 2; más 5 — плюс 5; la tercera parte — разделить на 3; el triple — умножить на 3; restarle 2 — минус 2">
+          <defs><marker id="la-ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="18" cy="30" r="15"/><circle cx="18" cy="78" r="15"/><circle cx="18" cy="126" r="15"/><circle cx="18" cy="174" r="15"/><circle cx="18" cy="222" r="15"/><circle cx="18" cy="270" r="15"/><circle cx="18" cy="318" r="15"/>
+          </g>
+          <g font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">
+            <text x="18" y="37">1</text><text x="18" y="85">2</text><text x="18" y="133">3</text><text x="18" y="181">4</text><text x="18" y="229">5</text><text x="18" y="277">6</text><text x="18" y="325">7</text>
+          </g>
+          <g font-size="22" fill="currentColor" lang="es">
+            <text x="40" y="38">el doble de <tspan font-style="italic">n</tspan></text>
+            <text x="40" y="86">sumarle 3 a <tspan font-style="italic">n</tspan></text>
+            <text x="40" y="134">la mitad de <tspan font-style="italic">n</tspan></text>
+            <text x="40" y="182"><tspan font-style="italic">n</tspan> más 5</text>
+            <text x="40" y="230">la tercera parte de <tspan font-style="italic">n</tspan></text>
+            <text x="40" y="278">el triple de <tspan font-style="italic">n</tspan></text>
+            <text x="40" y="326">restarle 2 a <tspan font-style="italic">n</tspan></text>
+          </g>
+          <g fill="var(--card)" stroke="currentColor" stroke-width="2">
+            <rect x="298" y="13" width="58" height="34" rx="8"/><rect x="298" y="61" width="58" height="34" rx="8"/><rect x="298" y="109" width="58" height="34" rx="8"/><rect x="298" y="157" width="58" height="34" rx="8"/><rect x="298" y="205" width="58" height="34" rx="8"/><rect x="298" y="253" width="58" height="34" rx="8"/><rect x="298" y="301" width="58" height="34" rx="8"/>
+          </g>
+          <g font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">
+            <text x="327" y="38">+ 3</text><text x="327" y="86">· 2</text><text x="327" y="134">+ 5</text><text x="327" y="182">: 2</text><text x="327" y="230">: 3</text><text x="327" y="278">· 3</text><text x="327" y="326">− 2</text>
+          </g>
+          <g fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#la-ar9)">
+            <path d="M184 30L294 78"/>
+            <path d="M184 78L294 30"/>
+            <path d="M181 126L294 174"/>
+            <path d="M128 174L294 126"/>
+            <path d="M252 222H294"/>
+            <path d="M177 270H294"/>
+            <path d="M190 318H294"/>
+          </g>
+        </svg>
+        <figcaption>Стрелки 1–2 и 3–4 перекрещиваются: порядок справа не такой, как слева. Смотри на слово, а не на место в списке.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3 id="zadanie-5">Задание 5. Наоборот: из слов в выражение</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span lang="es">Expresa en lenguaje algebraico</span> (по-валенсийски: <span lang="ca">Expressa en llenguatge algebraic</span>) — запиши на языке алгебры: a)&nbsp;<span lang="es">«el doble de un número más 7»</span>; b)&nbsp;<span lang="es">«la mitad de un número menos 3»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Выбираем букву.</b> <span lang="es">«Un número»</span> — какое-то число. Назовём его <var>n</var>.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>a) Режем фразу на куски:</b> <span lang="es">«el doble de un número»</span> и <span lang="es">«más 7»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>a) Первый кусок.</b> <span lang="es">«El doble de un número»</span> — число умножить на 2. Пишем 2<var>n</var>.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>a) Второй кусок.</b> <span lang="es">«Más 7»</span> — плюс 7. Дописываем: 2<var>n</var>&nbsp;+&nbsp;7.</p></div>
+    <div class="step"><span class="tag">Проверка a</span><p><b>a) Проверяем числом.</b> Пусть <var>n</var>&nbsp;=&nbsp;5. Удвоенное 5 — это 10. И ещё 7 — будет 17. По записи: 2&nbsp;·&nbsp;5&nbsp;+&nbsp;7&nbsp;=&nbsp;10&nbsp;+&nbsp;7&nbsp;=&nbsp;17. Сошлось.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>b) Режем фразу на куски:</b> <span lang="es">«la mitad de un número»</span> и <span lang="es">«menos 3»</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 6</span><p><b>b) Первый кусок.</b> <span lang="es">«La mitad de un número»</span> — число разделить на 2. Пишем дробью: <span class="nw"><span class="frac"><span class="n"><var>n</var></span><span class="d">2</span></span>.</span></p></div>
+    <div class="step"><span class="tag">Шаг 7</span><p><b>b) Второй кусок.</b> <span lang="es">«Menos 3»</span> — минус 3. Дописываем: <span class="nw"><span class="frac"><span class="n"><var>n</var></span><span class="d">2</span></span>&nbsp;−&nbsp;3.</span></p></div>
+    <div class="step"><span class="tag">Проверка b</span><p><b>b) Проверяем числом.</b> Пусть <var>n</var>&nbsp;=&nbsp;10. Половина от 10 — это 5. Минус 3 — будет 2. По записи: 10&nbsp;:&nbsp;2&nbsp;−&nbsp;3&nbsp;=&nbsp;5&nbsp;−&nbsp;3&nbsp;=&nbsp;2. Сошлось.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p>a) 2<var>n</var>&nbsp;+&nbsp;7; b) <span class="nw"><span class="frac"><span class="n"><var>n</var></span><span class="d">2</span></span>&nbsp;−&nbsp;3.</span></p></div>
+  </div>
+
+  <h3 id="zadanie-6">Задание 6. Найди значение выражения</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span lang="es">Calcula el valor numérico</span> (по-валенсийски: <span lang="ca">Calcula el valor numèric</span>) — найди значение выражения: a)&nbsp;2<var>b</var> <span lang="es">para</span> <var>b</var>&nbsp;=&nbsp;5; b)&nbsp;6<var>x</var>&nbsp;+&nbsp;20 <span lang="es">para</span> <var>x</var>&nbsp;=&nbsp;3; c)&nbsp;<span class="frac"><span class="n">2<var>d</var></span><span class="d">3</span></span> <span lang="es">para</span> <var>d</var>&nbsp;=&nbsp;12. Слово <span lang="es">«para»</span> (по-валенсийски <span lang="ca">«per a»</span>) здесь значит «при», «если».</p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Что значит задание.</b> Нам назвали число, которое прячется за буквой. Ставим его на место буквы и считаем.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>a) Подставляем.</b> 2<var>b</var> при <var>b</var>&nbsp;=&nbsp;5. Вместо <var>b</var> пишем 5 и возвращаем точку: 2&nbsp;·&nbsp;5.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>a) Считаем.</b> 2&nbsp;·&nbsp;5&nbsp;=&nbsp;10. Не 25: между 2 и 5 стоит умножение.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>b) Подставляем.</b> 6<var>x</var>&nbsp;+&nbsp;20 при <var>x</var>&nbsp;=&nbsp;3. Пишем 6&nbsp;·&nbsp;3&nbsp;+&nbsp;20.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>b) Сначала умножение.</b> 6&nbsp;·&nbsp;3&nbsp;=&nbsp;18. Получилось 18&nbsp;+&nbsp;20.</p></div>
+    <div class="step"><span class="tag">Шаг 6</span><p><b>b) Потом сложение.</b> 18&nbsp;+&nbsp;20&nbsp;=&nbsp;38.</p></div>
+    <div class="step"><span class="tag">Шаг 7</span><p><b>c) Подставляем.</b> <span class="frac"><span class="n">2<var>d</var></span><span class="d">3</span></span> при <var>d</var>&nbsp;=&nbsp;12. Над чертой будет 2&nbsp;·&nbsp;12, под чертой 3.</p></div>
+    <div class="step"><span class="tag">Шаг 8</span><p><b>c) Считаем верх.</b> 2&nbsp;·&nbsp;12&nbsp;=&nbsp;24.</p></div>
+    <div class="step"><span class="tag">Шаг 9</span><p><b>c) Делим.</b> 24&nbsp;:&nbsp;3&nbsp;=&nbsp;8.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p>a) 10; b) 38; c) 8.</p></div>
+  </div>
+</section>
+
+<section id="video">
+  <h2>Видео на русском</h2>
+  <p>Два видео на русском по теме 5 класса российской школы. Целиком их смотреть не нужно: у каждого написано, какой кусок нужен.</p>
+  <div class="note idea"><b>Как это называется в русских видео</b>
+    <ul>
+      <li>В русских видео алгебраическое выражение называют «буквенное выражение». Это одно и то же.</li>
+      <li>Букву там часто называют «переменная». Это та же буква-число из нашей коробки.</li>
+      <li>«Значение выражения» — это <span lang="es">valor numérico</span>. «Подставить» — поставить число на место буквы.</li>
+      <li>В русских видео чаще берут буквы <var>a</var>, <var>b</var> и <var>x</var>. В твоей тетради — <var>b</var>, <var>d</var>, <var>n</var> и <var>x</var>. Буква может быть любой.</li>
+      <li>Испанских слов <span lang="es">doble</span>, <span lang="es">triple</span>, <span lang="es">mitad</span> в видео не будет. Их перевод — в <a href="#slovar">словарике ниже</a>, а знаки — в <a href="#blok-4">пункте 4</a>.</li>
+    </ul>
+  </div>
+  <div class="yt" data-yt="KkCR-9z6wcI" data-start="452" data-end="762" data-title="Математика 5 класс. Числовые и буквенные выражения" data-channel="InternetUrok.ru" data-dur="13:09"></div>
+  <p class="yt-why">Спокойный школьный урок. Он показывает главное для этой страницы: зачем нужна буква и как фраза «на 3 больше» превращается в выражение. Смотри только кусок с 7:32 до 12:42, это около 5 минут. Сначала учитель объясняет, что буква — это число, которое пока неизвестно. Потом задача про велосипедиста: путь за 1 час, за 3 часа и «за <var>x</var> часов» — скорость 20&nbsp;км/ч умножают на <var>x</var>, получается 20<var>x</var>. Одна запись сразу для любого времени, как наша история про кино в <a href="#blok-2">пункте 2</a>. Потом задача про конфеты: у Васи сколько-то конфет, их обозначают буквой, а у Пети «на 3 больше» — как в <a href="#blok-5">пункте 5</a>. В конце вместо буквы подставляют число и находят значение выражения — как в <a href="#zadanie-6">задании 6</a>. Если вдруг зазвучит английский, открой настройки плеера (шестерёнка) и выбери звуковую дорожку «Русский».</p>
+  <div class="yt" data-yt="t2Ywub-LN7o" data-start="0" data-end="450" data-title="10. Числовые и буквенные выражения | 5 класс" data-channel="Математика 5+" data-dur="13:31"></div>
+  <p class="yt-why">Если хочется услышать всё ещё раз, с самого начала и медленнее. Репетитор объясняет, что такое выражение и что буква в нём — это место для числа. Смотри первые 7&nbsp;мин 30&nbsp;с. До 2:52 — числа, знаки действий и скобки в выражениях, значение выражения. С 2:52 — буквенные выражения. С 4:09 — как найти значение буквенного выражения: вместо буквы ставят число и считают. Это то же, что наше <a href="#zadanie-6">задание 6</a> (2<var>b</var> при <var>b</var>&nbsp;=&nbsp;5). Дальше, с 7:30, идут свойства сложения и вычитания — их для этой темы смотреть не нужно.</p>
+</section>
+
+<section id="slovar">
+  <h2>Словарик темы</h2>
+  <div class="table-wrap">
+    <table class="vocab">
+      <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
+      <tbody>
+        <tr><td>тема (большой раздел курса)</td><td lang="es">tema</td><td lang="ca">tema</td></tr>
+        <tr><td>чтение (вводный текст)</td><td lang="es">lectura</td><td lang="ca">lectura</td></tr>
+        <tr><td>алгебра</td><td lang="es">álgebra</td><td lang="ca">àlgebra</td></tr>
+        <tr><td>алгебраический язык</td><td lang="es">lenguaje algebraico</td><td lang="ca">llenguatge algebraic</td></tr>
+        <tr><td>алгебраическое выражение</td><td lang="es">expresión algebraica</td><td lang="ca">expressió algebraica</td></tr>
+        <tr><td>польза</td><td lang="es">utilidad</td><td lang="ca">utilitat</td></tr>
+        <tr><td>буква</td><td lang="es">letra</td><td lang="ca">lletra</td></tr>
+        <tr><td>знак действия</td><td lang="es">signo de operación</td><td lang="ca">signe d'operació</td></tr>
+        <tr><td>число</td><td lang="es">un número</td><td lang="ca">un nombre</td></tr>
+        <tr><td>удвоенное, в 2 раза больше</td><td lang="es">el doble</td><td lang="ca">el doble</td></tr>
+        <tr><td>утроенное, в 3 раза больше</td><td lang="es">el triple</td><td lang="ca">el triple</td></tr>
+        <tr><td>половина</td><td lang="es">la mitad</td><td lang="ca">la meitat</td></tr>
+        <tr><td>третья часть</td><td lang="es">la tercera parte</td><td lang="ca">la tercera part</td></tr>
+        <tr><td>две трети</td><td lang="es">dos tercios</td><td lang="ca">dos terços</td></tr>
+        <tr><td>плюс / минус</td><td lang="es">más / menos</td><td lang="ca">més / menys</td></tr>
+        <tr><td>шесть раз (по…)</td><td lang="es">seis veces</td><td lang="ca">sis vegades</td></tr>
+        <tr><td>делённое на (разделить на)</td><td lang="es">dividido entre (dividir entre)</td><td lang="ca">dividit entre (dividir entre)</td></tr>
+        <tr><td>умножить, разделить, прибавить, вычесть</td><td lang="es">multiplicar, dividir, sumar, restar</td><td lang="ca">multiplicar, dividir, sumar, restar</td></tr>
+        <tr><td>значение выражения</td><td lang="es">valor numérico</td><td lang="ca">valor numèric</td></tr>
+        <tr><td>подставить (число вместо буквы)</td><td lang="es">sustituir</td><td lang="ca">substituir</td></tr>
+        <tr><td>заполни таблицу</td><td lang="es">completa la tabla</td><td lang="ca">completa la taula</td></tr>
+        <tr><td>соедини стрелками</td><td lang="es">une con flechas</td><td lang="ca">unix amb fletxes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><span lang="ca">«Nombre»</span> по-валенсийски — «число», а по-испански — «имя». Число по-испански — <span lang="es">«número»</span>.</p>
+</section>
+
+<section id="lovushki">
+  <h2>Ловушки</h2>
+  <p>Эти путаницы случаются почти у всех, кто только начинает алгебру. Тем более когда задание написано не на родном языке.</p>
+
+  <h3>1. Прочитать 2<var>b</var> как «2 и <var>b</var> рядом»</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Пусть <var>b</var>&nbsp;=&nbsp;5. «Тогда 2<var>b</var>&nbsp;=&nbsp;25» — просто приписали пятёрку к двойке. Или «2<var>b</var>&nbsp;=&nbsp;2&nbsp;+&nbsp;5&nbsp;=&nbsp;7» — решили, что между ними плюс.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Между числом и буквой спрятано умножение. Когда ставишь число на место буквы, верни точку: 2<var>b</var>&nbsp;=&nbsp;2&nbsp;·&nbsp;5&nbsp;=&nbsp;10. Вспомни две коробки по 5 конфет — в них 10 конфет, а не 25 и не 7.</p>
+  </div>
+
+  <h3>2. Буква поменялась по дороге</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>2<var>b</var> — <span lang="es">«el doble de <var>d</var>»</span>. В выражении стоит буква <var>b</var>, а в словах уже <var>d</var>. Получается, что говорим про другое число.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Какая буква в выражении, такая и в словах: 2<var>b</var> — <span lang="es">«el doble de <var>b</var>»</span>. А вот 2<var>d</var> — это <span lang="es">«el doble de <var>d</var>»</span>. Пиши буквы чётко: у <var>b</var> «животик» справа, у <var>d</var> — слева. У <var>h</var> палочка высокая, у <var>n</var> — низкая.</p>
+  </div>
+
+  <h3>3. Перепутать «más 3» и «el triple»</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span lang="es">«El triple de un número»</span> записали как <var>n</var>&nbsp;+&nbsp;3. Или <span lang="es">«un número más 3»</span> записали как 3<var>n</var>. В обеих фразах есть тройка — и рука сама пишет одно и то же.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Смотри не на число, а на слово рядом с ним. <span lang="es">«Más»</span> — это плюс: <span lang="es">«un número más 3»</span> → <var>n</var>&nbsp;+&nbsp;3. <span lang="es">«Triple»</span> — это умножить на 3: <span lang="es">«el triple de un número»</span> → 3<var>n</var>. Проверка на кубиках: если <var>n</var>&nbsp;=&nbsp;4, то <var>n</var>&nbsp;+&nbsp;3&nbsp;=&nbsp;7, а 3<var>n</var>&nbsp;=&nbsp;12.</p>
+  </div>
+
+  <h3>4. Перепутать «la mitad» и «el doble»</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span lang="es">«La mitad de un número»</span> записали как 2<var>n</var>. И там, и там число 2 — вот и путаются.</p>
+    <p class="right"><span class="lbl">Так правильно</span><span lang="es">«Mitad»</span> (по-валенсийски <span lang="ca">«meitat»</span>) — половина. Половина меньше целого, значит, делим: <span class="nw"><span class="frac"><span class="n"><var>n</var></span><span class="d">2</span></span>.</span> <span lang="es">«Doble»</span> — удвоенное, оно больше, значит, умножаем: 2<var>n</var>. Проверка: если <var>n</var>&nbsp;=&nbsp;10, половина — это 5, а удвоенное — 20.</p>
+  </div>
+
+  <h3>5. Сложить раньше, чем умножить, в 6<var>x</var>&nbsp;+&nbsp;20</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Пусть <var>x</var>&nbsp;=&nbsp;5. «Сначала 5&nbsp;+&nbsp;20&nbsp;=&nbsp;25, потом 6&nbsp;·&nbsp;25&nbsp;=&nbsp;150». Сложение сделали раньше умножения.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Сначала умножение, потом сложение: 6&nbsp;·&nbsp;5&nbsp;=&nbsp;30, потом 30&nbsp;+&nbsp;20&nbsp;=&nbsp;50. В истории про кино это шесть билетов и одно ведро попкорна. А 150&nbsp;€ — это если бы попкорн купили шесть раз.</p>
+  </div>
+</section>
+
+<section id="proverka">
+  <h2>Проверь себя</h2>
+  <div class="check" data-save="final">
+    <h3>Восемь вопросов по теме</h3>
+    <script type="application/json">
+[
+  {"type":"tf","q":"Верно ли это? Запись 2b означает 2 + b.","answer":false,"hint":"Вспомни две одинаковые коробки, в каждой b конфет. Какое действие спрятано между числом и буквой?","solution":"Неверно. Число рядом с буквой — это умножение: 2b = 2 · b. Две коробки по b конфет. А 2 + b — это одна коробка и ещё две конфеты."},
+  {"type":"choice","q":"«El doble de un número» (по-валенсийски «el doble d'un nombre») — это…","options":["n + 2","2n","n/2","n − 2"],"answer":1,"hint":"Doble — удвоенное, в 2 раза больше. Какое это действие?","solution":"2n. «El doble» значит «умножить на 2». Запись n + 2 — это «un número más 2», на 2 больше, а не в 2 раза."},
+  {"type":"choice","q":"Как прочитать выражение n + 7?","options":["el doble de n","n menos 7","n más 7","siete veces n"],"answer":2,"hint":"Знак «+» по-испански — más.","solution":"«n más 7», или «un número más 7». «Menos» — это минус. «Siete veces n» — это 7n, семь раз по n."},
+  {"type":"number","q":"Чему равно 2b, если b = 8?","answer":"16","hint":"Поставь 8 на место b и верни точку: 2 · 8.","solution":"2b = 2 · 8 = 16. Не 28: между 2 и 8 стоит умножение."},
+  {"type":"choice","q":"«La mitad de un número» (по-валенсийски «la meitat d'un nombre») — это…","options":["2n","n − 2","n/2","n + 2"],"answer":2,"hint":"Mitad — половина. Половина меньше целого.","solution":"n/2. Половина — это разделить на 2. А 2n — это «el doble», удвоенное."},
+  {"type":"choice","q":"Запиши на языке алгебры: «el triple de un número más 4».","options":["n + 3 + 4","3n + 4","4n + 3","n/3 + 4"],"answer":1,"hint":"Разрежь фразу на два куска: «el triple de un número» и «más 4».","solution":"3n + 4. «El triple de un número» — умножить на 3, это 3n. «Más 4» — плюс 4."},
+  {"type":"number","q":"Найди значение выражения 6x + 20 при x = 4.","answer":"44","hint":"Напиши 6 · 4 + 20. Сначала умножение, потом сложение.","solution":"6 · 4 = 24. Потом 24 + 20 = 44. Если сначала сложить 4 + 20, получится неверный ответ 144."},
+  {"type":"number","q":"Найди значение выражения 2d/3 при d = 9. (Черта дроби — это деление.)","answer":"6","hint":"Сначала верх: 2 · 9. Потом раздели на 3.","solution":"Над чертой: 2 · 9 = 18. Делим: 18 : 3 = 6. Проверка вторым способом: треть от 9 — это 3, две трети — 6."}
+]
+    </script>
+  </div>
+</section>
+
+<section id="svyaz">
+  <h2>Связанные уроки</h2>
+  <div class="related">
+    <a href="../temas/algebra.html#leccion-1"><b>Алгебра · урок 1</b><span>Буква вместо числа: зачем нужны буквы и почему 3x значит 3 · x</span></a>
+    <a href="../temas/algebra.html#leccion-2"><b>Алгебра · урок 2</b><span>Слова превращаются в выражение: ещё фразы для перевода — «квадрат числа», «следующее число», «на 3 меньше»</span></a>
+    <a href="../temas/algebra.html#leccion-3"><b>Алгебра · урок 3</b><span>Одночлены: как называются куски вроде 2b и 6x. Это пригодится на следующих уроках темы</span></a>
+    <a href="../temas/fracciones.html#leccion-8"><b>Дроби · урок 8</b><span>Дробь от числа: почему 2d/3 — это две трети от d</span></a>
+    <a href="../temas/naturales.html#leccion-3"><b>Натуральные числа · урок 3</b><span>Что делать раньше: порядок действий — почему в 6x + 20 сначала умножают</span></a>
+  </div>
+</section>
+
+<details class="parents">
+  <summary>Для родителей</summary>
+  <p>В начале декабря в классе началась новая тема — <span lang="es">«Tema 4. Álgebra»</span>. Первый урок был вводным: читали текст о том, что такое алгебраический язык, отвечали на вопросы к нему и учились переводить в обе стороны — выражение в слова и слова в выражение. В российской школе это тема «Числовые и буквенные выражения», её проходят в 5 классе и повторяют в начале курса алгебры в 7 классе («Выражения с переменными»). Алгебраическое выражение по-русски — «буквенное выражение», буква — «переменная».</p>
+  <p>Запись в тетради в основном на испанском: <span lang="es">«¡Matemática!», «Tema 4», «Lectura», «¿En qué consiste este lenguaje?», «el doble de…»</span>. Один из вопросов записан с валенсийским словом <span lang="ca">«utilitat»</span> (польза). Сам текст для чтения в тетрадь не переписан, поэтому ответы на вопросы на странице даны по смыслу — стоит сверить их с учебником или распечаткой, если она есть.</p>
+  <p>Трудность этой темы наполовину языковая. Математика здесь простая, но чтобы выполнить задание, нужно знать слова <span lang="es">«doble», «triple», «mitad», «tercera parte», «más», «menos»</span>. Полезно выучить их как обычные иностранные слова — по словарику на этой странице. Спросите ребёнка: «Что такое буква в выражении?» Хороший ответ: «Это число, которое пока не назвали» или «число в закрытой коробке». И ещё: «Чем „на 3 больше“ отличается от „в 3 раза больше“?»</p>
+  <p>Проверка за пять минут. Назовите число, например 6, и попросите посчитать вслух: 2<var>b</var> при <var>b</var>&nbsp;=&nbsp;6 (ответ 12), <var>b</var>&nbsp;+&nbsp;2 (8), половину <var>b</var> (3). Потом наоборот: скажите фразу <span lang="es">«el doble de un número más 7»</span> и попросите записать её с буквой (2<var>n</var>&nbsp;+&nbsp;7). Если ребёнок отвечает 26 вместо 12 или пишет <var>n</var>&nbsp;+&nbsp;2 вместо 2<var>n</var> — вернитесь вместе к <a href="#blok-3">пункту 3</a> и <a href="#blok-5">пункту 5</a>.</p>
+</details>
+
+</main>
+<script src="../assets/js/topics.js"></script>
+<script src="../assets/js/notebook.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/notebook-page.js"></script>
+</body>
+</html>

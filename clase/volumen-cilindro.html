@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Объём цилиндра&nbsp;·&nbsp;Из тетради</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<!-- В Avenir Next буква π выглядит как русская «п». Пока в styles.css нет .pi, правило живёт здесь. -->
+</head>
+<body data-page="clase" data-notebook="volumen-cilindro">
+<main id="content" class="wrap clase">
+
+<header class="clase-head">
+  <p class="kicker">Из тетради · <span lang="es">Volumen, capacidad y densidad</span> / <span lang="ca">Volum, capacitat i densitat</span></p>
+  <h1>Объём цилиндра</h1>
+  <p class="clase-es"><span lang="es">Volumen del cilindro</span> / <span lang="ca">Volum del cilindre</span></p>
+  <p class="clase-meta"><span>Урок: 5 ноября</span><span>15 минут</span></p>
+  <div class="clase-learn">
+    <b>Что ты узнаешь</b>
+    <ul>
+      <li>что такое цилиндр и чем радиус отличается от диаметра;</li>
+      <li>откуда берётся формула V&nbsp;=&nbsp;<span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h и в каком порядке по ней считать;</li>
+      <li>как записать ответ в cm³ или m³ и как перевести его в литры.</li>
+    </ul>
+  </div>
+</header>
+
+<!-- 1. ЧТО БЫЛО НА УРОКЕ -->
+<section id="urok">
+  <h2>Что было на уроке</h2>
+  <p>На уроке считали <b>объём</b> банки и бака. У обеих вещей одинаковая форма. Она называется цилиндр.</p>
+  <p>В тетради большой рамкой обведена одна формула. Она главная на этой странице.</p>
+  <div class="formula">V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h</div>
+  <p>По этой формуле решили две задачи.</p>
+  <p>Первая задача — банка. На рисунке у неё высота 12&nbsp;cm. Радиус в вычислении равен 3,3&nbsp;cm. Нужно найти объём.</p>
+  <p>Вторая задача — большой бак. На рисунке у него высота 2&nbsp;m. Через всё круглое дно проведён отрезок 2&nbsp;m, а стрелка от середины до края подписана «1». Здесь сначала нашли радиус, потом объём. В конце объём перевели в литры.</p>
+  <div class="tetrad">
+    <span class="tag">Как записано в тетради</span>
+    <p>V&nbsp;=&nbsp;<span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h</p>
+    <p>V&nbsp;=&nbsp;3,14&nbsp;·&nbsp;3,3²&nbsp;·&nbsp;12 = 410</p>
+    <p>V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h = 3,14&nbsp;·&nbsp;1²&nbsp;·&nbsp;2 = 6,28&nbsp;m³ = 6.280&nbsp;dm³ = 6.280&nbsp;<span lang="ca">litres</span></p>
+  </div>
+  <p>Слов в этих записях почти нет. Только буквы, числа и единицы. Поэтому ниже мы по порядку разберём, что значит каждая буква. Потом решим обе задачи вместе, шаг за шагом.</p>
+  <p>Единицу у ответа банки мы допишем, когда будем решать: это cm³.</p>
+  <p>Такие задачи бывают и на математике, и на уроках <span lang="es">Física y Química</span> (по-валенсийски <span lang="ca">Física i Química</span>). Там объём нужен, чтобы потом считать плотность.</p>
+</section>
+
+<!-- 2. ОБЪЯСНЯЕМ С НУЛЯ -->
+<section id="obyasnyaem">
+  <h2>Объясняем с нуля</h2>
+
+  <h3 id="blok-1">Блок 1. Цилиндр — это банка</h3>
+  <p>Возьми банку газировки. Или банку кукурузы. Поставь её на стол. У этой формы есть имя: <b class="term">цилиндр <i>cilindro / cilindre</i></b>.</p>
+  <p>Посмотри на банку сверху. Ты видишь круг. Это крышка. Теперь переверни банку. Снизу такой же круг. Это дно.</p>
+  <p>Эти два круга называются <b class="term">основания <i>bases / bases</i></b>. Один круг — <b class="term">основание <i>base / base</i></b>. Основания у цилиндра одинаковые. Они лежат точно друг над другом.</p>
+  <p>Между кругами идёт стенка. Она ровная. Банка не сужается кверху и не расширяется. Какой круг внизу, такой и вверху.</p>
+  <p>Расстояние от одного основания до другого называется <b class="term">высота <i>altura / altura</i></b>. В формулах высоту пишут буквой h.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 250" role="img" aria-label="Цилиндр: два одинаковых круга-основания сверху и снизу и высота h между ними">
+      <defs><marker id="vc1-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+      <path d="M78 62V200A72 20 0 0 0 222 200V62A72 20 0 0 1 78 62Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <ellipse cx="150" cy="200" rx="72" ry="20" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M78 200A72 20 0 0 1 222 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M78 62V200A72 20 0 0 0 222 200V62" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="150" cy="62" rx="72" ry="20" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M46 62V200M40 62H52M40 200H52" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="24" y="141" font-size="32" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">h</text>
+      <text x="46" y="234" font-size="20" font-weight="650" text-anchor="middle" fill="currentColor">высота</text>
+      <path d="M236 42L205 57" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#vc1-ar)"/>
+      <text x="240" y="46" font-size="20" font-weight="700" text-anchor="start" fill="currentColor">основание</text>
+      <text x="240" y="70" font-size="19" font-weight="600" text-anchor="start" fill="var(--muted)">(крышка)</text>
+      <path d="M236 202L205 208" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#vc1-ar)"/>
+      <text x="240" y="206" font-size="20" font-weight="700" text-anchor="start" fill="currentColor">основание</text>
+      <text x="240" y="230" font-size="19" font-weight="600" text-anchor="start" fill="var(--muted)">(дно)</text>
+    </svg>
+    <figcaption>У цилиндра два одинаковых круга — основания. Расстояние между ними — высота h.</figcaption>
+  </figure>
+  <p>Цилиндров вокруг много. Стакан. Свеча. Батарейка. Бочка. Труба. Рулон бумажных полотенец. Даже монета — это цилиндр, только очень низкий.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 380 222" role="img" aria-label="Три цилиндра: высокий стакан, низкая монета и лежащая труба. У каждого отмечена высота h — расстояние между кругами">
+      <path d="M46 36V146A28 9 0 0 0 102 146V36A28 9 0 0 1 46 36Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <ellipse cx="74" cy="146" rx="28" ry="9" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M46 146A28 9 0 0 1 102 146" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M46 36V146A28 9 0 0 0 102 146V36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="74" cy="36" rx="28" ry="9" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M30 36V146M24 36H36M24 146H36" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="12" y="99" font-size="26" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">h</text>
+      <path d="M145 132V146A55 15 0 0 0 255 146V132A55 15 0 0 1 145 132Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <ellipse cx="200" cy="146" rx="55" ry="15" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M145 146A55 15 0 0 1 255 146" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M145 132V146A55 15 0 0 0 255 146V132" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="200" cy="132" rx="55" ry="15" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M130 132V146M124 132H136M124 146H136" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="130" y="123" font-size="26" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">h</text>
+      <path d="M282 70H362A10 30 0 0 1 362 130H282A10 30 0 0 0 282 70Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <ellipse cx="362" cy="100" rx="10" ry="30" fill="var(--accent)" fill-opacity="0.3"/>
+      <path d="M362 70A10 30 0 0 0 362 130" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M282 70H362A10 30 0 0 1 362 130H282" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="282" cy="100" rx="10" ry="30" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M282 150H362M282 144V156M362 144V156" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="322" y="178" font-size="26" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">h</text>
+      <text x="74" y="210" font-size="21" font-weight="650" text-anchor="middle" fill="currentColor">стакан</text>
+      <text x="200" y="210" font-size="21" font-weight="650" text-anchor="middle" fill="currentColor">монета</text>
+      <text x="322" y="210" font-size="21" font-weight="650" text-anchor="middle" fill="currentColor">труба</text>
+    </svg>
+    <figcaption>Высота — это расстояние между двумя кругами. У лежащей трубы высота — это её длина.</figcaption>
+  </figure>
+  <div class="note watch"><b>Высота — не всегда «вверх»</b>Высота цилиндра идёт от одного круга до другого. Если труба лежит, её высота — это длина трубы. Если монета лежит на столе, её высота — это толщина.</div>
+  <div class="note idea"><b>Не путай с конусом</b><b class="term">Конус <i>cono / con</i></b> похож на рожок для мороженого или на колпак. У него один круг и острая вершина. Формула у конуса другая. На этой странице мы считаем только цилиндр.</div>
+
+  <h3 id="blok-2">Блок 2. Радиус и диаметр: два отрезка в круге</h3>
+  <p>Чтобы посчитать объём банки, нужно измерить её круглое дно. У круга для этого есть два отрезка. Их легко перепутать, поэтому разберёмся спокойно.</p>
+  <p>Представь пиццу. Точка в самой середине пиццы — это <b class="term">центр <i>centro / centre</i></b>.</p>
+  <p><b class="term">Радиус <i>radio / radi</i></b> — это отрезок от центра до края. От середины пиццы до корочки. В формулах радиус пишут буквой r.</p>
+  <p><b class="term">Диаметр <i>diámetro / diàmetre</i></b> — это отрезок от края до края через центр. Разрез через всю пиццу, от корочки до корочки, через середину. Диаметр пишут буквой d.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 292" role="img" aria-label="Слева круг с радиусом r от центра до края. Справа круг с диаметром d от края до края через центр; диаметр равен двум радиусам">
+      <circle cx="95" cy="90" r="70" fill="var(--accent)" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M95 90L165 90" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="95" cy="90" r="5" fill="currentColor"/>
+      <text x="130" y="78" font-size="28" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent-text, var(--accent))">r</text>
+      <circle cx="265" cy="90" r="70" fill="var(--accent)" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M195 90L335 90" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="265" cy="90" r="5" fill="currentColor"/>
+      <text x="230" y="78" font-size="26" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent-text, var(--accent))">r</text>
+      <text x="300" y="78" font-size="26" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent-text, var(--accent))">r</text>
+      <text x="265" y="120" font-size="28" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">d</text>
+      <text x="95" y="190" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">радиус</text>
+      <text x="95" y="216" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">от центра</text>
+      <text x="95" y="240" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">до края</text>
+      <text x="265" y="190" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">диаметр</text>
+      <text x="265" y="216" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">от края до края</text>
+      <text x="265" y="240" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">через центр</text>
+      <text x="180" y="280" font-size="26" font-weight="700" text-anchor="middle" fill="currentColor">d = 2&nbsp;·&nbsp;r</text>
+    </svg>
+    <figcaption>В диаметре помещаются ровно два радиуса.</figcaption>
+  </figure>
+  <p>Посмотри на рисунок. Диаметр — это два радиуса подряд. Поэтому диаметр в два раза длиннее радиуса. А радиус — это половина диаметра.</p>
+  <div class="formula">d = 2&nbsp;·&nbsp;r &nbsp;&nbsp;&nbsp; r = d&nbsp;:&nbsp;2</div>
+  <p>Пример. Диаметр пиццы 30&nbsp;cm. Радиус: 30&nbsp;:&nbsp;2 = 15&nbsp;cm.</p>
+  <p>Теперь важное. В формуле объёма стоит буква r. Значит, в формулу идёт только радиус. А в задаче часто дают диаметр. Почему? Его проще измерить: положил линейку поперёк банки и посмотрел. Центр круга искать не надо.</p>
+  <p>Поэтому первый вопрос в любой задаче про цилиндр такой: мне дали радиус или диаметр?</p>
+  <p>Как это понять:</p>
+  <ul>
+    <li>В тексте задачи стоит слово. «<span lang="es">Radio</span>», «<span lang="ca">radi</span>» — это радиус. «<span lang="es">Diámetro</span>», «<span lang="ca">diàmetre</span>» — это диаметр.</li>
+    <li>На рисунке отрезок идёт через весь круг, от края до края. Это диаметр.</li>
+    <li>На рисунке отрезок идёт от середины до края. Это радиус.</li>
+  </ul>
+  <p>Вспомни бак из тетради. Через весь круг подписано 2&nbsp;m. Это диаметр. Стрелка от середины до края подписана 1. Это радиус: 2&nbsp;:&nbsp;2 = 1&nbsp;m.</p>
+  <div class="note watch"><b>Дали диаметр — сначала дели пополам</b>Если в задаче диаметр, первым действием найди радиус: r = d&nbsp;:&nbsp;2. И только потом открывай формулу объёма.</div>
+  <p>Подробнее про круг, радиус и диаметр — в уроке <a href="../temas/triangulos.html#leccion-6">«Окружность»</a>.</p>
+
+  <h3 id="blok-3">Блок 3. Объём: считаем слоями</h3>
+  <p><b class="term">Объём <i>volumen / volum</i></b> — это сколько места внутри. Сколько воды войдёт в банку. Сколько песка войдёт в ведро. Объём пишут буквой V.</p>
+  <p>Объём измеряют кубиками. Самый частый кубик в школе — <b class="term">кубический сантиметр <i>centímetro cúbico / centímetre cúbic</i></b>. Это кубик, у которого длина 1&nbsp;cm, ширина 1&nbsp;cm и высота 1&nbsp;cm. Он чуть меньше игрального кубика. Пишут его так: cm³.</p>
+  <p>«Объём банки 410&nbsp;cm³» значит: в банку войдёт столько воды, сколько занимают 410 таких кубиков.</p>
+  <p>Теперь вспомни коробку. Как считали её объём? Дно коробки выкладываем кубиками в один слой. Потом кладём сверху такой же слой. Потом ещё один. Слоёв столько, сколько сантиметров в высоте коробки. Значит, объём коробки — это кубики в одном слое, умноженные на число слоёв.</p>
+  <p>Сколько кубиков лежит в одном слое? Столько, сколько клеточек на дне. Число клеточек на дне называется <b class="term">площадь <i>área / àrea</i></b> дна. Получается правило:</p>
+  <div class="formula">объём = площадь основания&nbsp;·&nbsp;высота</div>
+  <p>У цилиндра всё точно так же. Представь стопку монет. Одна монета — это тонкий круглый слой. Десять монет — стопка в десять слоёв. Вот и цилиндр.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 296" role="img" aria-label="Коробка и цилиндр разрезаны на одинаковые слои. Объём равен площади дна, умноженной на высоту">
+      <path d="M16 70H116V145H16Z M116 70L144 52V127L116 145Z M16 70L44 52H144L116 70Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <path d="M16 145H116V170H16Z M116 145L144 127V152L116 170Z" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M16 95H116L144 77M16 120H116L144 102M16 145H116L144 127" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M16 70H116V170H16Z M116 70L144 52V152L116 170 M16 70L44 52H144" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M210 70V170A58 16 0 0 0 326 170V70A58 16 0 0 1 210 70Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <path d="M210 170A58 16 0 0 1 326 170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M210 70V170A58 16 0 0 0 326 170V70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="268" cy="70" rx="58" ry="16" fill="var(--accent)" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M210 145A58 16 0 0 0 326 145V170A58 16 0 0 1 210 170Z" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M210 95A58 16 0 0 0 326 95M210 120A58 16 0 0 0 326 120M210 145A58 16 0 0 0 326 145" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="80" y="212" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">4 слоя</text>
+      <text x="268" y="214" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">4 слоя</text>
+      <rect x="12" y="233" width="24" height="20" rx="3" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="1.5"/>
+      <text x="44" y="250" font-size="19" font-weight="650" text-anchor="start" fill="currentColor">в слое кубиков = клеточек дна</text>
+      <text x="180" y="284" font-size="20" font-weight="700" text-anchor="middle" fill="currentColor">объём = площадь дна&nbsp;·&nbsp;высота</text>
+    </svg>
+    <figcaption>Нижний слой — это дно. Таких слоёв столько, сколько сантиметров в высоте.</figcaption>
+  </figure>
+  <p>Чем шире круг, тем больше входит в один слой. Чем выше стопка, тем больше слоёв. Объём зависит и от круга, и от высоты.</p>
+  <div class="note idea"><b>Одна идея для коробки и для банки</b>Объём «ровного» тела — это площадь дна, умноженная на высоту. У коробки дно — прямоугольник. У цилиндра дно — круг. Разница только в форме дна.</div>
+  <p>Значит, чтобы найти объём банки, сначала нужна площадь её круглого дна. Ею займёмся в следующем блоке.</p>
+  <p>Как считают объём коробки, рассказано на странице <a href="volumen-cubo-ortoedro.html">«Объём куба и коробки»</a> и в уроке <a href="../temas/volumen.html#leccion-3">«Объём призмы и куба»</a>.</p>
+
+  <h3 id="blok-4">Блок 4. Площадь круглого дна: <span class="pi">π</span>&nbsp;·&nbsp;r²</h3>
+  <p>Дно коробки легко посчитать по клеточкам. С кругом так не выйдет. Клеточки квадратные, а край круглый. Клеточки у края получаются обрезанными.</p>
+  <p>Поэтому для круга есть готовая формула.</p>
+  <div class="formula">площадь круга = <span class="pi">π</span>&nbsp;·&nbsp;r²</div>
+  <p>В ней два новых значка. Разберём каждый.</p>
+  <p><b>Значок первый: r².</b> Читается «эр <b class="term">в квадрате <i>al cuadrado / al quadrat</i></b>». Маленькая двойка вверху говорит: умножь число само на себя.</p>
+  <div class="formula">r² = r&nbsp;·&nbsp;r</div>
+  <p>Почему «в квадрате»? Нарисуй квадрат со стороной 3&nbsp;cm. В нём 3 ряда по 3 клеточки. Всего 3&nbsp;·&nbsp;3 = 9 клеточек. Вот это и есть 3².</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 212" role="img" aria-label="Слева квадрат три на три, в нём девять клеток: три в квадрате равно девяти. Справа прямоугольник три на два, в нём шесть клеток: три умножить на два равно шести. Это разные числа">
+      <rect x="40" y="40" width="120" height="120" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M80 40V160M120 40V160M40 80H160M40 120H160" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="40" y="40" width="120" height="120" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <text x="100" y="30" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">3</text>
+      <text x="24" y="108" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">3</text>
+      <text x="100" y="198" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">3² = 3&nbsp;·&nbsp;3 = 9</text>
+      <text x="186" y="112" font-size="36" font-weight="700" text-anchor="middle" fill="currentColor">≠</text>
+      <rect x="224" y="80" width="120" height="80" fill="var(--accent)" fill-opacity="0.18"/>
+      <path d="M264 80V160M304 80V160M224 120H344" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="224" y="80" width="120" height="80" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <text x="284" y="70" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">3</text>
+      <text x="210" y="128" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">2</text>
+      <text x="284" y="198" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">3&nbsp;·&nbsp;2 = 6</text>
+    </svg>
+    <figcaption>Три в квадрате — это 9 клеток. Три умножить на два — только 6.</figcaption>
+  </figure>
+  <div class="note watch"><b>Маленькая двойка — это не «умножить на 2»</b>3² = 3&nbsp;·&nbsp;3 = 9. А 3&nbsp;·&nbsp;2 = 6. Это разные числа. Каждый раз, когда видишь r², скажи про себя: «эр умножить на эр».</div>
+  <p><b>Значок второй: <span class="pi">π</span>.</b> Это греческая буква. Читается «пи». Но это не буква-загадка, как x. Это обычное число. Его называют <b class="term">число пи <i>número pi / nombre pi</i></b>.</p>
+  <p>Число <span class="pi">π</span> чуть больше трёх. Его цифры после запятой никогда не кончаются: 3,14159… Поэтому в школе берут короткую запись.</p>
+  <div class="formula"><span class="pi">π</span> ≈ 3,14</div>
+  <p>Значок ≈ значит «примерно равно».</p>
+  <p><b>Почему площадь круга — это <span class="pi">π</span>&nbsp;·&nbsp;r²?</b> Посмотри на рисунок.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 290" role="img" aria-label="Круг вписан в большой квадрат из четырёх квадратов со стороной r. Круг занимает меньше четырёх таких квадратов, примерно 3,14">
+      <defs><pattern id="vc6-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--muted)" stroke-width="1.5"/></pattern></defs>
+      <rect x="80" y="16" width="200" height="200" fill="url(#vc6-hatch)" stroke="none"/>
+      <circle cx="180" cy="116" r="100" fill="var(--card)"/>
+      <circle cx="180" cy="116" r="100" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M180 16V216M80 116H280" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="80" y="16" width="200" height="200" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <rect x="180" y="16" width="100" height="100" fill="none" stroke="var(--accent)" stroke-width="3.5"/>
+      <path d="M180 116L280 116" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M180 116L180 16" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="180" cy="116" r="5" fill="currentColor"/>
+      <text x="234" y="74" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">r&nbsp;·&nbsp;r</text>
+      <text x="230" y="144" font-size="26" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">r</text>
+      <text x="166" y="74" font-size="26" font-weight="700" font-style="italic" text-anchor="end" fill="currentColor">r</text>
+      <text x="180" y="250" font-size="19" font-weight="600" text-anchor="middle" fill="currentColor">4 квадрата r&nbsp;·&nbsp;r — слишком много</text>
+      <text x="180" y="278" font-size="20" font-weight="700" text-anchor="middle" fill="currentColor">круг ≈ 3,14 квадрата r&nbsp;·&nbsp;r</text>
+    </svg>
+    <figcaption>Круг помещается в четыре квадрата со стороной r, но уголки остаются пустыми. Круг занимает чуть больше трёх таких квадратов — ровно <span class="pi">π</span>.</figcaption>
+  </figure>
+  <p>Построим на радиусе квадрат. Его сторона r. Его площадь r&nbsp;·&nbsp;r, то есть r².</p>
+  <p>Четыре таких квадрата целиком накрывают круг. Но уголки торчат наружу. Значит, круг меньше, чем четыре квадрата.</p>
+  <p>Если измерить очень точно, получится: круг занимает примерно 3,14 такого квадрата. Чуть больше трёх. Это и есть число <span class="pi">π</span>. И это верно для любого круга: для монеты, для пиццы, для бассейна.</p>
+  <p>Поэтому площадь круга — это «<span class="pi">π</span> раз по r²».</p>
+  <p>Пример. Радиус дна 3&nbsp;cm.</p>
+  <ul>
+    <li>Сначала r²: 3&nbsp;·&nbsp;3 = 9.</li>
+    <li>Потом умножаем на <span class="pi">π</span>: 3,14&nbsp;·&nbsp;9 = 28,26.</li>
+    <li>Площадь дна 28,26&nbsp;cm².</li>
+  </ul>
+  <p>Единица cm² читается «<b class="term">квадратный сантиметр <i>centímetro cuadrado / centímetre quadrat</i></b>». Это клеточка 1&nbsp;cm на 1&nbsp;cm. В таких клеточках измеряют площадь.</p>
+  <p>Больше про число <span class="pi">π</span> и площадь круга — в уроке <a href="../temas/areas.html#leccion-5">«Длина окружности и площадь круга»</a>. Про квадрат числа — в уроке <a href="../temas/potencias.html#leccion-1">«Что такое степень»</a>.</p>
+
+  <h3 id="blok-5">Блок 5. Формула объёма цилиндра и порядок счёта</h3>
+  <p>Теперь соберём всё вместе.</p>
+  <p>Объём — это площадь основания, умноженная на высоту. Площадь основания у цилиндра — это <span class="pi">π</span>&nbsp;·&nbsp;r². Высота — это h. Получается та самая формула из рамки в тетради:</p>
+  <div class="formula">V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h</div>
+  <p>Что значит каждая буква:</p>
+  <ul>
+    <li>V — объём (<span lang="es">volumen</span> / <span lang="ca">volum</span>). То, что мы ищем.</li>
+    <li><span class="pi">π</span> — число пи. Берём 3,14.</li>
+    <li>r — радиус основания. От центра круга до края.</li>
+    <li>h — высота. От одного круга до другого.</li>
+  </ul>
+  <figure class="figure">
+    <svg viewBox="0 0 360 298" role="img" aria-label="Формула V равно пи умножить на r в квадрате умножить на h. Пи на r в квадрате — площадь дна, h — высота. На цилиндре отмечены радиус r и высота h">
+      <text x="40" y="48" font-size="34" font-weight="700" text-anchor="middle" fill="currentColor">V</text>
+      <text x="80" y="48" font-size="34" font-weight="700" text-anchor="middle" fill="currentColor">=</text>
+      <text x="120" y="48" font-size="38" font-weight="700" text-anchor="middle" fill="currentColor" font-family="'Times New Roman', Times, Georgia, serif">π</text>
+      <text x="152" y="48" font-size="34" font-weight="700" text-anchor="middle" fill="currentColor">·</text>
+      <text x="186" y="48" font-size="34" font-weight="700" text-anchor="middle" fill="currentColor">r²</text>
+      <text x="226" y="48" font-size="34" font-weight="700" text-anchor="middle" fill="currentColor">·</text>
+      <text x="264" y="48" font-size="34" font-weight="700" text-anchor="middle" fill="currentColor">h</text>
+      <path d="M104 62Q104 72 114 72H145Q155 72 155 82Q155 72 165 72H196Q206 72 206 62" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M250 62Q250 72 258 72H260Q264 72 264 80Q264 72 268 72H270Q278 72 278 62" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <text x="155" y="106" font-size="20" font-weight="700" text-anchor="middle" fill="var(--accent-text, var(--accent))">площадь дна</text>
+      <text x="155" y="130" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">круг</text>
+      <text x="264" y="106" font-size="20" font-weight="700" text-anchor="middle" fill="currentColor">высота</text>
+      <text x="264" y="130" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">сколько слоёв</text>
+      <path d="M30 192V264A60 24 0 0 0 150 264V192A60 24 0 0 1 30 192Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <path d="M30 264A60 24 0 0 1 150 264" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M30 192V264A60 24 0 0 0 150 264V192" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="90" cy="192" rx="60" ry="24" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M90 192L150 192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="90" cy="192" r="4.5" fill="currentColor"/>
+      <text x="122" y="187" font-size="22" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">r</text>
+      <path d="M168 192V264M162 192H174M162 264H174" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="182" y="240" font-size="24" font-weight="700" font-style="italic" text-anchor="start" fill="currentColor">h</text>
+      <text x="206" y="212" font-size="21" font-weight="700" text-anchor="start" fill="currentColor">1. r&nbsp;·&nbsp;r</text>
+      <text x="206" y="246" font-size="21" font-weight="700" text-anchor="start" fill="currentColor">2. · 3,14</text>
+      <text x="206" y="280" font-size="21" font-weight="700" text-anchor="start" fill="currentColor">3. · h</text>
+    </svg>
+    <figcaption><span class="pi">π</span>&nbsp;·&nbsp;r² — это площадь круглого дна. h — сколько таких слоёв по высоте.</figcaption>
+  </figure>
+  <p><b>Удобный порядок счёта</b> — три действия.</p>
+  <ol>
+    <li>Считаем r². Умножаем радиус сам на себя.</li>
+    <li>Умножаем на <span class="pi">π</span>, то есть на 3,14. Получили площадь дна.</li>
+    <li>Умножаем на высоту h. Получили объём.</li>
+  </ol>
+  <p>Почему r² считают первым? Потому что маленькая двойка стоит только над буквой r. Она относится к радиусу и больше ни к чему. Не к числу <span class="pi">π</span> и не к высоте. Запись с маленьким числом сверху называется <b class="term">степень <i>potencia / potència</i></b>; r² — это степень. В математике есть правило: степень считают раньше, чем умножение. Про это есть урок <a href="../temas/potencias.html#leccion-6">«В каком порядке считать»</a>.</p>
+  <p>Попробуем на маленьких числах. Баночка: радиус 2&nbsp;cm, высота 5&nbsp;cm.</p>
+  <ul>
+    <li>Действие 1. r² = 2&nbsp;·&nbsp;2 = 4.</li>
+    <li>Действие 2. 3,14&nbsp;·&nbsp;4 = 12,56. Это площадь дна: 12,56&nbsp;cm².</li>
+    <li>Действие 3. 12,56&nbsp;·&nbsp;5 = 62,8. Это объём: 62,8&nbsp;cm³.</li>
+  </ul>
+  <p>В тетради это пишут одной цепочкой:</p>
+  <div class="formula">V&nbsp;=&nbsp;<span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h =&nbsp;3,14&nbsp;·&nbsp;2²&nbsp;·&nbsp;5 =&nbsp;3,14&nbsp;·&nbsp;4&nbsp;·&nbsp;5 =&nbsp;62,8&nbsp;cm³</div>
+  <p>Запись всегда начинается с «V =». Дальше каждое новое действие пишут после нового знака «=».</p>
+  <div class="note idea"><b>Множители можно переставлять</b><b class="term">Множители <i>factores / factors</i></b> — это числа, которые перемножают. Когда r² уже посчитан, остаётся перемножить три числа. Их можно умножать в любом порядке, ответ не изменится. Например, сначала 4&nbsp;·&nbsp;5 = 20, а потом 20&nbsp;·&nbsp;3,14 = 62,8. Выбирай порядок, в котором легче считать. Помни одно: двойка относится только к r. Поэтому проще всего сначала посчитать r&nbsp;·&nbsp;r, а уже потом всё остальное.</div>
+  <div class="note watch"><b>Ответ получается примерный</b>Число <span class="pi">π</span> мы взяли не целиком, а коротко: 3,14. Поэтому и объём выходит чуть-чуть неточным. Это нормально. В тетради при этом обычно ставят обычный знак «=». Знак «≈» тоже правильный.</div>
+
+  <h3 id="blok-6">Блок 6. Что писать после числа: cm³, m³ и литры</h3>
+  <p>Число без единицы — это половина ответа. «Объём 62,8» — чего? Кубиков какого размера?</p>
+  <p><b>Откуда берётся тройка в cm³.</b> Посмотри, что мы умножали. Радиус в сантиметрах. Ещё раз радиус в сантиметрах. Высоту в сантиметрах. Три раза сантиметры: cm&nbsp;·&nbsp;cm&nbsp;·&nbsp;cm. Это и записывают как cm³. Число <span class="pi">π</span> — просто число, у него единицы нет.</p>
+  <ul>
+    <li>Радиус и высота в cm — ответ в cm³.</li>
+    <li>Радиус и высота в m — ответ в m³.</li>
+  </ul>
+  <p><b class="term">Кубический метр <i>metro cúbico / metre cúbic</i></b>, m³ — это большой куб: 1&nbsp;m в длину, 1&nbsp;m в ширину, 1&nbsp;m в высоту. В него можно залезть целиком.</p>
+  <p>Радиус и высота должны быть в одинаковых единицах. Если радиус в cm, а высота в m, сначала сделай их одинаковыми.</p>
+  <p><b>А где литры?</b> Воду, сок и бензин считают литрами. <b class="term">Литр <i>litro / litre</i></b> пишут буквой l. В тетради есть связь литров с кубиками:</p>
+  <div class="formula">1&nbsp;l = 1&nbsp;dm³</div>
+  <p><b class="term">Кубический дециметр <i>decímetro cúbico / decímetre cúbic</i></b>, dm³ — это кубик 10&nbsp;cm на 10&nbsp;cm на 10&nbsp;cm. В такой кубик входит ровно один литр. Как в пакет молока.</p>
+  <p>В одном кубическом метре помещается 1.000 таких кубиков. Почему 1.000? В 1&nbsp;m помещается 10 отрезков по 10&nbsp;cm. На дно большого куба ляжет 10 рядов по 10 кубиков — 100 штук. А таких слоёв 10: 10&nbsp;·&nbsp;10&nbsp;·&nbsp;10 = 1.000. Значит:</p>
+  <div class="formula">1&nbsp;m³ = 1.000&nbsp;dm³ = 1.000&nbsp;l</div>
+  <figure class="figure">
+    <svg viewBox="0 0 360 202" role="img" aria-label="Чтобы перейти от кубических метров к кубическим дециметрам, умножаем на тысячу. Кубические дециметры и литры — одно и то же число. 6,28 кубических метра равны 6280 литрам">
+      <defs><marker id="vc8-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+      <path d="M54 70Q114 26 170 66" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#vc8-ar)"/>
+      <text x="114" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent-text, var(--accent))">· 1.000</text>
+      <path d="M190 70Q248 30 304 70" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="248" y="36" font-size="20" font-weight="650" text-anchor="middle" fill="currentColor">то же число</text>
+      <rect x="4" y="72" width="96" height="78" rx="14" fill="var(--accent)" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
+      <rect x="122" y="72" width="116" height="78" rx="14" fill="var(--accent)" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
+      <rect x="260" y="72" width="96" height="78" rx="14" fill="var(--accent)" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
+      <text x="52" y="112" font-size="32" font-weight="700" text-anchor="middle" fill="currentColor">m³</text>
+      <text x="52" y="139" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">куб 1&nbsp;m</text>
+      <text x="180" y="112" font-size="32" font-weight="700" text-anchor="middle" fill="currentColor">dm³</text>
+      <text x="180" y="139" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">куб 10&nbsp;cm</text>
+      <text x="308" y="112" font-size="32" font-weight="700" text-anchor="middle" fill="currentColor">l</text>
+      <text x="308" y="139" font-size="19" font-weight="600" text-anchor="middle" fill="var(--muted)">литры</text>
+      <path d="M103 111H115" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#vc8-ar)"/>
+      <text x="249" y="121" font-size="30" font-weight="700" text-anchor="middle" fill="currentColor">=</text>
+      <text x="52" y="188" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">6,28&nbsp;m³</text>
+      <text x="180" y="188" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">6.280&nbsp;dm³</text>
+      <text x="308" y="188" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">6.280&nbsp;l</text>
+    </svg>
+    <figcaption>Из m³ в литры: умножаем на 1.000. Запятая прыгает на три цифры вправо.</figcaption>
+  </figure>
+  <p>Как пользоваться:</p>
+  <ul>
+    <li>Объём в m³ — умножь на 1.000, получишь литры. 6,28&nbsp;m³ = 6.280&nbsp;l.</li>
+    <li>Объём в cm³ — раздели на 1.000, получишь литры. 3.140&nbsp;cm³ = 3,14&nbsp;l.</li>
+  </ul>
+  <p>Умножить на 1.000 — значит передвинуть запятую на три цифры вправо. Разделить на 1.000 — на три цифры влево.</p>
+  <div class="note watch"><b>Точка в числе 6.280</b>В испанской школе точка отделяет тысячи. 6.280 — это шесть тысяч двести восемьдесят. А дробную часть отделяет запятая: 6,28 — это шесть целых и двадцать восемь сотых. Это два разных числа.</div>
+  <div class="note life"><b>Проверь на банке газировки</b>На банке написано 330&nbsp;ml. <b class="term">Миллилитр <i>mililitro / mil·lilitre</i></b>, ml, — это тысячная часть литра, и он равен одному cm³. Значит, в банке 330&nbsp;cm³. Если у тебя в задаче про обычную банку получилось 4&nbsp;cm³ или 40.000&nbsp;cm³ — где-то потерялась запятая.</div>
+  <p>Подробно про переводы единиц — на странице <a href="unidades-volumen.html">«Единицы объёма и литры»</a>.</p>
+</section>
+
+<!-- 3. РЕШАЕМ ТАКИЕ ЗАДАНИЯ -->
+<section id="zadaniya">
+  <h2>Решаем такие задания</h2>
+  <p>Попробуй сначала решить сам на листочке. Потом открывай шаги по одному и сверяй. Большие умножения можно делать на калькуляторе, если учитель разрешает. Но порядок действий должен быть твой.</p>
+
+  <h3>Задание 1. Из тетради: банка</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 360 222" role="img" aria-label="Цилиндр-банка высотой 12 сантиметров, радиус основания 3,3 сантиметра">
+      <path d="M115 40V190A55 15 0 0 0 225 190V40A55 15 0 0 1 115 40Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <ellipse cx="170" cy="190" rx="55" ry="15" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M115 190A55 15 0 0 1 225 190" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M115 40V190A55 15 0 0 0 225 190V40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="170" cy="40" rx="55" ry="15" fill="var(--accent)" fill-opacity="0.18" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M170 190L225 190" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="170" cy="190" r="5" fill="currentColor"/>
+      <path d="M92 40V190M86 40H98M86 190H98" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="82" y="122" font-size="21" font-weight="700" text-anchor="end" fill="currentColor">12&nbsp;cm</text>
+      <text x="234" y="198" font-size="21" font-weight="700" text-anchor="start" fill="var(--accent-text, var(--accent))">r = 3,3&nbsp;cm</text>
+    </svg>
+    <figcaption>Радиус 3,3&nbsp;cm, высота 12&nbsp;cm.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>«<span lang="es">Calcula el volumen de un cilindro de 3,3&nbsp;cm de radio y 12&nbsp;cm de altura.</span>» — «Найди объём цилиндра с радиусом 3,3&nbsp;cm и высотой 12&nbsp;cm».</p><p>В тетради условие дано рисунком; слова подставлены так, как их обычно пишут в школе.</p></div>
+    <div class="step"><span class="tag">Шаг 1&nbsp;·&nbsp;Что дано</span><p>Радиус r = 3,3&nbsp;cm. Высота h = 12&nbsp;cm. Дан сразу радиус, делить пополам ничего не нужно. Обе величины в сантиметрах.</p></div>
+    <div class="step"><span class="tag">Шаг 2&nbsp;·&nbsp;Формула</span><p>V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h. Подставляем числа вместо букв: V = 3,14&nbsp;·&nbsp;3,3²&nbsp;·&nbsp;12.</p></div>
+    <div class="step"><span class="tag">Шаг 3&nbsp;·&nbsp;Сначала r²</span><p>3,3² = 3,3&nbsp;·&nbsp;3,3. Умножаем без запятых: 33&nbsp;·&nbsp;33 = 1089. В двух множителях (так называют числа, которые перемножают) после запятой по одной цифре, вместе две. Отделяем две цифры справа: 10,89.</p><p>Проверка: 3&nbsp;·&nbsp;3 = 9, а у нас чуть больше, 10,89. Похоже на правду.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 340 228" role="img" aria-label="Умножение столбиком: три целых три десятых на три целых три десятых. Тридцать три на тридцать три — тысяча восемьдесят девять. После запятой одна и одна цифра, вместе две: десять целых восемьдесят девять сотых">
+      <text x="176" y="40" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">3</text>
+      <text x="200" y="40" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">3</text>
+      <text x="188" y="42" font-size="32" font-weight="800" text-anchor="middle" fill="var(--accent-text, var(--accent))" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">,</text>
+      <text x="118" y="78" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">·</text>
+      <text x="176" y="78" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">3</text>
+      <text x="200" y="78" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">3</text>
+      <text x="188" y="80" font-size="32" font-weight="800" text-anchor="middle" fill="var(--accent-text, var(--accent))" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">,</text>
+      <path d="M104 92H214" stroke="currentColor" stroke-width="2.5"/>
+      <text x="176" y="126" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">9</text>
+      <text x="200" y="126" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">9</text>
+      <text x="152" y="160" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">9</text>
+      <text x="176" y="160" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">9</text>
+      <path d="M104 174H214" stroke="currentColor" stroke-width="2.5"/>
+      <text x="128" y="210" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">1</text>
+      <text x="152" y="210" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">0</text>
+      <text x="164" y="212" font-size="32" font-weight="800" text-anchor="middle" fill="var(--accent-text, var(--accent))" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">,</text>
+      <text x="176" y="210" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">8</text>
+      <text x="200" y="210" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">9</text>
+      <text x="232" y="40" font-size="20" font-weight="600" text-anchor="start" fill="var(--muted)">1 цифра</text>
+      <text x="232" y="78" font-size="20" font-weight="600" text-anchor="start" fill="var(--muted)">+ 1 цифра</text>
+      <text x="232" y="210" font-size="20" font-weight="700" text-anchor="start" fill="var(--accent-text, var(--accent))">= 2 цифры</text>
+    </svg>
+    <figcaption>33&nbsp;·&nbsp;33 = 1089. Две цифры после запятой — получаем 10,89.</figcaption>
+  </figure>
+    </div>
+    <div class="step"><span class="tag">Шаг 4&nbsp;·&nbsp;Умножаем на <span class="pi">π</span></span><p>3,14&nbsp;·&nbsp;10,89 = 34,1946. Это площадь дна банки: примерно 34&nbsp;cm².</p><p><b>Как посчитать без калькулятора.</b> Умножаем без запятых: 1089&nbsp;·&nbsp;314. По частям:</p><ul><li>1089&nbsp;·&nbsp;4 = 4356;</li><li>1089&nbsp;·&nbsp;10 = 10890;</li><li>1089&nbsp;·&nbsp;300 = 326700.</li></ul><p>Складываем: 4356 + 10890 + 326700 = 341946.</p><p>Теперь запятая. После запятой в 10,89 две цифры, в 3,14 тоже две, вместе четыре. Отделяем четыре цифры справа: 34,1946.</p></div>
+    <div class="step"><span class="tag">Шаг 5&nbsp;·&nbsp;Умножаем на высоту</span><p>34,1946&nbsp;·&nbsp;12 = 410,3352.</p><p><b>Как посчитать без калькулятора.</b> Без запятой: 341946&nbsp;·&nbsp;12. По частям: 341946&nbsp;·&nbsp;2 = 683892 и 341946&nbsp;·&nbsp;10 = 3419460. Складываем: 683892 + 3419460 = 4103352.</p><p>После запятой в 34,1946 было четыре цифры, в числе 12 запятой нет. Отделяем четыре цифры справа: 410,3352.</p></div>
+    <div class="step"><span class="tag">Шаг 6&nbsp;·&nbsp;Округляем</span><p><b class="term">Округлить <i>redondear / arredonir</i></b> — значит взять ближайшее «круглое» число.</p><p>Столько цифр после запятой не нужно, оставляем целое число. После запятой идёт цифра 3, она меньше 5, поэтому 410 так и остаётся: 410,3352 ≈ 410.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><b>V ≈ 410&nbsp;cm³.</b> В конце обязательно cm³: мы считали кубики.</p></div>
+    <div class="step"><span class="tag">Другой порядок</span><p>Можно сначала умножить на 12, а потом на 3,14. 10,89&nbsp;·&nbsp;12 = 130,68. 130,68&nbsp;·&nbsp;3,14 = 410,3352. Ответ тот же.</p><p>Так даже проще. 1089&nbsp;·&nbsp;12 = 13068 → две цифры после запятой → 130,68. Потом 13068&nbsp;·&nbsp;314 = 4103352 → четыре цифры после запятой → 410,3352.</p></div>
+    <div class="step"><span class="tag">Проверка здравым смыслом</span><p>410&nbsp;cm³ — это чуть больше банки газировки на 330&nbsp;ml. Для банки высотой 12&nbsp;cm подходит.</p></div>
+  </div>
+
+  <h3>Задание 2. Из тетради: бак и литры</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 360 290" role="img" aria-label="Цилиндр-бак высотой 2 метра. Диаметр основания 2 метра, радиус 1 метр">
+      <path d="M100 74V254A90 24 0 0 0 280 254V74A90 24 0 0 1 100 74Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <path d="M100 254A90 24 0 0 1 280 254" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M100 74V254A90 24 0 0 0 280 254V74" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="190" cy="74" rx="90" ry="24" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M100 40H280M100 34V46M280 34V46" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M100 46V72M280 46V72" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="190" y="28" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">d = 2&nbsp;m</text>
+      <path d="M100 74L280 74" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M190 74L280 74" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="190" cy="74" r="5" fill="currentColor"/>
+      <text x="235" y="126" font-size="21" font-weight="700" text-anchor="middle" fill="var(--accent-text, var(--accent))">r = 1&nbsp;m</text>
+      <path d="M74 74V254M68 74H80M68 254H80" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="64" y="171" font-size="21" font-weight="700" text-anchor="end" fill="currentColor">2&nbsp;m</text>
+    </svg>
+    <figcaption>Через весь круг — диаметр 2&nbsp;m. От центра до края — радиус 1&nbsp;m.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>«<span lang="ca">Calcula el volum d'un dipòsit cilíndric de 2&nbsp;m de diàmetre i 2&nbsp;m d'altura. Quants litres hi caben?</span>» — «Найди объём бака в форме цилиндра: диаметр 2&nbsp;m, высота 2&nbsp;m. Сколько литров в него входит?»</p><p>В тетради условие дано рисунком; слова подставлены по-валенсийски, как на этой странице тетради.</p></div>
+    <div class="step"><span class="tag">Шаг 1&nbsp;·&nbsp;Что дано</span><p>Высота h = 2&nbsp;m. Отрезок 2&nbsp;m идёт через весь круг. Это диаметр: d = 2&nbsp;m. Радиуса пока нет.</p></div>
+    <div class="step"><span class="tag">Шаг 2&nbsp;·&nbsp;Находим радиус</span><p>r = d&nbsp;:&nbsp;2 = 2&nbsp;:&nbsp;2 = 1&nbsp;m.</p></div>
+    <div class="step"><span class="tag">Шаг 3&nbsp;·&nbsp;Формула</span><p>V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h = 3,14&nbsp;·&nbsp;1²&nbsp;·&nbsp;2.</p></div>
+    <div class="step"><span class="tag">Шаг 4&nbsp;·&nbsp;Сначала r²</span><p>1² = 1&nbsp;·&nbsp;1 = 1. Не 2. Единица, умноженная сама на себя, остаётся единицей.</p></div>
+    <div class="step"><span class="tag">Шаг 5&nbsp;·&nbsp;Умножаем на <span class="pi">π</span></span><p>3,14&nbsp;·&nbsp;1 = 3,14. Это площадь дна: 3,14&nbsp;m².</p></div>
+    <div class="step"><span class="tag">Шаг 6&nbsp;·&nbsp;Умножаем на высоту</span><p>3,14&nbsp;·&nbsp;2 = 6,28.</p><p>Ответ в кубических метрах: V = 6,28&nbsp;m³.</p></div>
+    <div class="step"><span class="tag">Шаг 7&nbsp;·&nbsp;Переводим в dm³</span><p>В одном m³ помещается 1.000&nbsp;dm³. Умножаем: 6,28&nbsp;·&nbsp;1.000 = 6.280. Запятая прыгает на три цифры вправо: 6,28 → 62,8 → 628. Для третьего прыжка цифр не хватает — дописываем ноль: 6280. Получили 6.280&nbsp;dm³.</p></div>
+    <div class="step"><span class="tag">Шаг 8&nbsp;·&nbsp;Литры</span><p>1&nbsp;dm³ = 1&nbsp;l. Число то же самое: 6.280&nbsp;l.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><b>V = 6,28&nbsp;m³ = 6.280&nbsp;dm³ = 6.280&nbsp;<span lang="ca">litres</span>.</b> В бак входит шесть тысяч двести восемьдесят литров.</p></div>
+    <div class="step"><span class="tag">Проверка здравым смыслом</span><p>Бак ростом с высокого человека и такой же ширины. Шесть тысяч литров — это много, но для такого бака подходит.</p></div>
+  </div>
+
+  <h3>Задание 3. Стакан: дан радиус</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>«<span lang="es">Un vaso cilíndrico tiene 4&nbsp;cm de radio y 10&nbsp;cm de altura. ¿Cuál es su volumen?</span>» — «У стакана в форме цилиндра радиус 4&nbsp;cm и высота 10&nbsp;cm. Какой у него объём?»</p></div>
+    <div class="step"><span class="tag">Шаг 1&nbsp;·&nbsp;Что дано</span><p>r = 4&nbsp;cm, h = 10&nbsp;cm. Дан радиус. Единицы одинаковые.</p></div>
+    <div class="step"><span class="tag">Шаг 2&nbsp;·&nbsp;Формула</span><p>V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h = 3,14&nbsp;·&nbsp;4²&nbsp;·&nbsp;10.</p></div>
+    <div class="step"><span class="tag">Шаг 3&nbsp;·&nbsp;Сначала r²</span><p>4² = 4&nbsp;·&nbsp;4 = 16. Не 8.</p></div>
+    <div class="step"><span class="tag">Шаг 4&nbsp;·&nbsp;Умножаем на <span class="pi">π</span></span><p>3,14&nbsp;·&nbsp;16 = 50,24. Площадь дна 50,24&nbsp;cm².</p></div>
+    <div class="step"><span class="tag">Шаг 5&nbsp;·&nbsp;Умножаем на высоту</span><p>50,24&nbsp;·&nbsp;10 = 502,4. Умножить на 10 — значит сдвинуть запятую на одну цифру вправо.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><b>V = 502,4&nbsp;cm³.</b></p></div>
+    <div class="step"><span class="tag">Проверка здравым смыслом</span><p>502,4&nbsp;cm³ — это примерно пол-литра. Большой стакан. Подходит.</p></div>
+  </div>
+
+  <h3>Задание 4. Кастрюля: дан диаметр, ответ в литрах</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>«<span lang="es">Una olla cilíndrica mide 20&nbsp;cm de diámetro y 10&nbsp;cm de altura. ¿Cuántos litros caben?</span>» — «Кастрюля в форме цилиндра: диаметр 20&nbsp;cm, высота 10&nbsp;cm. Сколько литров в неё входит?»</p></div>
+    <div class="step"><span class="tag">Шаг 1&nbsp;·&nbsp;Что дано</span><p>d = 20&nbsp;cm, h = 10&nbsp;cm. Дан диаметр. Спрашивают литры.</p></div>
+    <div class="step"><span class="tag">Шаг 2&nbsp;·&nbsp;Находим радиус</span><p>r = 20&nbsp;:&nbsp;2 = 10&nbsp;cm.</p></div>
+    <div class="step"><span class="tag">Шаг 3&nbsp;·&nbsp;Формула</span><p>V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h = 3,14&nbsp;·&nbsp;10²&nbsp;·&nbsp;10.</p></div>
+    <div class="step"><span class="tag">Шаг 4&nbsp;·&nbsp;Сначала r²</span><p>10² = 10&nbsp;·&nbsp;10 = 100.</p></div>
+    <div class="step"><span class="tag">Шаг 5&nbsp;·&nbsp;Умножаем на <span class="pi">π</span></span><p>3,14&nbsp;·&nbsp;100 = 314. Площадь дна 314&nbsp;cm².</p></div>
+    <div class="step"><span class="tag">Шаг 6&nbsp;·&nbsp;Умножаем на высоту</span><p>314&nbsp;·&nbsp;10 = 3.140. Объём 3.140&nbsp;cm³.</p></div>
+    <div class="step"><span class="tag">Шаг 7&nbsp;·&nbsp;Переводим в литры</span><p>Из cm³ в литры делим на 1.000. Запятая прыгает на три цифры влево: 3.140&nbsp;:&nbsp;1.000 = 3,14.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><b>V = 3.140&nbsp;cm³ = 3,14&nbsp;l.</b> В кастрюлю входит чуть больше трёх литров.</p></div>
+  </div>
+
+  <h3>Задание 5. Какая банка больше?</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 360 256" role="img" aria-label="Банка A: радиус 2 сантиметра, высота 10 сантиметров. Банка B: радиус 4 сантиметра, высота 5 сантиметров">
+      <path d="M90 60V200A28 8 0 0 0 146 200V60A28 8 0 0 1 90 60Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <ellipse cx="118" cy="200" rx="28" ry="8" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M90 200A28 8 0 0 1 146 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M90 60V200A28 8 0 0 0 146 200V60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="118" cy="60" rx="28" ry="8" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M118 60L146 60" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="118" cy="60" r="4" fill="currentColor"/>
+      <path d="M76 60V200M70 60H82M70 200H82" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="64" y="137" font-size="21" font-weight="700" text-anchor="end" fill="currentColor">10&nbsp;cm</text>
+      <text x="118" y="38" font-size="20" font-weight="700" text-anchor="middle" fill="var(--accent-text, var(--accent))">r = 2&nbsp;cm</text>
+      <text x="118" y="246" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor">A</text>
+      <path d="M170 130V200A56 15 0 0 0 282 200V130A56 15 0 0 1 170 130Z" fill="var(--accent)" fill-opacity="0.18"/>
+      <ellipse cx="226" cy="200" rx="56" ry="15" fill="var(--accent)" fill-opacity="0.5"/>
+      <path d="M170 200A56 15 0 0 1 282 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+      <path d="M170 130V200A56 15 0 0 0 282 200V130" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="226" cy="130" rx="56" ry="15" fill="var(--accent)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M226 130L282 130" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="226" cy="130" r="4" fill="currentColor"/>
+      <path d="M298 130V200M292 130H304M292 200H304" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="310" y="172" font-size="21" font-weight="700" text-anchor="start" fill="currentColor">5&nbsp;cm</text>
+      <text x="226" y="104" font-size="20" font-weight="700" text-anchor="middle" fill="var(--accent-text, var(--accent))">r = 4&nbsp;cm</text>
+      <text x="226" y="246" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor">B</text>
+    </svg>
+    <figcaption>A — узкая и высокая. B — широкая и низкая. В какую войдёт больше?</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>«<span lang="ca">Quin pot té més volum?</span>» — «У какой банки объём больше?» Банка A: r = 2&nbsp;cm, h = 10&nbsp;cm. Банка B: r = 4&nbsp;cm, h = 5&nbsp;cm.</p></div>
+    <div class="step"><span class="tag">Шаг 1&nbsp;·&nbsp;План</span><p>Считаем объём каждой банки отдельно. Потом сравниваем два числа.</p></div>
+    <div class="step"><span class="tag">Шаг 2&nbsp;·&nbsp;Банка A</span><p>r² = 2&nbsp;·&nbsp;2 = 4. Потом 3,14&nbsp;·&nbsp;4 = 12,56. Потом 12,56&nbsp;·&nbsp;10 = 125,6. Объём A равен 125,6&nbsp;cm³.</p></div>
+    <div class="step"><span class="tag">Шаг 3&nbsp;·&nbsp;Банка B</span><p>r² = 4&nbsp;·&nbsp;4 = 16. Потом 3,14&nbsp;·&nbsp;16 = 50,24. Потом 50,24&nbsp;·&nbsp;5 = 251,2. Объём B равен 251,2&nbsp;cm³.</p></div>
+    <div class="step"><span class="tag">Шаг 4&nbsp;·&nbsp;Сравниваем</span><p>251,2 больше, чем 125,6. Причём ровно в два раза: 125,6&nbsp;·&nbsp;2 = 251,2.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><b>Больше объём у банки B.</b> В неё входит в два раза больше.</p></div>
+    <div class="step"><span class="tag">Почему так</span><p>Банка B в два раза ниже. Зато радиус у неё в два раза больше. Радиус в формуле стоит в квадрате, поэтому дно стало больше не в два, а в четыре раза: 16 вместо 4. Дно в 4 раза больше, высота в 2 раза меньше — объём в 2 раза больше. Радиус влияет на объём сильнее, чем высота.</p></div>
+  </div>
+</section>
+
+<!-- 4. ВИДЕО НА РУССКОМ -->
+<section id="video">
+  <h2>Видео на русском</h2>
+  <p>В русских видео формулу пишут чуть иначе: V = <span class="pi">π</span>R²H или V = S&nbsp;·&nbsp;h. Большие буквы R и H — это те же радиус и высота. Буква S — это площадь основания, наше <span class="pi">π</span>&nbsp;·&nbsp;r². Единицы там пишут русскими буквами: см³ — это cm³, м³ — это m³, л — это l.</p>
+  <div class="yt" data-yt="oUODfbVLD-0" data-start="0" data-end="170" data-title="Объем и площадь поверхности цилиндра (видео 44) | Подобие. Геометрия | Математика" data-channel="KhanAcademyRussian" data-dur="6:05"></div>
+  <p class="yt-why">Смотри первые 2:50. Спокойное объяснение от руки на доске: цилиндр с радиусом 4&nbsp;cm и высотой 8&nbsp;cm. Сначала считают площадь круга-основания: <span class="pi">π</span>&nbsp;·&nbsp;4² = 16<span class="pi">π</span> cm². Потом умножают на высоту: 16<span class="pi">π</span>&nbsp;·&nbsp;8 = 128<span class="pi">π</span> cm³.</p>
+  <p class="yt-why">Видно, что V&nbsp;=&nbsp;<span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h — это просто «площадь основания умножить на высоту». Следи за порядком: сначала радиус умножают сам на себя, потом на <span class="pi">π</span>, потом на высоту. Это наши три действия из блока 5. Там же объясняют, почему в ответе кубические сантиметры.</p>
+  <p class="yt-why">В ролике <span class="pi">π</span> не заменяют на 3,14 и оставляют ответ 128<span class="pi">π</span>. В тетради вместо <span class="pi">π</span> подставляют 3,14 и считают до числа: 128&nbsp;·&nbsp;3,14 = 401,92&nbsp;cm³. После 2:50 идёт площадь поверхности — на уроке её не проходили. Про литры в ролике нет: читай блок 6 на этой странице и страницу <a href="unidades-volumen.html">«Единицы объёма и литры»</a>.</p>
+  <div class="yt" data-yt="xBiWZnsxpZA" data-start="0" data-end="" data-title="Объем цилиндра. Урок 13. Геометрия 11 класс" data-channel="Онлайн-Школа с 1 по 11 класс" data-dur="4:00"></div>
+  <p class="yt-why">Запасной ролик, 4 минуты. В названии стоит «11 класс», но сам ролик простой. Цилиндр показан как стопка блинов: одинаковые круги лежат один на другом. Отсюда формула V = h&nbsp;·&nbsp;S основания = h&nbsp;·&nbsp;<span class="pi">π</span>&nbsp;·&nbsp;R². Это та же идея слоёв, что в блоке 3. Числового примера здесь нет — только идея и формула. Хорошо смотреть перед задачами, чтобы формула не казалась набором букв. У ролика есть вторая, английская звуковая дорожка: если зазвучит английский, выбери в настройках плеера (шестерёнка) дорожку «Русский».</p>
+</section>
+
+<!-- 5. СЛОВАРИК ТЕМЫ -->
+<section id="slovar">
+  <h2>Словарик темы</h2>
+  <div class="table-wrap">
+    <table class="vocab">
+      <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
+      <tbody>
+        <tr><td>цилиндр</td><td lang="es">cilindro</td><td lang="ca">cilindre</td></tr>
+        <tr><td>основание</td><td lang="es">base</td><td lang="ca">base</td></tr>
+        <tr><td>высота</td><td lang="es">altura</td><td lang="ca">altura</td></tr>
+        <tr><td>круг</td><td lang="es">círculo</td><td lang="ca">cercle</td></tr>
+        <tr><td>центр</td><td lang="es">centro</td><td lang="ca">centre</td></tr>
+        <tr><td>радиус</td><td lang="es">radio</td><td lang="ca">radi</td></tr>
+        <tr><td>диаметр</td><td lang="es">diámetro</td><td lang="ca">diàmetre</td></tr>
+        <tr><td>число пи (<span class="pi">π</span> ≈ 3,14)</td><td lang="es">número pi</td><td lang="ca">nombre pi</td></tr>
+        <tr><td>в квадрате (r²)</td><td lang="es">al cuadrado</td><td lang="ca">al quadrat</td></tr>
+        <tr><td>степень</td><td lang="es">potencia</td><td lang="ca">potència</td></tr>
+        <tr><td>множитель</td><td lang="es">factor</td><td lang="ca">factor</td></tr>
+        <tr><td>площадь</td><td lang="es">área</td><td lang="ca">àrea</td></tr>
+        <tr><td>квадратный сантиметр (cm²)</td><td lang="es">centímetro cuadrado</td><td lang="ca">centímetre quadrat</td></tr>
+        <tr><td>объём</td><td lang="es">volumen</td><td lang="ca">volum</td></tr>
+        <tr><td>кубический сантиметр (cm³)</td><td lang="es">centímetro cúbico</td><td lang="ca">centímetre cúbic</td></tr>
+        <tr><td>кубический метр (m³)</td><td lang="es">metro cúbico</td><td lang="ca">metre cúbic</td></tr>
+        <tr><td>кубический дециметр (dm³)</td><td lang="es">decímetro cúbico</td><td lang="ca">decímetre cúbic</td></tr>
+        <tr><td>литр (l)</td><td lang="es">litro</td><td lang="ca">litre</td></tr>
+        <tr><td>миллилитр (ml)</td><td lang="es">mililitro</td><td lang="ca">mil·lilitre</td></tr>
+        <tr><td>округлить</td><td lang="es">redondear</td><td lang="ca">arredonir</td></tr>
+        <tr><td>конус</td><td lang="es">cono</td><td lang="ca">con</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. ЛОВУШКИ -->
+<section id="lovushki">
+  <h2>Ловушки</h2>
+  <p>Эти путаницы случаются почти у всех, кто первый раз считает цилиндр. Посмотри на них заранее — и ты их узнаешь.</p>
+
+  <h3>Ловушка 1. В формулу попал диаметр</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Бак: через весь круг 2&nbsp;m, высота 2&nbsp;m. V = 3,14&nbsp;·&nbsp;2²&nbsp;·&nbsp;2 = 25,12&nbsp;m³. В формулу поставили диаметр.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Сначала радиус: r = 2&nbsp;:&nbsp;2 = 1&nbsp;m. Потом V = 3,14&nbsp;·&nbsp;1²&nbsp;·&nbsp;2 = 6,28&nbsp;m³. Разница в четыре раза. Отрезок через весь круг — это диаметр, его сначала делим пополам.</p>
+  </div>
+
+  <h3>Ловушка 2. r² посчитали как r&nbsp;·&nbsp;2</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>r = 3&nbsp;cm, h = 10&nbsp;cm. V = 3,14&nbsp;·&nbsp;6&nbsp;·&nbsp;10 = 188,4&nbsp;cm³. Тройку умножили на 2.</p>
+    <p class="right"><span class="lbl">Так правильно</span>3² = 3&nbsp;·&nbsp;3 = 9. V = 3,14&nbsp;·&nbsp;9&nbsp;·&nbsp;10 = 282,6&nbsp;cm³. Маленькая двойка значит «умножь число само на себя». Осторожно с радиусом 2: там 2&nbsp;·&nbsp;2 = 4 при любом способе, и путаница не видна. А с радиусом 1 видна сразу: 1² = 1, а не 2.</p>
+  </div>
+
+  <h3>Ловушка 3. Потерялась единица в ответе</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>V = 410³. Или V = 410&nbsp;cm. Или просто V = 410.</p>
+    <p class="right"><span class="lbl">Так правильно</span>V = 410&nbsp;cm³. Маленькая тройка стоит у букв cm, а не у числа. Запись 410³ значила бы 410&nbsp;·&nbsp;410&nbsp;·&nbsp;410 — это огромное число. А «cm» без тройки — это длина, а не объём.</p>
+  </div>
+
+  <h3>Ловушка 4. Запятая уехала при умножении</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>3,3&nbsp;·&nbsp;3,3 = 108,9. Или 3,3&nbsp;·&nbsp;3,3 = 1089.</p>
+    <p class="right"><span class="lbl">Так правильно</span>33&nbsp;·&nbsp;33 = 1089. После запятой у двух множителей вместе две цифры. Отделяем две: 10,89. Быстрая проверка: 3&nbsp;·&nbsp;3 = 9, значит ответ должен быть около 10, а не около 100.</p>
+  </div>
+
+  <h3>Ловушка 5. Кубические метры назвали литрами</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>6,28&nbsp;m³ = 6,28&nbsp;<span lang="ca">litres</span>.</p>
+    <p class="right"><span class="lbl">Так правильно</span>6,28&nbsp;m³ = 6.280&nbsp;dm³ = 6.280&nbsp;<span lang="ca">litres</span>. Литр — это маленький кубик dm³. В одном m³ таких кубиков 1.000. Поэтому число умножаем на 1.000.</p>
+  </div>
+
+  <p>Если умножение чисел с запятой идёт трудно, загляни в урок <a href="../temas/decimales.html#leccion-4">«Умножение десятичных»</a>.</p>
+</section>
+
+<!-- 7. ПРОВЕРЬ СЕБЯ -->
+<section id="proverka">
+  <h2>Проверь себя</h2>
+  <div class="check" data-save="final">
+    <h3>Восемь вопросов про цилиндр</h3>
+    <script type="application/json">
+[
+  {"type":"choice","q":"Диаметр круга 10 cm. Чему равен радиус?","options":["20 cm","5 cm","100 cm","10 cm"],"answer":1,"hint":"Радиус — это половина диаметра.","solution":"r = d : 2 = 10 : 2 = 5 cm."},
+  {"type":"number","q":"Чему равно 6²? Напиши только число.","answer":"36","hint":"Число умножаем само на себя: 6 · 6. Не 6 · 2.","solution":"6² = 6 · 6 = 36."},
+  {"type":"tf","q":"В формуле V&nbsp;=&nbsp;<span class=\"pi\">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h буква r — это диаметр основания.","answer":false,"hint":"Вспомни слова: radio и diámetro. С какой буквы начинается каждое?","solution":"Неверно. Буква r — это радиус (radio / radi): от центра круга до края. Если в задаче дан диаметр, его сначала делят пополам."},
+  {"type":"choice","q":"Радиус и высоту банки измерили в сантиметрах. Как правильно записать её объём?","options":["785 cm","785 cm²","785 cm³","785³"],"answer":2,"hint":"Мы умножаем сантиметры три раза: радиус, ещё раз радиус и высоту.","solution":"785 cm³. Объём измеряют кубиками, поэтому кубические сантиметры. Маленькая тройка стоит у букв cm, а не у числа."},
+  {"type":"number","q":"Цилиндр: радиус 2 cm, высота 10 cm. Возьми <span class=\"pi\">π</span> = 3,14. Найди объём в cm³. Напиши только число.","answer":["125,6","125,6 cm³","125,6 cm3","125,6 см³","125,6 см3"],"tolerance":0.05,"hint":"Три действия: сначала 2 · 2, потом умножь на 3,14, потом на 10.","solution":"r² = 2 · 2 = 4. 3,14 · 4 = 12,56. 12,56 · 10 = 125,6. Объём 125,6 cm³."},
+  {"type":"number","q":"Цилиндр: диаметр 6 cm, высота 5 cm. Возьми <span class=\"pi\">π</span> = 3,14. Найди объём в cm³. Напиши только число.","answer":["141,3","141,3 cm³","141,3 cm3","141,3 см³","141,3 см3"],"tolerance":0.05,"hint":"Дан диаметр. Сначала найди радиус: 6 : 2.","solution":"r = 6 : 2 = 3 cm. r² = 3 · 3 = 9. 3,14 · 9 = 28,26. 28,26 · 5 = 141,3. Объём 141,3 cm³."},
+  {"type":"number","q":"Бочка: радиус 1 m, высота 3 m. Возьми <span class=\"pi\">π</span> = 3,14. Сколько литров воды в неё входит? Напиши число без точки и без запятой.","answer":["9420","9420 l","9420 litres","9420 litros","9420 литров"],"tolerance":0.5,"hint":"Сначала найди объём в m³. Потом вспомни: в 1 m³ помещается 1000 литров.","solution":"r² = 1 · 1 = 1. 3,14 · 1 = 3,14. 3,14 · 3 = 9,42 m³. Литры: 9,42 · 1000 = 9420. В бочку входит 9.420 литров."},
+  {"type":"choice","q":"Две банки. A: радиус 3 cm, высота 2 cm. B: радиус 2 cm, высота 3 cm. У какой банки объём больше?","options":["У банки A","У банки B","Объёмы одинаковые","Узнать нельзя"],"answer":0,"hint":"Посчитай r² · h для каждой банки. Число <span class=\"pi\">π</span> у обеих одно и то же.","solution":"A: 3 · 3 = 9, 9 · 2 = 18, 18 · 3,14 = 56,52 cm³. B: 2 · 2 = 4, 4 · 3 = 12, 12 · 3,14 = 37,68 cm³. Больше у банки A. Радиус стоит в квадрате, поэтому он влияет сильнее, чем высота."}
+]
+    </script>
+  </div>
+</section>
+
+<!-- 8. СВЯЗАННЫЕ УРОКИ -->
+<section id="svyaz">
+  <h2>Связанные уроки</h2>
+  <div class="related">
+    <a href="../temas/volumen.html#leccion-4"><b>Тела и объёмы&nbsp;·&nbsp;урок 4</b><span>«Цилиндр»: та же формула V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h коротко и правило «сначала радиус»</span></a>
+    <a href="../temas/areas.html#leccion-5"><b>Периметры и площади&nbsp;·&nbsp;урок 5</b><span>«Длина окружности и площадь круга»: что такое число <span class="pi">π</span> и откуда <span class="pi">π</span>&nbsp;·&nbsp;r²</span></a>
+    <a href="../temas/triangulos.html#leccion-6"><b>Треугольники и фигуры&nbsp;·&nbsp;урок 6</b><span>«Окружность»: центр, радиус и диаметр</span></a>
+    <a href="../temas/potencias.html#leccion-1"><b>Степени и корни&nbsp;·&nbsp;урок 1</b><span>«Что такое степень»: почему 3² — это 3&nbsp;·&nbsp;3, а не 3&nbsp;·&nbsp;2</span></a>
+    <a href="../temas/decimales.html#leccion-4"><b>Десятичные дроби&nbsp;·&nbsp;урок 4</b><span>«Умножение десятичных»: куда ставить запятую в 3,3&nbsp;·&nbsp;3,3 и 3,14&nbsp;·&nbsp;10,89</span></a>
+  </div>
+</section>
+
+<!-- ДЛЯ РОДИТЕЛЕЙ -->
+<details class="parents">
+  <summary>Для родителей</summary>
+  <p>На уроке считали объём цилиндра по готовой формуле V = <span class="pi">π</span>&nbsp;·&nbsp;r²&nbsp;·&nbsp;h. В тетради она обведена рамкой, и по ней решены две задачи: банка (радиус 3,3&nbsp;cm, высота 12&nbsp;cm, объём около 410&nbsp;cm³) и бак (диаметр 2&nbsp;m, высота 2&nbsp;m, объём 6,28&nbsp;m³, или 6.280 литров). Сами записи почти без слов: формула, числа, единицы. На соседних страницах тетради есть и испанские слова («<span lang="es">ancho × largo × alto</span>»), и валенсийские («<span lang="ca">cub</span>», «<span lang="ca">Passa a dm³</span>», «<span lang="ca">litres</span>»), поэтому термины на странице даны на обоих языках. Дата 5 ноября стоит на странице с баком; страница с банкой без даты, она чуть более ранняя. Судя по соседним темам (литры, плотность), это может быть урок <span lang="es">Física y Química</span>, а не математики. Если знаете точно — подскажите, поправим подпись.</p>
+  <p>В российской школе формулу объёма цилиндра выводят в 11 классе, в курсе стереометрии. Число <span class="pi">π</span>, длину окружности и площадь круга проходят в 6 классе. В Испании формулу дают намного раньше, как готовый инструмент, без вывода. Поэтому здесь важно не «доказать», а понять смысл: объём — это площадь круглого дна, умноженная на высоту. В русских учебниках ту же формулу пишут большими буквами: V = <span class="pi">π</span>R²H.</p>
+  <p>Как проверить понимание за пять минут. Возьмите на кухне любую банку или кружку и линейку. Попросите измерить то, что нужно для формулы. Смотрите, что произойдёт: линейкой поперёк банки измеряется диаметр, и хороший знак — если ребёнок сам скажет «это диаметр, его надо разделить пополам». Потом пусть посчитает объём по шагам и сравнит с числом на этикетке (ml и cm³ — одно и то же). Расхождение может быть заметным — у банки газировки до четверти: банка сужается у крышки и дна, её не наливают до краёв, линейка меряет снаружи вместе со стенками. Важно, чтобы порядок числа совпал (сотни cm³, а не десятки или десятки тысяч).</p>
+  <p>О чём спросить: «Что такое r², покажи на клеточках» (правильный ответ — квадрат r на r, а не «умножить на два»), «Почему в ответе cm³, а не просто cm?», «Сколько литров в одном кубическом метре?». Если умножение чисел с запятой идёт тяжело, это отдельная трудность, не связанная с цилиндром: большие умножения можно доверить калькулятору, а порядок действий и единицу в ответе пусть называет сам.</p>
+</details>
+
+</main>
+<script src="../assets/js/topics.js"></script>
+<script src="../assets/js/notebook.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/notebook-page.js"></script>
+</body>
+</html>

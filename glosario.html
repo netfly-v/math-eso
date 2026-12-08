@@ -16,6 +16,7 @@
   <div id="list" class="cards"></div>
 </main>
 <script src="assets/js/topics.js"></script>
+<script src="assets/js/notebook.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
 var WORDS = [
@@ -24,7 +25,7 @@ var WORDS = [
   ["делимое","dividendo","dividend","division"],
   ["делитель","divisor","divisor","division"],
   ["частное","cociente","quocient","division"],
-  ["остаток","resto","resta","division"],
+  ["остаток","resto","residu","division"],
   ["слагаемое","sumando","sumand","naturales"],
   ["порядок действий","jerarquía de operaciones","jerarquia d'operacions","naturales"],
   ["степень","potencia","potència","potencias"],
@@ -33,8 +34,8 @@ var WORDS = [
   ["квадрат числа","al cuadrado","al quadrat","potencias"],
   ["квадратный корень","raíz cuadrada","arrel quadrada","potencias"],
   ["кратное","múltiplo","múltiple","divisibilidad"],
-  ["наибольший общий делитель","máximo común divisor, m.c.d.","màxim comú divisor","divisibilidad"],
-  ["наименьшее общее кратное","mínimo común múltiplo, m.c.m.","mínim comú múltiple","divisibilidad"],
+  ["наибольший общий делитель (НОД)","máximo común divisor, m.c.d.","màxim comú divisor, m.c.d.","divisibilidad"],
+  ["наименьшее общее кратное (НОК)","mínimo común múltiplo, m.c.m.","mínim comú múltiple, m.c.m.","divisibilidad"],
   ["простое число","número primo","nombre primer","divisibilidad"],
   ["целое число","número entero","nombre enter","enteros"],
   ["отрицательное","negativo","negatiu","enteros"],
@@ -96,8 +97,133 @@ var WORDS = [
   ["мода","moda","moda","estadistica"],
   ["вероятность","probabilidad","probabilitat","probabilidad"],
   ["достоверное","seguro","segur","probabilidad"],
-  ["невозможное","imposible","impossible","probabilidad"]
+  ["невозможное","imposible","impossible","probabilidad"],
+  // Из тетради: слова со страниц раздела clase/
+  ["равные (эквивалентные) дроби","fracciones equivalentes","fraccions equivalents","clase/fracciones-equivalentes"],
+  ["расширить дробь","amplificar","amplificar","clase/fracciones-equivalentes"],
+  ["несократимая дробь","fracción irreducible","fracció irreductible","clase/fracciones-equivalentes"],
+  ["общий делитель","divisor común","divisor comú","clase/fracciones-equivalentes"],
+  ["умножение крест-накрест","productos cruzados","productes creuats","clase/fracciones-equivalentes"],
+  ["заполни пропуски","completa","completa","clase/fracciones-equivalentes"],
+  ["сложение","suma","suma","clase/fracciones-suma"],
+  ["вычитание","resta","resta","clase/fracciones-suma"],
+  ["вычисли","calcula","calcula","clase/fracciones-suma"],
+  ["дроби с одинаковыми знаменателями","fracciones con el mismo denominador","fraccions amb el mateix denominador","clase/fracciones-suma"],
+  ["дроби с разными знаменателями","fracciones con distinto denominador","fraccions amb distint denominador","clase/fracciones-suma"],
+  ["общий знаменатель","común denominador, denominador común","denominador comú","clase/fracciones-suma"],
+  ["привести к общему знаменателю","reducir a común denominador","reduir a denominador comú","clase/fracciones-suma"],
+  ["умножение дробей","multiplicación de fracciones","multiplicació de fraccions","clase/fracciones-multiplicacion"],
+  ["произведение","producto","producte","clase/fracciones-multiplicacion"],
+  ["множитель","factor","factor","clase/fracciones-multiplicacion"],
+  ["дробь от дроби","fracción de una fracción","fracció d'una fracció","clase/fracciones-multiplicacion"],
+  ["числитель на числитель, знаменатель на знаменатель","numerador por numerador, denominador por denominador","numerador per numerador, denominador per denominador","clase/fracciones-multiplicacion"],
+  ["неправильная дробь","fracción impropia","fracció impròpia","clase/fracciones-multiplicacion"],
+  ["умножить на (знак «·»)","por","per","clase/fracciones-multiplicacion"],
+  ["таблица умножения","tabla de multiplicar","taula de multiplicar","clase/fracciones-multiplicacion"],
+  ["смешанные действия","operaciones combinadas","operacions combinades","clase/fracciones-operaciones-combinadas"],
+  ["скобки","paréntesis","parèntesis","clase/fracciones-operaciones-combinadas"],
+  ["сначала… потом…","primero… después…","primer… després…","clase/fracciones-operaciones-combinadas"],
+  ["результат","resultado","resultat","clase/fracciones-operaciones-combinadas"],
+  ["запятая (десятичная)","coma","coma","clase/decimal-fraccion"],
+  ["целая часть","parte entera","part entera","clase/decimal-fraccion"],
+  ["дробная часть","parte decimal","part decimal","clase/decimal-fraccion"],
+  ["сотые","centésimas","centèsimes","clase/decimal-fraccion"],
+  ["тысячные","milésimas","mil·lèsimes","clase/decimal-fraccion"],
+  ["конечная десятичная дробь","decimal exacto","decimal exacte","clase/decimal-fraccion"],
+  ["периодическая дробь","decimal periódico","decimal periòdic","clase/decimal-fraccion"],
+  ["округлить","redondear","arredonir","clase/decimal-fraccion"],
+  ["переведи из десятичной в дробь","pasa de decimal a fracción","passa de decimal a fracció","clase/decimal-fraccion"],
+  ["переведи из дроби в десятичную","pasa de fracción a decimal","passa de fracció a decimal","clase/decimal-fraccion"],
+  ["процент от числа","porcentaje de una cantidad","percentatge d'una quantitat","clase/porcentaje-cantidad"],
+  ["«из ста» (так читается значок %)","por ciento","per cent","clase/porcentaje-cantidad"],
+  ["количество","cantidad","quantitat","clase/fraccion-cantidad"],
+  ["целое, всё количество (100 %)","el total","el total","clase/fraccion-total"],
+  ["сотая часть","la centésima parte","la centèsima part","clase/porcentaje-cantidad"],
+  ["десятая часть","la décima parte","la desena part","clase/porcentaje-cantidad"],
+  ["половина","la mitad","la meitat","clase/porcentaje-cantidad"],
+  ["четверть","un cuarto, la cuarta parte","un quart, la quarta part","clase/fraccion-cantidad"],
+  ["задачи на дроби","problemas de fracciones","problemes de fraccions","clase/fraccion-cantidad"],
+  ["дробь от числа","fracción de una cantidad","fracció d'una quantitat","clase/fraccion-cantidad"],
+  ["задача","problema","problema","clase/fraccion-cantidad"],
+  ["часть, доля","parte","part","clase/fraccion-cantidad"],
+  ["от (1/3 от…)","de (del, de la, de los, de las)","de (del, de la, dels, de les)","clase/fraccion-cantidad"],
+  ["треть, третья часть","un tercio, la tercera parte","un terç, la tercera part","clase/fraccion-cantidad"],
+  ["одна девятая","un noveno","un nové","clase/fraccion-cantidad"],
+  ["сколько?","¿cuánto?, ¿cuántos?, ¿cuántas?","quant?, quants?, quantes?","clase/fraccion-cantidad"],
+  ["данные (что известно)","datos","dades","clase/fraccion-cantidad"],
+  ["найти целое по части","calcular el total","calcular el total","clase/fraccion-total"],
+  ["одна доля (дробь с числителем 1)","fracción unitaria","fracció unitària","clase/fraccion-total"],
+  ["приведение к единице","reducción a la unidad","reducció a la unitat","clase/fraccion-total"],
+  ["схема, рисунок","esquema, dibujo","esquema, dibuix","clase/fraccion-total"],
+  ["полоска (схема)","barra","barra","clase/fraccion-total"],
+  ["стоит (о цене)","vale","val","clase/fraccion-total"],
+  ["это, составляют","son","són","clase/fraccion-total"],
+  ["имеет длину","mide","mesura","clase/fraccion-total"],
+  ["весит","pesa","pesa","clase/fraccion-total"],
+  ["целый, целая","entero, entera","sencer, sencera","clase/fraccion-total"],
+  ["всего","en total","en total","clase/fraccion-total"],
+  ["разделить на (знак «:»)","entre, dividido entre","entre, dividit entre","clase/fraccion-total"],
+  ["участок земли","parcela","parcel·la","clase/fraccion-total"],
+  ["площадь (участка, поверхности)","superficie","superfície","clase/fraccion-total"],
+  ["бак","depósito","dipòsit","clase/fraccion-total"],
+  ["вместимость","capacidad","capacitat","clase/unidades-volumen"],
+  ["полный","lleno","ple","clase/fraccion-total"],
+  ["проверка","comprobación","comprovació","clase/fraccion-total"],
+  ["грань","cara","cara","clase/volumen-cubo-ortoedro"],
+  ["ребро","arista","aresta","clase/volumen-cubo-ortoedro"],
+  ["вершина","vértice","vèrtex","clase/volumen-cubo-ortoedro"],
+  ["прямоугольный параллелепипед («коробка»)","ortoedro, prisma rectangular","ortoedre, prisma rectangular","clase/volumen-cubo-ortoedro"],
+  ["кубический сантиметр (cm³)","centímetro cúbico","centímetre cúbic","clase/unidades-volumen"],
+  ["кубический метр (m³)","metro cúbico","metre cúbic","clase/unidades-volumen"],
+  ["длина","largo","llarg","clase/volumen-cubo-ortoedro"],
+  ["ширина","ancho","ample","clase/volumen-cubo-ortoedro"],
+  ["высота (размер коробки или бруска)","alto","alt","clase/volumen-cubo-ortoedro"],
+  ["брусок","bloque","bloc","clase/volumen-cubo-ortoedro"],
+  ["«в кубе»","al cubo","al cub","clase/volumen-cubo-ortoedro"],
+  ["центр","centro","centre","clase/volumen-cilindro"],
+  ["число пи","número pi","nombre pi","clase/volumen-cilindro"],
+  ["кубический дециметр (dm³)","decímetro cúbico","decímetre cúbic","clase/unidades-volumen"],
+  ["литр","litro","litre","clase/unidades-volumen"],
+  ["единицы объёма","unidades de volumen","unitats de volum","clase/unidades-volumen"],
+  ["миллилитр","mililitro","mil·lilitre","clase/unidades-volumen"],
+  ["переведи в dm³","pasa a dm³","passa a dm³","clase/unidades-volumen"],
+  ["плотность","densidad","densitat","clase/densidad"],
+  ["масса","masa","massa","clase/densidad"],
+  ["вещество","sustancia","substància","clase/densidad"],
+  ["вода","agua","aigua","clase/densidad"],
+  ["плавает","flota","sura","clase/densidad"],
+  ["тонет","se hunde","s'afona, s'enfonsa","clase/densidad"],
+  ["больше, чем","mayor que","major que","clase/densidad"],
+  ["меньше, чем","menor que","menor que","clase/densidad"],
+  ["грамм","gramo (g)","gram (g)","clase/densidad"],
+  ["граммов на кубический сантиметр","gramos por centímetro cúbico (g/cm³)","grams per centímetre cúbic (g/cm³)","clase/densidad"],
+  ["алгебра","álgebra","àlgebra","clase/lenguaje-algebraico"],
+  ["алгебраический язык","lenguaje algebraico","llenguatge algebraic","clase/lenguaje-algebraico"],
+  ["алгебраическое выражение","expresión algebraica","expressió algebraica","clase/lenguaje-algebraico"],
+  ["значение выражения","valor numérico","valor numèric","clase/lenguaje-algebraico"],
+  ["буква","letra","lletra","clase/lenguaje-algebraico"],
+  ["число (какое-то)","un número","un nombre","clase/lenguaje-algebraico"],
+  ["удвоенное, в 2 раза больше","el doble","el doble","clase/lenguaje-algebraico"],
+  ["утроенное, в 3 раза больше","el triple","el triple","clase/lenguaje-algebraico"],
+  ["две трети","dos tercios","dos terços","clase/lenguaje-algebraico"],
+  ["плюс / минус","más / menos","més / menys","clase/lenguaje-algebraico"],
+  ["шесть раз (по…)","seis veces","sis vegades","clase/lenguaje-algebraico"],
+  ["умножить, разделить, прибавить, вычесть","multiplicar, dividir, sumar, restar","multiplicar, dividir, sumar, restar","clase/lenguaje-algebraico"],
+  ["польза","utilidad","utilitat","clase/lenguaje-algebraico"],
+  ["чтение (вводный текст)","lectura","lectura","clase/lenguaje-algebraico"],
+  ["тема (глава учебника)","tema","tema","clase/lenguaje-algebraico"],
+  ["заполни таблицу","completa la tabla","completa la taula","clase/lenguaje-algebraico"],
+  ["соедини стрелками","une con flechas","unix amb fletxes","clase/lenguaje-algebraico"]
 ];
+// 4-е поле: slug темы основного курса ("fracciones" → temas/fracciones.html)
+// или путь от корня сайта со слешем ("clase/fracciones-suma" → clase/fracciones-suma.html).
+function wordHref(target) {
+  if (target.indexOf("/") < 0) return "temas/" + target + ".html";
+  var hash = target.indexOf("#") >= 0 ? target.slice(target.indexOf("#")) : "";
+  var path = hash ? target.slice(0, target.indexOf("#")) : target;
+  if (!/\.html$/.test(path)) path += ".html";
+  return path + hash;
+}
 var list = document.getElementById("list");
 var input = document.getElementById("q");
 function draw() {
@@ -108,7 +234,7 @@ function draw() {
     if (needle && blob.indexOf(needle) < 0) return;
     var a = document.createElement("a");
     a.className = "card";
-    a.href = "temas/" + w[3] + ".html";
+    a.href = wordHref(w[3]);
     a.innerHTML = "<strong>" + w[0] + "</strong><span>" + w[1] + "</span><small>" + w[2] + "</small>";
     list.appendChild(a);
   });
