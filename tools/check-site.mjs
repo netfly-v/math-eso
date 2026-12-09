@@ -17,8 +17,11 @@
     большинстве телефонов; остальные — с reduce;
   - phone-360-sans (светлая тема) — только раскладка, шрифт подменён на Arial/Helvetica (как Roboto на Android):
     проверяет, что подписи и строки не налезают с другим шрифтом;
-  - phone-landscape 844×390 — только раскладка страниц clase/ (телефон боком: липкие панели не съели экран).
-  После нажатий (все шаги открыты, тесты пройдены, «Для родителей» раскрыт) раскладка проверяется ещё раз,
+  - phone-landscape 844×390 — только раскладка страниц clase/ (телефон боком: липкие панели не съели экран);
+  - tablet-820-temas (светлая тема) — только раскладка всех temas/*.html, которых нет в основном прогоне
+    (защита старых тем от регрессий CSS; только в прогоне по умолчанию, без --all и --pages).
+  После нажатий (все шаги открыты, тесты пройдены, в первом вопросе каждого теста — а на phone-360 во всех
+  вопросах — открыты «Подсказка» и «Показать решение», «Для родителей» раскрыт) раскладка проверяется ещё раз,
   скриншот в раскрытом виде — <страница>--open.png.
 
   Результат: сводка в stdout, tools/report.json, скриншоты tools/shots/<устройство>-<тема>/<страница>.png.
@@ -71,7 +74,9 @@ const DEVICES = [
 /* Дополнительные прогоны «только раскладка» (без нажатий), в первой теме из --themes. */
 const EXTRA = [
   { id: "phone-360-sans", width: 360, height: 800, kind: "phone", layoutOnly: true, font: "Arial, Helvetica, sans-serif" },
-  { id: "phone-landscape", width: 844, height: 390, kind: "phone", layoutOnly: true, claseOnly: true }
+  { id: "phone-landscape", width: 844, height: 390, kind: "phone", layoutOnly: true, claseOnly: true },
+  /* старые темы на одном планшете: только в прогоне по умолчанию (в --all они и так идут на всех устройствах) */
+  { id: "tablet-820-temas", width: 820, height: 1180, kind: "tablet", layoutOnly: true, temasOnly: true }
 ];
 const wanted = args.devices ? String(args.devices).split(",").map((s) => s.trim()) : null;
 const devices = wanted ? DEVICES.filter((d) => wanted.includes(d.id)) : DEVICES;
@@ -295,7 +300,7 @@ function layoutProbe(opts) {
     [".banner span", 13, "метка баннера"],
     [".path .n", 13, "номер в списке тем"],
     [".stars", 13, "звёзды"],
-    [".frac", 13, "цифры дроби (0,86 от текста вокруг)"],
+    [".frac", 15, "цифры дроби (0,86 от текста вокруг)"],
     ["sup, sub", 12, "степень / индекс"]
   ];
   out.labels = {};
@@ -390,8 +395,11 @@ function layoutProbe(opts) {
   if (small > 5) out.errors.push("…и ещё " + (small - 5) + " мест с текстом мельче 16px");
   if (lowContrast > 4) out.warnings.push("…и ещё " + (lowContrast - 4) + " мест с низким контрастом");
   if (smallSvg > 5) (strictSvg ? out.errors : out.warnings).push("…и ещё " + (smallSvg - 5) + " подписей в SVG мельче 16px");
-  /* цели для пальца */
+  /* цели для пальца: ниже 44px — ошибка; уже 44px или ближе 8px к соседней цели — предупреждение */
   let tiny = 0;
+  let narrowT = 0;
+  let closeT = 0;
+  const tgs = [];
   const targets = "button, .navbtn, .opt, .sheet a.row, .toc a, .yt-play, .yt-open, .card, .nb-card, .related a, .nb-pager a, a.primary, a.ghost, .parents summary, .path a, .banner";
   (scope || document).querySelectorAll(targets).forEach((el) => {
     if (!visible(el)) return;
@@ -400,8 +408,54 @@ function layoutProbe(opts) {
       tiny += 1;
       if (tiny <= 6) out.errors.push("цель меньше 44px по высоте (" + Math.round(r.height) + "px): " + desc(el));
     }
+    if (r.width < 43.5) {
+      narrowT += 1;
+      if (narrowT <= 4) out.warnings.push("цель уже 44px (" + Math.round(r.width) + "px): " + desc(el));
+    }
+    /* слой: липкая или фиксированная панель над текстом при прокрутке — с целями под ней не сравниваем */
+    let layer = null;
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const pos = getComputedStyle(e).position;
+      if (pos === "fixed" || pos === "sticky") { layer = e; break; }
+    }
+    tgs.push({ el, r, layer });
   });
   if (tiny > 6) out.errors.push("…и ещё " + (tiny - 6) + " маленьких целей");
+  if (narrowT > 4) out.warnings.push("…и ещё " + (narrowT - 4) + " целей уже 44px");
+  /* Соседи: в одном ряду (перекрываются по высоте) или в одном столбце (перекрываются по ширине).
+     Широкие строки списка одна под другой (меню, ≥ 200px каждая) — обычный список, их не считаем.
+     Пары собираем по общему контейнеру: одна строка на ряд чипов или кнопок. */
+  const closeGroups = new Map();
+  const shortDesc = (el) => desc(el).split(" «")[0];
+  /* в примере — без классов: .on / .done у кнопок-точек меняются от урока к уроку */
+  const plainDesc = (el) => el.tagName.toLowerCase() + desc(el).slice(shortDesc(el).length);
+  for (let i = 0; i < tgs.length; i++) {
+    for (let j = i + 1; j < tgs.length; j++) {
+      const a = tgs[i];
+      const b = tgs[j];
+      if (a.layer !== b.layer || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const gx = Math.max(a.r.left, b.r.left) - Math.min(a.r.right, b.r.right);
+      const gy = Math.max(a.r.top, b.r.top) - Math.min(a.r.bottom, b.r.bottom);
+      const gap = gy < -4 && gx < 7.5 ? gx : gx < -4 && gy < 7.5 ? gy : null;
+      if (gap == null) continue;
+      if (gx < -4 && Math.min(a.r.width, b.r.width) >= 200) continue;
+      const up = new Set();
+      for (let e = a.el.parentElement; e; e = e.parentElement) up.add(e);
+      let lca = b.el.parentElement;
+      while (lca && !up.has(lca)) lca = lca.parentElement;
+      const key = lca ? shortDesc(lca) : "body";
+      const g = closeGroups.get(key) || { n: 0, min: Infinity, first: plainDesc(a.el) + " и " + plainDesc(b.el) };
+      g.n += 1;
+      g.min = Math.min(g.min, gap);
+      closeGroups.set(key, g);
+    }
+  }
+  closeGroups.forEach((g, key) => {
+    closeT += 1;
+    if (closeT > 4) return;
+    out.warnings.push((g.min < -0.5 ? "цели для пальца налезают друг на друга" : "цели для пальца ближе 8px друг к другу (зазор " + Math.max(0, Math.round(g.min)) + "px)") + " в " + key + ": " + (g.n > 1 ? g.n + " пар, например " : "") + g.first);
+  });
+  if (closeT > 4) out.warnings.push("…и ещё " + (closeT - 4) + " групп целей ближе 8px");
   if (scope) return out;
   document.querySelectorAll(".yt-icon").forEach((el) => {
     if (!visible(el)) return;
@@ -439,6 +493,72 @@ function layoutProbe(opts) {
     termBlocks += 1;
     if (termBlocks <= 3) out.errors.push("<b> посреди текста встал отдельной строкой (display: block), предложение рвётся: " + desc(b));
   });
+
+  /* Карточка (p или li со своим фоном или рамкой) уже родителя больше чем на 20px: рядом с соседними блоками
+     выглядит обрезанной (так было с p.remind на планшете, когда абзацам ограничили ширину).
+     Рамка — это обводка слева и справа; одна полоса сбоку (p.yt-why) — оформление абзаца, не карточка. */
+  const colorOn = (s) => { const c = parseColor(s); return !!c && c[3] > 0.05; };
+  let cutCards = 0;
+  main.querySelectorAll("p, li").forEach((el) => {
+    if (!visible(el) || el.closest("svg, table, .sheet, .toc")) return;
+    const cs = getComputedStyle(el);
+    if (!/^(block|list-item|flow-root)$/.test(cs.display) || cs.float !== "none" || /absolute|fixed/.test(cs.position)) return;
+    const framed = ["Right", "Left"].every((s) => parseFloat(cs["border" + s + "Width"]) > 0 && cs["border" + s + "Style"] !== "none" && colorOn(cs["border" + s + "Color"]));
+    if (!framed && !colorOn(cs.backgroundColor) && cs.backgroundImage === "none") return;
+    const par = el.parentElement;
+    const pcs = getComputedStyle(par);
+    if (/flex/.test(pcs.display) && !/column/.test(pcs.flexDirection)) return;
+    if (/grid/.test(pcs.display) && pcs.gridTemplateColumns.trim().split(/\s+/).length > 1) return;
+    const inner = par.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight);
+    const w = el.getBoundingClientRect().width;
+    if (inner - w <= 20) return;
+    cutCards += 1;
+    if (cutCards <= 3) out.warnings.push("карточка со своим фоном или рамкой уже колонки на " + Math.round(inner - w) + "px (" + Math.round(w) + " из " + Math.round(inner) + "px) — рядом с соседними блоками выглядит обрезанной: " + desc(el));
+  });
+  if (cutCards > 3) out.warnings.push("…и ещё " + (cutCards - 3) + " карточек уже колонки");
+
+  /* Число строк текста в блоке: центры прямоугольников строк, сгруппированные по высоте (дробь — та же строка). */
+  const rg0 = document.createRange();
+  const lineCount = (nodes, lh) => {
+    const ys = [];
+    nodes.forEach((n) => {
+      rg0.selectNodeContents(n);
+      for (const b of rg0.getClientRects()) if (b.width > 0.5 && b.height > 0.5) ys.push((b.top + b.bottom) / 2);
+    });
+    ys.sort((x, y) => x - y);
+    let lines = ys.length ? 1 : 0;
+    for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] > lh * 0.6) lines += 1;
+    return lines;
+  };
+  const lhOf = (cs) => parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+
+  /* Тесная таблица: столбец уже 110px, а в ячейке больше трёх строк. */
+  let cramped = 0;
+  main.querySelectorAll("td, th").forEach((cell) => {
+    if (!visible(cell)) return;
+    const w = cell.getBoundingClientRect().width;
+    if (w >= 110 || !cell.textContent.trim()) return;
+    const n = lineCount([cell], lhOf(getComputedStyle(cell)));
+    if (n <= 3) return;
+    cramped += 1;
+    if (cramped <= 3) out.warnings.push("тесная таблица: столбец " + Math.round(w) + "px, в ячейке " + n + " строк(и) — " + desc(cell));
+  });
+  if (cramped > 3) out.warnings.push("…и ещё " + (cramped - 3) + " тесных ячеек в таблицах");
+
+  /* «Воздух»: у текста в несколько строк межстрочный интервал не меньше 1,4 (заголовки и крупный текст не в счёт). */
+  let tightLh = 0;
+  main.querySelectorAll("p, li, td, th, dd, figcaption, blockquote, .note, .step, .q-text, .feedback, .yt-why, .clase-learn, .opt").forEach((el) => {
+    if (!visible(el) || el.closest("svg, .formula, pre, .frac")) return;
+    const cs = getComputedStyle(el);
+    const fz = parseFloat(cs.fontSize);
+    const lh = lhOf(cs);
+    if (fz >= 20 || lh / fz >= 1.395) return;
+    const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3 && n.nodeValue.trim());
+    if (!own.length || lineCount(own, lh) < 2) return;
+    tightLh += 1;
+    if (tightLh <= 3) out.warnings.push("тесные строки: межстрочный интервал " + (lh / fz).toFixed(2).replace(".", ",") + " (нужно не меньше 1,4) у текста в несколько строк: " + desc(el));
+  });
+  if (tightLh > 3) out.warnings.push("…и ещё " + (tightLh - 3) + " блоков с тесными строками");
 
   /* Выражение с дробью разорвано по строкам: дробь в конце строки, а знак («+», «=», «:», «.») — на следующей,
      или знак действия в конце строки, а дробь — на следующей. Перенос перед «=» в начале своего .nw — нормально. */
@@ -501,40 +621,104 @@ function layoutProbe(opts) {
   });
   if (fracBreaks > 5) (strictSvg ? out.errors : out.warnings).push("…и ещё " + (fracBreaks - 5) + " разорванных выражений с дробями");
 
-  /* Длина строки на планшете: в первой строке абзаца не больше ~75 знаков (дальше глаз теряет начало следующей). */
+  /* Число — знак — число («3 · 3», «18 : 3») или число — единица («5 cm», «0,92 g», «25 %») разорваны по строкам.
+     Разрыв у «=» разрешён: так переносим длинную цепочку. Внутри .nw, code, pre, svg и дробей не ищем.
+     Лечится неразрывным пробелом: node tools/nw-math.mjs (в тестах clase/ его ставит quiz.js). */
+  const NUM_OP = /(?:\d[a-z]|[\d²³])[\s\u00a0]+[·:×+−][\s\u00a0]+\d/g; /* и одночлен: «6x + 20» */
+  const NUM_UNIT = /\d[\s\u00a0]+(?:(?:cm|dm|mm|km|kg|ml|m|g|l)[²³]?(?![A-Za-zÀ-ɏЀ-ӿ])|%|€)/g;
+  const rgN = document.createRange();
+  const charBox = (node, i) => {
+    rgN.setStart(node, i);
+    rgN.setEnd(node, i + 1);
+    const rs = rgN.getClientRects();
+    return rs.length ? rs[0] : null;
+  };
+  let numBreaks = 0;
+  const twN = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  for (let t = twN.nextNode(); t; t = twN.nextNode()) {
+    const s = t.nodeValue;
+    if (!/\d/.test(s)) continue;
+    const pe = t.parentElement;
+    if (!pe || pe.closest(".nw, code, pre, svg, script, style, .frac") || !visible(pe)) continue;
+    [NUM_OP, NUM_UNIT].forEach((re) => {
+      re.lastIndex = 0;
+      for (let m = re.exec(s); m; m = re.exec(s)) {
+        re.lastIndex = m.index + 1; /* цепочка «2 · 3 · 4»: и «2 · 3», и «3 · 4» */
+        const a = charBox(t, m.index);
+        const z = charBox(t, m.index + m[0].length - 1);
+        if (!a || !z) continue;
+        if (Math.abs((a.top + a.bottom) / 2 - (z.top + z.bottom) / 2) <= Math.max(a.height, z.height) * 0.6) continue;
+        numBreaks += 1;
+        if (numBreaks > 5) continue;
+        const ctx = s.slice(Math.max(0, m.index - 25), m.index + m[0].length + 15).replace(/\s+/g, " ").trim();
+        out.warnings.push((re === NUM_OP ? "число и знак" : "число и единица") + " на разных строках («" + m[0].replace(/[\s\u00a0]+/g, " ") + "») — нужен &nbsp; (node tools/nw-math.mjs): «…" + ctx + "…» в " + desc(blockOf(pe)).split(" «")[0]);
+      }
+    });
+  }
+  if (numBreaks > 5) out.warnings.push("…и ещё " + (numBreaks - 5) + " разрывов «число — знак / единица»");
+
+  /* Длина строки на планшете: не больше ~75 знаков (дальше глаз теряет начало следующей).
+     Мерим первую строку абзаца (p, li), а у блоков с текстом прямо внутри (.note, .step, .clase-learn) —
+     строку, где начинается этот текст (заголовок-<b> заметки бывает отдельной короткой строкой).
+     Глаз теряется, когда строк много: 76–80 знаков считаем длинной строкой, только если в блоке от трёх
+     строк текста (без заголовка-<b>); больше 80 — в любом блоке, и в одну строку тоже. */
   if (vw >= 700) {
     let worst = null;
-    main.querySelectorAll("p, li").forEach((el) => {
+    main.querySelectorAll("p, li, .note, .step, .clase-learn").forEach((el) => {
       if (!visible(el) || el.closest("table, .formula, pre, .tetrad, .q, .yt-card, .sheet")) return;
-      if (el.textContent.trim().length < 160) return;
+      if (el.textContent.trim().length < 76) return;
+      const isPara = el.matches("p, li");
+      if (!isPara && !Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.nodeValue.trim())) return;
       const pos = [];
+      const textNodes = [];
+      const headB = isPara ? null : el.querySelector(":scope > b:first-child");
       const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let t = tw.nextNode(); t; t = tw.nextNode()) {
         if (t.parentElement.closest(".frac, svg")) continue;
+        if (!(headB && headB.contains(t))) textNodes.push(t);
         for (let i = 0; i < t.nodeValue.length; i++) pos.push([t, i]);
       }
       if (pos.length < 2 || pos.length > 4000) return;
       const rg = document.createRange();
       const topAt = (k) => { rg.setStart(pos[k][0], pos[k][1]); rg.setEnd(pos[k][0], pos[k][1] + 1); const rs = rg.getClientRects(); return rs.length ? rs[0].top : null; };
+      const blank = (k) => /\s/.test(pos[k][0].nodeValue[pos[k][1]]);
       let k0 = 0;
-      while (k0 < pos.length && /\s/.test(pos[k0][0].nodeValue[pos[k0][1]])) k0 += 1;
+      while (k0 < pos.length && (blank(k0) || (!isPara && pos[k0][0].parentNode !== el))) k0 += 1;
       const t0 = k0 < pos.length ? topAt(k0) : null;
       if (t0 == null) return;
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 28;
+      /* начало строки: первый знак не выше строки k0; конец: первый знак ниже неё */
+      const before = (k) => { const t = topAt(k); return t != null && t < t0 - lh / 2; };
       const past = (k) => { const t = topAt(k); return t != null && t > t0 + lh / 2; };
-      let lo = k0;
-      let hi = pos.length - 1;
-      if (!past(hi)) return;
-      while (lo < hi) { const mid = (lo + hi) >> 1; if (past(mid)) hi = mid; else lo = mid + 1; }
-      const n = lo - k0;
+      let lo = 0;
+      let hi = k0;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (before(mid)) lo = mid + 1; else hi = mid; }
+      let start = lo;
+      while (start < k0 && blank(start)) start += 1;
+      lo = k0;
+      hi = pos.length - 1;
+      while (hi > k0 && blank(hi)) hi -= 1; /* у пробелов в конце (перевод строки в разметке) нет прямоугольника */
+      let end;
+      if (!past(hi)) {
+        end = hi + 1;
+      } else {
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (past(mid)) hi = mid; else lo = mid + 1; }
+        end = lo;
+      }
+      const n = end - start;
+      if (n <= 75 || (n <= 80 && lineCount(textNodes, lh) < 3)) return;
       if (!worst || n > worst.n) worst = { n, el };
     });
-    if (worst && worst.n > 75) out.warnings.push("длинная строка: " + worst.n + " знаков в первой строке абзаца (удобно ≤ 75): " + desc(worst.el));
+    if (worst) out.warnings.push("длинная строка: " + worst.n + " знаков в строке (удобно ≤ 75): " + desc(worst.el));
   }
 
-  /* Подписи в SVG: налезают друг на друга, пересекают рамку (rect с обводкой) или упираются в неё боком. */
+  /* Подписи в SVG: налезают друг на друга, пересекают рамку (rect с обводкой) или упираются в неё боком,
+     лежат на линии или контуре; контраст подписи с тем, что под ней. */
   let svgOverlap = 0;
   const svgWarn = (m) => { svgOverlap += 1; if (svgOverlap <= 4) out.warnings.push(m); };
+  let svgOnLine = 0;
+  let svgLowContrast = 0;
+  const SHAPE_SKIP = "defs, marker, pattern, clipPath, mask, symbol";
   main.querySelectorAll("svg").forEach((svg) => {
     if (!visible(svg) || svg.classList.contains("arc-digit") || svg.closest(".yt")) return;
     /* одиночная запятая или точка между цифрами (запись «3,3» столбиком) налезает на цифры нарочно — её не считаем */
@@ -571,6 +755,124 @@ function layoutProbe(opts) {
         }
       });
     });
+    /* Подпись лежит на линии: осевая линия обводки (line, path, polyline, polygon, circle, ellipse) проходит
+       через середину подписи. Точки берём вдоль линии через ~2px экрана. Подпись с «ореолом»
+       (paint-order: stroke — обводка цветом фона под буквами) читается и на линии — её не считаем.
+       Бледные линии (сетка, контраст с фоном меньше 1,6:1) тоже не считаем. */
+    const base = bgOf(svg);
+    const strokeShapes = Array.from(svg.querySelectorAll("line, path, polyline, polygon, circle, ellipse")).filter((el) => {
+      if (el.closest(SHAPE_SKIP) || typeof el.getTotalLength !== "function") return false;
+      if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+      const b = el.getBoundingClientRect();
+      if (b.width + b.height <= 0) return false;
+      const cs = getComputedStyle(el);
+      const sc = parseColor(cs.stroke);
+      if (!sc || !(parseFloat(cs.strokeWidth) > 0)) return false;
+      let a = sc[3] * parseFloat(cs.strokeOpacity || "1");
+      for (let e = el; e && e !== svg; e = e.parentElement) a *= parseFloat(getComputedStyle(e).opacity);
+      if (a < 0.3) return false;
+      return !base || base === "skip" || ratio(mixC([sc[0], sc[1], sc[2], a], base), base) >= 1.6;
+    });
+    /* залитые фигуры: под подписью (для контраста) и над линией (непрозрачная подложка прячет линию) */
+    const fills = Array.from(svg.querySelectorAll("rect, path, polygon, circle, ellipse")).filter((el) => !el.closest(SHAPE_SKIP) && visible(el)).map((el) => {
+      const cs = getComputedStyle(el);
+      const f = parseColor(cs.fill);
+      let a = f ? f[3] * parseFloat(cs.fillOpacity) : 0;
+      for (let e = el; e && e !== svg; e = e.parentElement) a *= parseFloat(getComputedStyle(e).opacity);
+      return f && a > 0.02 ? { el, f, a, r: el.getBoundingClientRect() } : null;
+    }).filter(Boolean);
+    const inFill = (sh, x, y) => {
+      if (x < sh.r.left || x > sh.r.right || y < sh.r.top || y > sh.r.bottom) return false;
+      const m = sh.el.getScreenCTM();
+      return !!m && sh.el.isPointInFill(new DOMPoint(x, y).matrixTransform(m.inverse()));
+    };
+    const hidden = (line, x, y) => fills.some((sh) => sh.a >= 0.9 && sh.el !== line && (line.compareDocumentPosition(sh.el) & Node.DOCUMENT_POSITION_FOLLOWING) && inFill(sh, x, y));
+    let linePts = null;
+    const pointsOf = () => {
+      if (linePts) return linePts;
+      linePts = strokeShapes.map((el) => {
+        const m = el.getScreenCTM();
+        const len = el.getTotalLength();
+        if (!m || !(len > 0)) return { el, pts: [] };
+        const scale = Math.hypot(m.a, m.b) || 1;
+        const n = Math.min(3000, Math.ceil((len * scale) / 2));
+        const pts = [];
+        for (let i = 0; i <= n; i++) { const p = el.getPointAtLength((len * i) / n).matrixTransform(m); pts.push(p.x, p.y); }
+        const k = pts.length - 2;
+        const closed = /^(polygon|circle|ellipse)$/i.test(el.tagName) || Math.hypot(pts[0] - pts[k], pts[1] - pts[k + 1]) < 2;
+        return { el, pts, closed, step: (len * scale) / n, r: el.getBoundingClientRect() };
+      });
+      return linePts;
+    };
+    /* Линия проходит сквозь подпись, если от точки внутри уходит за пределы подписи в обе стороны.
+       Короткий штрих поверх цифры (сокращение дроби) и стрелка-указатель, которая заканчивается у подписи, —
+       нарочно, их не считаем. Разрыв между точками больше 3 шагов — новый кусок пути (M). */
+    const leaves = (sh, i, dir, big) => {
+      const n = sh.pts.length / 2;
+      const jump = Math.max(6, sh.step * 3);
+      let k = i;
+      for (let s = 0; s < n; s++) {
+        let nk = k + dir;
+        if (nk < 0 || nk >= n) { if (!sh.closed) return false; nk = (nk + n) % n; }
+        if (Math.hypot(sh.pts[nk * 2] - sh.pts[k * 2], sh.pts[nk * 2 + 1] - sh.pts[k * 2 + 1]) > jump) return false;
+        k = nk;
+        const x = sh.pts[k * 2];
+        const y = sh.pts[k * 2 + 1];
+        if (x < big.left || x > big.right || y < big.top || y > big.bottom) return true;
+      }
+      return false;
+    };
+    if (strokeShapes.length) {
+      texts.forEach(({ t, r, s }) => {
+        const tcs = getComputedStyle(t);
+        if (/^stroke/.test(tcs.paintOrder) && colorOn(tcs.stroke) && parseFloat(tcs.strokeWidth) >= 1.5) return;
+        /* середина букв: 30% сверху и снизу рамки текста — запас на межстрочное, линия по краю строки не в счёт */
+        const pad = Math.min(3, r.width * 0.08);
+        const box = { left: r.left + pad, right: r.right - pad, top: r.top + r.height * 0.3, bottom: r.bottom - r.height * 0.3 };
+        const grow = Math.max(6, r.height * 0.5);
+        const big = { left: r.left - grow, right: r.right + grow, top: r.top - grow, bottom: r.bottom + grow };
+        const hit = pointsOf().find((sh) => {
+          const { el, pts, r: b } = sh;
+          if (!b || b.right < box.left - 4 || b.left > box.right + 4 || b.bottom < box.top - 4 || b.top > box.bottom + 4) return false;
+          for (let i = 0; i < pts.length; i += 2) {
+            if (!(pts[i] > box.left && pts[i] < box.right && pts[i + 1] > box.top && pts[i + 1] < box.bottom)) continue;
+            if (!hidden(el, pts[i], pts[i + 1]) && leaves(sh, i / 2, -1, big) && leaves(sh, i / 2, 1, big)) return true;
+          }
+          return false;
+        });
+        if (!hit) return;
+        svgOnLine += 1;
+        if (svgOnLine <= 4) out.warnings.push("подпись «" + s + "» лежит на линии рисунка (<" + hit.el.tagName.toLowerCase() + ">) — сдвинь подпись: " + desc(svg).split(" «")[0]);
+      });
+    }
+    /* Контраст подписи: цвет fill с учётом прозрачности — с фоном рисунка и залитыми фигурами под серединой подписи. */
+    if (base && base !== "skip") {
+      texts.forEach(({ t, r, s }) => {
+        const tcs = getComputedStyle(t);
+        const f = parseColor(tcs.fill);
+        if (!f) return;
+        let a = f[3] * parseFloat(tcs.fillOpacity);
+        for (let e = t; e && e !== svg; e = e.parentElement) a *= parseFloat(getComputedStyle(e).opacity);
+        const x = (r.left + r.right) / 2;
+        const y = (r.top + r.bottom) / 2;
+        let under = base;
+        fills.forEach((sh) => {
+          if (!(t.compareDocumentPosition(sh.el) & Node.DOCUMENT_POSITION_PRECEDING) || sh.el.contains(t) || !inFill(sh, x, y)) return;
+          under = mixC([sh.f[0], sh.f[1], sh.f[2], sh.a], under);
+        });
+        /* ореол под буквами (paint-order: stroke) — фон для букв его цвет */
+        const halo = /^stroke/.test(tcs.paintOrder) && parseFloat(tcs.strokeWidth) >= 1.5 ? parseColor(tcs.stroke) : null;
+        if (halo && halo[3] > 0) under = mixC(halo, under);
+        const cr = ratio(mixC([f[0], f[1], f[2], a], under), under);
+        let px = parseFloat(tcs.fontSize);
+        const sm = t.getScreenCTM();
+        if (sm) px *= Math.hypot(sm.a, sm.b);
+        const need = px >= 24 || (px >= 18.6 && parseInt(tcs.fontWeight, 10) >= 700) ? 3 : 4.5;
+        if (cr >= need - 0.05) return;
+        svgLowContrast += 1;
+        if (svgLowContrast <= 4) out.warnings.push((dark ? "тёмная тема: " : "") + "контраст подписи в рисунке " + cr.toFixed(2).replace(".", ",") + ":1 < " + String(need).replace(".", ",") + " (" + tcs.fill + " на rgb(" + under.slice(0, 3).map(Math.round).join(", ") + ")): «" + s + "»");
+      });
+    }
     /* Тёмная тема: если в рисунке есть светлая и яркая заливки одного цвета, светлая должна отличаться от фона. */
     if (dark) {
       const fig = svg.closest(".figure") || main;
@@ -597,6 +899,8 @@ function layoutProbe(opts) {
     }
   });
   if (svgOverlap > 4) out.warnings.push("…и ещё " + (svgOverlap - 4) + " замечаний к подписям и заливкам в рисунках");
+  if (svgOnLine > 4) out.warnings.push("…и ещё " + (svgOnLine - 4) + " подписей на линиях рисунков");
+  if (svgLowContrast > 4) out.warnings.push("…и ещё " + (svgLowContrast - 4) + " подписей в рисунках с низким контрастом");
   return out;
 }
 
@@ -665,6 +969,24 @@ function claseContractProbe() {
     });
     const dur = (y.dataset.dur || "").trim();
     if (dur && !/^\d{1,2}(:\d{2}){1,2}$/.test(dur)) out.errors.push(`видео ${id}: data-dur="${dur}" — длительность пишется как м:сс`);
+    /* data-start / data-end: секунды (или м:сс), как их читает notebook-page.js */
+    const toSec = (v) => {
+      const s = String(v == null ? "" : v).trim();
+      if (!s) return null;
+      if (/^\d+$/.test(s)) return parseInt(s, 10);
+      const m = s.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
+      return m ? parseInt(m[1] || "0", 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10) : NaN;
+    };
+    const st = toSec(y.dataset.start);
+    const en = toSec(y.dataset.end);
+    const du = toSec(dur);
+    if (Number.isNaN(st)) out.errors.push(`видео ${id}: data-start="${y.dataset.start}" не читается — пишем секунды`);
+    if (Number.isNaN(en)) out.errors.push(`видео ${id}: data-end="${y.dataset.end}" не читается — пишем секунды или пусто`);
+    if (st != null && en != null && !Number.isNaN(st) && !Number.isNaN(en) && en <= st) out.errors.push(`видео ${id}: data-end (${en} с) не позже data-start (${st} с)`);
+    if (du && !Number.isNaN(du)) {
+      if (en != null && en > du + 1) out.warnings.push(`видео ${id}: data-end (${en} с) дальше конца видео (data-dur ${dur})`);
+      if (st != null && st >= du) out.warnings.push(`видео ${id}: data-start (${st} с) не раньше конца видео (data-dur ${dur})`);
+    }
     const next = y.nextElementSibling;
     if (!next || !next.matches("p.yt-why")) out.warnings.push(`видео ${id}: сразу за .yt нет <p class="yt-why">`);
   });
@@ -825,7 +1147,25 @@ async function answer(art, item, correct) {
   }
 }
 
-async function testCheck(page, check, label, R, ctxInfo) {
+/* Нажать «Подсказка» или «Показать решение» и дождаться текста под вопросом. */
+async function revealExtra(art, btnSel, boxSel, what, ql, R) {
+  const btn = art.locator(":scope > .q-actions > " + btnSel);
+  if (!(await btn.count())) { R.error(`${ql}: после ошибки нет кнопки «${what}»`); return false; }
+  await btn.click({ timeout: 4000 });
+  try { await art.locator(":scope > " + boxSel).first().waitFor({ state: "visible", timeout: 2000 }); }
+  catch (e) { R.error(`${ql}: по кнопке «${what}» текст не появился`); return false; }
+  return true;
+}
+
+/* Тесты. Первый вопрос каждого теста проходим «как ученик, который застрял»: неверно → «Подсказка» →
+   ещё раз неверно → «Показать решение». Тексты подсказки и решения остаются на странице и попадают
+   в повторную проверку раскладки. opts.realSolution — решение открываем вместо верного ответа (как ученик);
+   иначе сначала верный ответ (механика answer), потом «Показать решение». В обоих случаях звёзд — одна.
+   opts.allStuck — так проходим все вопросы (на phone-360): раскладку подсказок и решений видно во всех. */
+async function testCheck(page, check, label, R, ctxInfo, opts) {
+  const realSolution = !!(opts && opts.realSolution);
+  const allStuck = !!(opts && opts.allStuck);
+  let usedSolution = false;
   const info = await check.evaluate((el) => {
     const s = el.querySelector('script[type="application/json"]');
     if (!s) return { error: "нет <script type=\"application/json\">" };
@@ -844,14 +1184,26 @@ async function testCheck(page, check, label, R, ctxInfo) {
     if (!(await art.count())) { R.error(`${ql}: вопрос не появился на странице`); return; }
     const fb = art.locator(":scope > .feedback");
     try {
-      if (i === 0) {
+      let solved = false;
+      const stuck = i === 0 || allStuck;
+      if (stuck) {
         await answer(art, item, false);
         const bad = await waitText(fb, /Пока не то/);
         if (!bad.ok) R.error(`${ql}: на неверный ответ нет «Пока не то» (видно: «${short(bad.text, 50)}»)`);
+        if (item.hint) await revealExtra(art, ".hint-btn", ".hintbox", "Подсказка", ql, R);
+        await answer(art, item, false);
+        if (realSolution && item.solution) {
+          solved = await revealExtra(art, ".sol-btn", ".solution", "Показать решение", ql, R);
+          if (!solved) return;
+          usedSolution = true;
+        }
       }
-      await answer(art, item, true);
-      const good = await waitText(fb, /Да, верно\./);
-      if (!good.ok) { R.error(`${ql}: механика теста: ответ из answer ${JSON.stringify(item.answer)} не принят (видно: «${short(good.text, 50)}»)`); return; }
+      if (!solved) {
+        await answer(art, item, true);
+        const good = await waitText(fb, /Да, верно\./);
+        if (!good.ok) { R.error(`${ql}: механика теста: ответ из answer ${JSON.stringify(item.answer)} не принят (видно: «${short(good.text, 50)}»)`); return; }
+        if (stuck && item.solution && (await revealExtra(art, ".sol-btn", ".solution", "Показать решение", ql, R))) usedSolution = true;
+      }
       if (step) await check.locator(".next-q").click({ timeout: 4000 });
     } catch (e) {
       R.error(`${ql}: не удалось ответить: ${pwErr(e)}`);
@@ -866,6 +1218,7 @@ async function testCheck(page, check, label, R, ctxInfo) {
       try { return (JSON.parse(localStorage.getItem("eso-math-v1")) || {})["nb:" + slug] || null; } catch (e) { return null; }
     }, ctxInfo.notebook);
     if (!st || !(st.stars >= 1)) R.error(`${label}: звёзды не сохранились в "nb:${ctxInfo.notebook}"`);
+    else if (usedSolution && st.stars !== 1) R.error(`${label}: после «Показать решение» сохранено звёзд: ${st.stars}, а должна быть одна`);
     if (!st || !st.read) R.error(`${label}: после теста страница не отмечена прочитанной`);
     if (!step && !(await check.locator(".nb-summary").isVisible().catch(() => false))) R.error(`${label}: после теста не показаны звёзды`);
   }
@@ -874,18 +1227,33 @@ async function testCheck(page, check, label, R, ctxInfo) {
       try { return (JSON.parse(localStorage.getItem("eso-math-v1")) || {})[slug] || null; } catch (e) { return null; }
     }, ctxInfo.topic);
     if (!st || !(st.stars >= 1)) R.error(`${label}: звёзды темы не сохранились`);
+    else if (usedSolution && st.stars !== 1) R.error(`${label}: после «Показать решение» сохранено звёзд темы: ${st.stars}, а должна быть одна`);
+  }
+  /* итог на экране: одна закрашенная звезда */
+  if (usedSolution && info.save === "final" && info.mode !== "diag") {
+    const shown = await check.evaluate((el) => { const h = el.querySelector(".summary h3"); return h ? h.textContent : null; });
+    if (shown != null && (shown.match(/★/g) || []).length !== 1) R.error(`${label}: после «Показать решение» в итоге «${short(shown, 20)}», а должна быть одна звезда`);
   }
 }
 
-async function testChecks(page, scope, R, ctxInfo, prefix) {
+async function testChecks(page, scope, R, ctxInfo, prefix, opts) {
   const checks = page.locator(scope + " .check");
   const n = await checks.count();
   for (let k = 0; k < n; k++) {
     const c = checks.nth(k);
     if (!(await c.isVisible())) continue;
     const title = short(await c.locator("h3").first().textContent().catch(() => ""), 40);
-    await testCheck(page, c, `${prefix}тест ${k + 1}${title ? " «" + title + "»" : ""}`, R, ctxInfo);
+    await testCheck(page, c, `${prefix}тест ${k + 1}${title ? " «" + title + "»" : ""}`, R, ctxInfo, opts);
   }
+}
+
+/* Секунды из data-start / data-end / t= (как toSec в notebook-page.js): «90», «1:30», «1:02:03»; пусто — null. */
+function videoSec(v) {
+  const s = String(v == null ? "" : v).trim();
+  if (!s) return null;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  const m = s.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
+  return m ? parseInt(m[1] || "0", 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10) : NaN;
 }
 
 async function testVideos(page, R) {
@@ -902,12 +1270,30 @@ async function testVideos(page, R) {
     if (!open || !open.startsWith("https://www.youtube.com/watch?v=" + id)) R.error(`видео ${id}: нет ссылки «Открыть в YouTube» на watch?v=${id}`);
     const target = await box.locator("a.yt-open").getAttribute("target").catch(() => null);
     if (target !== "_blank") R.error(`видео ${id}: ссылка на YouTube должна открываться в новой вкладке`);
+    /* data-start / data-end (контракт) должны дойти до ссылки (&t=), чипа «Смотри с … до …» и адреса iframe */
+    const attr = await box.evaluate((el) => ({ start: el.dataset.start, end: el.dataset.end, range: (el.querySelector(".yt-range") || {}).textContent || "" }));
+    const start = videoSec(attr.start);
+    const end = videoSec(attr.end);
+    const from = Number.isFinite(start) ? start : 0;
+    const to = Number.isFinite(end) ? end : null;
+    const said = `data-start="${attr.start == null ? "" : attr.start}", data-end="${attr.end == null ? "" : attr.end}"`;
+    if (open) {
+      const t = new URL(open).searchParams.get("t");
+      if ((t == null ? 0 : videoSec(t.replace(/s$/, ""))) !== from) R.error(`видео ${id}: в ссылке «Открыть в YouTube» ${t == null ? "нет t=" : "t=" + t}, а ${said}`);
+    }
+    const chipTimes = (attr.range.match(/\d+(?::\d{2}){1,2}/g) || []).map(videoSec);
+    const wantTimes = to != null ? [from, to] : from > 0 ? [from] : [];
+    if (chipTimes.join(",") !== wantTimes.join(",")) R.error(`видео ${id}: чип ${attr.range ? "«" + attr.range + "»" : "«Смотри с … до …» не показан"}, а ${said}`);
     try {
       await btn.click({ timeout: 4000 });
       const frame = box.locator('iframe[src^="https://www.youtube-nocookie.com/embed/"]');
       await frame.waitFor({ state: "attached", timeout: 3000 });
       const src = await frame.getAttribute("src");
       if (!src.includes("/embed/" + id + "?") || !/autoplay=1/.test(src) || !/playsinline=1/.test(src)) R.error(`видео ${id}: странный адрес iframe ${src}`);
+      const q = new URL(src).searchParams;
+      const qStart = q.get("start");
+      const qEnd = q.get("end");
+      if ((qStart == null ? 0 : videoSec(qStart)) !== from || (qEnd == null ? null : videoSec(qEnd)) !== to) R.error(`видео ${id}: в адресе iframe start=${qStart == null ? "—" : qStart}, end=${qEnd == null ? "—" : qEnd}, а ${said}`);
       const fs = await frame.getAttribute("allowfullscreen");
       if (fs == null) R.error(`видео ${id}: у iframe нет allowfullscreen`);
       const bb = await frame.boundingBox();
@@ -1240,6 +1626,41 @@ async function checkLinks(page, base, R) {
   }
 }
 
+/* Ссылка на якорь внутри свёрнутого <details> (details.more): Chromium раскрывает блок сам, Safari — не всегда.
+   На странице нужен свой код (notebook-page.js: ESONotebookPage.reveal). Без него — предупреждение.
+   С ним — нажимаем ссылку с отменой перехода (так браузер сам ничего не раскроет) и ждём, что блок открылся. */
+async function testDetailsAnchors(page, R) {
+  const res = await page.evaluate(() => {
+    const out = [];
+    const has = !!(window.ESONotebookPage && typeof window.ESONotebookPage.reveal === "function");
+    document.querySelectorAll('main a[href^="#"]').forEach((a) => {
+      let id = "";
+      try { id = decodeURIComponent(a.getAttribute("href").slice(1)); } catch (e) { return; }
+      const t = id ? document.getElementById(id) : null;
+      if (!t) return;
+      const dets = [];
+      for (let d = t.closest("details"); d; d = d.parentElement ? d.parentElement.closest("details") : null) if (!d.contains(a)) dets.push(d);
+      if (!dets.length) return;
+      const text = a.textContent.replace(/\s+/g, " ").trim().slice(0, 40);
+      if (!has) { out.push({ kind: "nocode", text, href: a.getAttribute("href") }); return; }
+      const was = dets.map((d) => d.open);
+      dets.forEach((d) => { d.open = false; });
+      const stop = (e) => e.preventDefault();
+      window.addEventListener("click", stop);
+      a.click();
+      window.removeEventListener("click", stop);
+      const ok = dets.every((d) => d.open);
+      dets.forEach((d, k) => { d.open = was[k]; });
+      if (!ok) out.push({ kind: "closed", text, href: a.getAttribute("href") });
+    });
+    return out;
+  });
+  res.forEach((r) => {
+    if (r.kind === "nocode") R.warn(`ссылка «${r.text}» → ${r.href} ведёт внутрь свёрнутого <details>: в Safari блок может не раскрыться (нужен код, как ESONotebookPage.reveal в notebook-page.js)`);
+    else R.error(`ссылка «${r.text}» → ${r.href}: по нажатию свёрнутый <details> с целью не раскрылся`);
+  });
+}
+
 /* ---------- YouTube: существует ли видео ---------- */
 
 async function oembed(id) {
@@ -1284,6 +1705,27 @@ async function runTask(browser, base, task, videoIds) {
     label(map) { Object.entries(map || {}).forEach(([k, px]) => { this.labels[k] = Math.min(this.labels[k] || 99, px); }); }
   };
   const t0 = Date.now();
+  const lessonWarns = new Map();
+  let nLessons = 0;
+  let lessonSub = "";
+  const ranges = (ls) => {
+    const out = [];
+    for (let i = 0; i < ls.length; i++) {
+      let j = i;
+      while (j + 1 < ls.length && ls[j + 1] === ls[j] + 1) j += 1;
+      out.push(j > i ? ls[i] + "–" + ls[j] : String(ls[i]));
+      i = j;
+    }
+    return out.join(", ");
+  };
+  const flushLessonWarns = () => {
+    lessonWarns.forEach((set, m) => {
+      const ls = [...set].sort((a, b) => a - b);
+      const where = nLessons > 1 && ls.length === nLessons ? "во всех уроках: " : ls.length > 1 ? "уроки " + ranges(ls) + ": " : "урок " + ls[0] + ": ";
+      R.warn(lessonSub + where + m);
+    });
+    lessonWarns.clear();
+  };
   const ctx = await newContext(browser, device, theme);
   const page = await ctx.newPage();
   const baseUrl = new URL(base);
@@ -1335,18 +1777,38 @@ async function runTask(browser, base, task, videoIds) {
       c.errors.forEach((m) => R.error(m));
       c.warnings.forEach((m) => R.warn(m));
     }
+    /* первый экран на телефоне: текст урока (первый абзац #urok после h2) виден без прокрутки */
+    if (kind.page === "clase" && (device.id === "phone-360" || device.id === "phone-390")) {
+      const fs1 = await page.evaluate(() => {
+        if (document.getAnimations) document.getAnimations().forEach((a) => { try { a.finish(); } catch (e) { /* бесконечные анимации */ } });
+        const h2 = document.querySelector("#urok > h2");
+        if (!h2) return null;
+        const p = Array.from(document.querySelectorAll("#urok p")).find((x) => (h2.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING) && x.getBoundingClientRect().height > 0);
+        if (!p) return null;
+        const head = document.querySelector(".clase-head");
+        return { top: p.getBoundingClientRect().top + window.scrollY, h: window.innerHeight, head: head ? head.getBoundingClientRect().height : 0 };
+      });
+      if (fs1 && fs1.top >= fs1.h) R.warn(`первый экран: текст урока (первый абзац #urok) начинается на ${Math.round(fs1.top)}px при высоте экрана ${fs1.h}px — без прокрутки его не видно (шапка .clase-head ${Math.round(fs1.head)}px)`);
+    }
     const lessonCount = kind.page === "topic" ? await page.locator("#content .lesson").count() : 0;
     const startLesson = kind.page === "topic" ? await page.evaluate(() => Array.from(document.querySelectorAll("#content .lesson")).findIndex((l) => l.classList.contains("is-on"))) : -1;
-    const probe = async (prefix) => {
+    nLessons = lessonCount;
+    lessonSub = sub;
+    /* предупреждения уроков копим и в конце склеиваем одинаковые: «уроки 1–3, 5: …», «во всех уроках: …» */
+    const probe = async (prefix, lesson) => {
       const l = await page.evaluate(layoutProbe, probeOpts);
       l.errors.forEach((m) => R.error(sub + prefix + m));
-      l.warnings.forEach((m) => R.warn(sub + prefix + m));
+      l.warnings.forEach((m) => {
+        if (!lesson) { R.warn(sub + prefix + m); return; }
+        if (!lessonWarns.has(m)) lessonWarns.set(m, new Set());
+        lessonWarns.get(m).add(lesson);
+      });
       R.label(l.labels);
     };
     if (lessonCount) {
       for (let i = 0; i < lessonCount; i++) {
         await showLesson(page, i);
-        await probe(`урок ${i + 1}: `);
+        await probe(`урок ${i + 1}: `, i + 1);
       }
       await showLesson(page, Math.max(0, startLesson));
     } else {
@@ -1390,21 +1852,27 @@ async function runTask(browser, base, task, videoIds) {
       if (kind.page === "home") await testHome(page, R);
       if (kind.page === "clase-hub") await testHub(page, R);
       const ctxInfo = { notebook: kind.page === "clase" ? kind.notebook : "", topic: kind.topic };
+      /* на первом устройстве (phone-360) во всех вопросах открываем «Подсказку» и решение вместо верного ответа —
+         как ученик, который застрял (раскладку подсказок и решений видно везде); механику answer проверяют
+         остальные устройства */
+      const first = devices.length > 1 && device.id === devices[0].id;
+      const checkOpts = { realSolution: first, allStuck: first };
+      await testDetailsAnchors(page, R);
       const openDetails = () => page.evaluate(() => document.querySelectorAll("main details").forEach((d) => { d.open = true; }));
       if (lessonCount) {
         for (let i = 0; i < lessonCount; i++) {
           await showLesson(page, i);
           await testSteps(page, "#content .lesson.is-on", R);
-          await testChecks(page, "#content .lesson.is-on", R, ctxInfo, `урок ${i + 1}, `);
+          await testChecks(page, "#content .lesson.is-on", R, ctxInfo, `урок ${i + 1}, `, checkOpts);
           /* раскладка ещё раз — с открытыми шагами, подсказками и решениями */
           await openDetails();
-          await probe(`урок ${i + 1}: `);
+          await probe(`урок ${i + 1}: `, i + 1);
         }
         await testLessonNav(page, R);
         await testSwipe(page, R, lessonCount);
       } else {
         await testSteps(page, "main", R);
-        await testChecks(page, "main", R, ctxInfo, "");
+        await testChecks(page, "main", R, ctxInfo, "", checkOpts);
         /* раскладка ещё раз — всё открыто: шаги, решения тестов, «Для родителей» */
         await openDetails();
         await probe("");
@@ -1430,6 +1898,7 @@ async function runTask(browser, base, task, videoIds) {
   } catch (e) {
     R.error("проверка упала: " + pwErr(e));
   }
+  flushLessonWarns();
   await ctx.close();
   return { page: pagePath, device: device.id, theme, errors: R.errors, warnings: R.warnings, labels: R.labels, screenshot: shot ? path.relative(ROOT, shot) : null, ms: Date.now() - t0 };
 }
@@ -1459,6 +1928,11 @@ async function main() {
   const tasks = [];
   for (const theme of themes) for (const device of devices) for (const page of pages) tasks.push({ device, theme, page });
   for (const device of extraDevices) {
+    if (device.temasOnly) {
+      /* старые темы, которых нет в основном прогоне, — только в прогоне по умолчанию */
+      if (!args.pages && !args.all) listHtml("temas").filter((p) => !pages.includes(p)).forEach((page) => tasks.push({ device, theme: themes[0], page }));
+      continue;
+    }
     for (const page of pages) {
       if (device.claseOnly && !(page.startsWith("clase/") && page !== "clase/index.html")) continue;
       tasks.push({ device, theme: themes[0], page });
@@ -1487,7 +1961,14 @@ async function main() {
       if (!/^[A-Za-z0-9_-]{11}$/.test(id) || /^X{11}$/.test(id)) continue;
       const o = await oembed(id);
       videos.push({ id, pages: [...meta.pages], dataTitle: meta.title, dataChannel: meta.channel, ...o });
-      if (o.status === 200) continue;
+      if (o.status === 200) {
+        /* название и канал на странице — как на YouTube (без учёта пробелов, знаков и регистра) */
+        const normT = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, "");
+        const where = [...meta.pages].join(", ");
+        if (normT(o.title) !== normT(meta.title)) globalIssues.warnings.push(`видео ${id} (${where}): data-title «${meta.title || ""}» не совпадает с названием на YouTube «${o.title}»`);
+        if (normT(o.channel) !== normT(meta.channel)) globalIssues.warnings.push(`видео ${id} (${where}): data-channel «${meta.channel || ""}» не совпадает с каналом на YouTube «${o.channel}»`);
+        continue;
+      }
       if (o.status === 401 || o.status === 403) globalIssues.errors.push(`видео ${id}: владелец запретил встраивание или видео закрыто (oEmbed ${o.status})`);
       else if (o.status === 404 || o.status === 400) globalIssues.errors.push(`видео ${id}: на YouTube такого видео нет (oEmbed ${o.status})`);
       else globalIssues.warnings.push(`видео ${id}: не удалось проверить на YouTube (${o.status || o.error})`);
@@ -1497,6 +1978,7 @@ async function main() {
   /* сводка: одинаковые сообщения по устройствам — одной строкой */
   /* «все устройства» — сообщение есть во всех основных прогонах страницы (5 устройств × темы) */
   const combos = devices.length * themes.length;
+  /* одно и то же сообщение на тех же устройствах на трёх и больше страницах (меню, общий CSS) — одной строкой */
   function group(kind) {
     const map = new Map();
     results.forEach((r) => r[kind].forEach((m) => {
@@ -1504,7 +1986,19 @@ async function main() {
       if (!map.has(key)) map.set(key, { page: r.page, msg: m, where: [] });
       map.get(key).where.push(`${r.device}/${r.theme}`);
     }));
-    return [...map.values()];
+    const byMsg = new Map();
+    map.forEach((g) => {
+      const key = g.msg + "\u0000" + g.where.join(",");
+      if (!byMsg.has(key)) byMsg.set(key, []);
+      byMsg.get(key).push(g);
+    });
+    const out = [];
+    byMsg.forEach((gs) => {
+      if (gs.length < 3) { out.push(...gs); return; }
+      const names = gs.map((g) => g.page);
+      out.push({ page: `${names.length} стр. (${names.slice(0, 3).join(", ")}, …)`, pages: names, msg: gs[0].msg, where: gs[0].where });
+    });
+    return out;
   }
   const errs = group("errors");
   const warns = group("warnings");
@@ -1523,7 +2017,7 @@ async function main() {
     base,
     playwright: pwVersion,
     browser: (args.chrome ? "Google Chrome " : "Chromium ") + browserVersion,
-    devices: devices.concat(extraDevices).map((d) => `${d.id} ${d.width}×${d.height}${d.layoutOnly ? " (только раскладка)" : ""}${withMotion(d, themes[0]) ? " (плавная прокрутка)" : ""}`),
+    devices: devices.concat(extraDevices.filter((d) => tasks.some((t) => t.device === d))).map((d) => `${d.id} ${d.width}×${d.height}${d.layoutOnly ? " (только раскладка)" : ""}${withMotion(d, themes[0]) ? " (плавная прокрутка)" : ""}`),
     themes,
     pages,
     global: globalIssues,
@@ -1537,7 +2031,8 @@ async function main() {
   fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
 
   const extraRuns = tasks.length - pages.length * devices.length * themes.length;
-  console.log(`check-site: ${pages.length} стр. × ${devices.length} устр. × ${themes.length} темы${extraRuns ? " + " + extraRuns + " «только раскладка» (" + extraDevices.map((d) => d.id).join(", ") + ")" : ""} = ${tasks.length} прогонов за ${report.summary.seconds} с`);
+  const extraUsed = extraDevices.filter((d) => tasks.some((t) => t.device === d)).map((d) => d.id);
+  console.log(`check-site: ${pages.length} стр. × ${devices.length} устр. × ${themes.length} темы${extraRuns ? " + " + extraRuns + " «только раскладка» (" + extraUsed.join(", ") + ")" : ""} = ${tasks.length} прогонов за ${report.summary.seconds} с`);
   console.log(`Сайт: ${base}${server ? " (локальный сервер, корень " + ROOT + ")" : ""}`);
   console.log(`Браузер: ${report.browser}, playwright ${pwVersion}`);
   if (videos.length) {

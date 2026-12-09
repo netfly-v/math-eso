@@ -45,6 +45,223 @@
     return n;
   }
 
+  /* ---------- Дроби «этажами» в тестах раздела «Из тетради» ----------
+     Только на страницах clase/ (body[data-page="clase"]): в тексте вопроса, вариантах, подсказке и решении
+     «3/4» рисуется как на странице — <span class="frac">, а выражение с дробями склеивается в <span class="nw">
+     по тем же правилам, что tools/nw-math.mjs: короткое — целиком, длинная цепочка — звеньями по «=».
+     Буквенные дроби с числом внизу (n/2, 2d/3) — тоже «этажами», буква в <var>, как на странице.
+     Не трогаем: текст внутри <code> (так пишем, как вводить ответ: <code>3/2</code>), единицы
+     (g/cm³, km/h: внизу буквы), даты 16/10/2026, десятичные 1,5/2. Поле ввода и сравнение ответов не меняются.
+     Неразрывные пробелы (как tools/nw-math.mjs) — на всех страницах, и в temas/ тоже: между числами вокруг
+     знака «3 · 3», «18 : 3» и между числом и единицей «5 cm», «0,92 g», «25 %». У «=» пробелы обычные:
+     длинная цепочка переносится только там.
+     Без lookbehind в регулярках: старый Safari на iPad их не понимает. */
+  const NB_MATH = !!document.body && document.body.dataset.page === "clase";
+  const WORD = /[0-9A-Za-zÀ-ɏЀ-ӿ]/;
+  const DIGIT = /[0-9]/;
+  const FRAC_Y = /(\d*[a-z]|\d+|\?)\/(\d+|\?)/y;
+  const GLUE_OP = /(\d[a-z]|[\d²³])[ \u00a0]([·:×+−])[ \u00a0](?=\d)/g; /* слева число или одночлен «6x» */
+  const GLUE_UNIT = /(\d) (?=(?:cm|dm|mm|km|kg|ml|m|g|l)[²³]?(?![A-Za-zÀ-ɏЀ-ӿ])|%|€)/g;
+  function glue(s) {
+    return s.replace(GLUE_OP, "$1\u00a0$2\u00a0").replace(GLUE_UNIT, "$1\u00a0");
+  }
+  const NUM_Y = /\d+(?:[.,]\d+)*[²³]?/y;
+  const UNIT_Y = /\s?(?:%|€|cm³|dm³|m³|cm²|m²|km|cm|dm|mm|kg|ml|m|g|l)/y;
+  const OP_Y = /\s*([+−·×=])\s*|\s+([:\-–?])\s+/y;
+  const ENDP_Y = /[.,;:!?»]*/y;
+  const NW_LIMIT = 16;
+  const NW_MAX = 28;
+
+  function at(re, s, i) {
+    re.lastIndex = i;
+    return re.exec(s);
+  }
+  /* слева и справа от числа или дроби — не буква, не цифра и не «/» (иначе это n/2, g/cm³ или дата) */
+  function freeLeft(s, i) {
+    const a = s[i - 1] || "";
+    return !(WORD.test(a) || a === "/" || ((a === "." || a === ",") && DIGIT.test(s[i - 2] || "")));
+  }
+  function freeRight(s, j) {
+    const b = s[j] || "";
+    return !(WORD.test(b) || b === "/" || ((b === "." || b === ",") && DIGIT.test(s[j + 1] || "")));
+  }
+  function coreAt(s, i) {
+    if (!freeLeft(s, i)) return null;
+    let m = at(FRAC_Y, s, i);
+    if (m && !(m[1] === "?" && m[2] === "?") && freeRight(s, i + m[0].length)) {
+      return { end: i + m[0].length, n: m[1], d: m[2], w: Math.max(m[1].length, m[2].length) + 1 };
+    }
+    m = at(NUM_Y, s, i);
+    if (m) {
+      let end = i + m[0].length;
+      const u = at(UNIT_Y, s, end);
+      if (u && freeRight(s, end + u[0].length)) end += u[0].length;
+      return freeRight(s, end) ? { end: end, text: s.slice(i, end), w: end - i } : null;
+    }
+    if (/[A-Za-z]/.test(s[i] || "") && freeRight(s, i + 1)) return { end: i + 1, text: s[i], w: 1 };
+    if (s[i] === "?" || s[i] === "…") return { end: i + 1, text: s[i], w: 1 };
+    return null;
+  }
+  function opndAt(s, i) {
+    let j = i;
+    while (s[j] === "«" || s[j] === "(") j++;
+    const core = coreAt(s, j);
+    if (!core) return null;
+    let k = core.end;
+    while (s[k] === ")") k++;
+    return { kind: "opnd", pre: s.slice(i, j), core: core, suf: s.slice(core.end, k), end: k, w: core.w + (j - i) + (k - core.end) };
+  }
+  /* выражение: операнд (знак операнд)* и знаки препинания вплотную в конце */
+  function runAt(s, i) {
+    const first = opndAt(s, i);
+    if (!first) return null;
+    const items = [first];
+    let pos = first.end;
+    for (;;) {
+      const o = at(OP_Y, s, pos);
+      if (!o || !o[0]) break;
+      const next = opndAt(s, pos + o[0].length);
+      if (!next) break;
+      items.push({ kind: "op", text: o[0], sign: o[1] || o[2], w: 2 });
+      items.push(next);
+      pos = next.end;
+    }
+    const e = at(ENDP_Y, s, pos);
+    const endp = e ? e[0] : "";
+    return { items: items, endp: endp, end: pos + endp.length };
+  }
+  /* «2d» → 2<var>d</var>, число — как есть */
+  function fracPart(cls, s) {
+    const p = el("span", cls);
+    const m = /^(\d*)([a-z])$/.exec(s);
+    if (!m) { p.textContent = s; return p; }
+    if (m[1]) p.appendChild(document.createTextNode(m[1]));
+    p.appendChild(document.createElement("var")).textContent = m[2];
+    return p;
+  }
+  function fracEl(n, d) {
+    const f = el("span", "frac");
+    f.appendChild(fracPart("n", n));
+    f.appendChild(fracPart("d", d));
+    return f;
+  }
+  function itemNodes(it) {
+    if (it.kind === "op") return [document.createTextNode(it.text)];
+    const out = [];
+    if (it.pre) out.push(document.createTextNode(it.pre));
+    out.push(it.core.n != null ? fracEl(it.core.n, it.core.d) : document.createTextNode(it.core.text));
+    if (it.suf) out.push(document.createTextNode(it.suf));
+    return out;
+  }
+  function nwOf(items, lead, tail) {
+    const nw = el("span", "nw");
+    if (lead) nw.appendChild(document.createTextNode(lead));
+    items.forEach(function (it) { itemNodes(it).forEach(function (n) { nw.appendChild(n); }); });
+    if (tail) nw.appendChild(document.createTextNode(tail));
+    return nw;
+  }
+  function plainOf(items, tail) {
+    const out = [];
+    items.forEach(function (it) { out.push.apply(out, itemNodes(it)); });
+    if (tail) out.push(document.createTextNode(tail));
+    return out;
+  }
+  function renderRun(run) {
+    const items = run.items;
+    const opnds = items.filter(function (it) { return it.kind === "opnd"; });
+    const ops = items.filter(function (it) { return it.kind === "op"; });
+    const last = opnds[opnds.length - 1];
+    const glued = opnds.some(function (it) { return it.core.n != null && (it.pre || it.suf); }) || (run.endp && last.core.n != null);
+    if (!ops.length && !glued) return plainOf(items, run.endp);
+    const width = function (list) { return list.reduce(function (a, it) { return a + it.w; }, 0); };
+    const total = width(items);
+    if (total <= NW_LIMIT || !ops.some(function (o) { return o.sign === "="; })) {
+      return total <= NW_MAX ? [nwOf(items, "", run.endp)] : plainOf(items, run.endp);
+    }
+    /* звенья по «=»; соседние короткие звенья склеиваем, пока помещаются в NW_LIMIT */
+    const links = [[]];
+    items.forEach(function (it) {
+      if (it.kind === "op" && it.sign === "=") links.push([]);
+      links[links.length - 1].push(it);
+    });
+    const groups = [];
+    links.forEach(function (link) {
+      const g = groups[groups.length - 1];
+      if (g && g.w + width(link) <= NW_LIMIT) { g.items = g.items.concat(link); g.w += width(link); }
+      else groups.push({ items: link.slice(), w: width(link) });
+    });
+    const out = [];
+    groups.forEach(function (g, k) {
+      let lead = "";
+      let list = g.items;
+      if (k > 0) {
+        /* перенос — только перед «=»: пробел до «=» снаружи, сам «=» — в начале звена */
+        const eq = list[0].text;
+        out.push(document.createTextNode(" "));
+        lead = eq.slice(eq.indexOf("="));
+        list = list.slice(1);
+      }
+      const tail = k === groups.length - 1 ? run.endp : "";
+      if (g.w > NW_MAX) {
+        if (lead) out.push(document.createTextNode(lead));
+        out.push.apply(out, plainOf(list, tail));
+      } else {
+        out.push(nwOf(list, lead, tail));
+      }
+    });
+    return out;
+  }
+  function mathNodes(s) {
+    if (!/[\d?a-z]\/[\d?]/.test(s)) return null;
+    const out = [];
+    let text = "";
+    let found = false;
+    let i = 0;
+    while (i < s.length) {
+      const run = freeLeft(s, i) || s[i] === "«" || s[i] === "(" ? runAt(s, i) : null;
+      if (run && run.end > i) {
+        const hasFrac = run.items.some(function (it) { return it.kind === "opnd" && it.core.n != null; });
+        if (hasFrac) {
+          if (text) out.push(document.createTextNode(text));
+          text = "";
+          out.push.apply(out, renderRun(run));
+          found = true;
+        } else {
+          text += s.slice(i, run.end);
+        }
+        i = run.end;
+        continue;
+      }
+      text += s[i];
+      i += 1;
+    }
+    if (!found) return null;
+    if (text) out.push(document.createTextNode(text));
+    return out;
+  }
+  /* Применить к готовому элементу (вопрос, вариант, подсказка, решение). Вне clase/ — только неразрывные пробелы. */
+  function fracify(root) {
+    if (!root) return root;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const list = [];
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+      if (t.parentElement && t.parentElement.closest("code, .frac, .nw, var, svg")) continue;
+      list.push(t);
+    }
+    list.forEach(function (t) {
+      const s = glue(t.nodeValue);
+      const nodes = NB_MATH ? mathNodes(s) : null;
+      if (!nodes) {
+        if (s !== t.nodeValue) t.nodeValue = s;
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      nodes.forEach(function (n) { frag.appendChild(n); });
+      t.parentNode.replaceChild(frag, t);
+    });
+    return root;
+  }
+
   function mount(root) {
     const script = root.querySelector('script[type="application/json"]');
     if (!script) return;
@@ -77,13 +294,13 @@
       const st = state[i];
       const art = el("article", "q");
       art.appendChild(el("div", "q-k", "Вопрос " + (i + 1) + " из " + items.length));
-      art.appendChild(el("div", "q-text", item.q));
+      art.appendChild(fracify(el("div", "q-text", item.q)));
       if (item.type === "choice" || item.type === "tf") {
         const opts = item.type === "tf" ? ["Верно", "Неверно"] : item.options;
         const correct = item.type === "tf" ? (item.answer ? 0 : 1) : item.answer;
         const wrap = el("div", "options");
         opts.forEach(function (label, idx) {
-          const b = el("button", "opt", label);
+          const b = fracify(el("button", "opt", label));
           b.type = "button";
           if (st.resolved && idx === correct) b.classList.add("good");
           b.addEventListener("click", function () {
@@ -176,7 +393,7 @@
           st.usedHint = true;
           let box = art.querySelector(".hintbox");
           if (!box) {
-            box = el("div", "feedback hint hintbox", item.hint);
+            box = fracify(el("div", "feedback hint hintbox", item.hint));
             art.appendChild(box);
           }
         });
@@ -190,7 +407,7 @@
           st.resolved = true;
           let box = art.querySelector(".solution");
           if (!box) {
-            box = el("div", "feedback hint solution", item.solution);
+            box = fracify(el("div", "feedback hint solution", item.solution));
             art.appendChild(box);
           }
           finishMaybe();
@@ -282,5 +499,5 @@
   }
 
   document.querySelectorAll(".check").forEach(mount);
-  window.ESOQuiz = { mount: mount, matches: matches };
+  window.ESOQuiz = { mount: mount, matches: matches, fracify: fracify };
 })();

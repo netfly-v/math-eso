@@ -11,10 +11,10 @@
 <main id="content" class="wrap clase">
 
 <header class="clase-head">
-  <p class="kicker">Из тетради · <span lang="es">Volumen, capacidad y densidad</span> / <span lang="ca">Volum, capacitat i densitat</span></p>
+  <p class="kicker">Из тетради · Объём и плотность</p>
   <h1>Объём куба и коробки</h1>
   <p class="clase-es"><span lang="es">Volumen del cubo y del ortoedro</span> / <span lang="ca">Volum del cub i de l'ortoedre</span></p>
-  <p class="clase-meta"><span>Урок: 5 ноября</span><span>20 минут</span></p>
+  <p class="clase-meta"><span>Урок: 5 ноября</span><span>20 мин</span></p>
   <div class="clase-learn">
     <b>Что ты узнаешь</b>
     <ul>
@@ -27,7 +27,7 @@
 
 <!-- ===================== 1. ЧТО БЫЛО НА УРОКЕ ===================== -->
 <section id="urok">
-  <h2>Что было на уроке</h2>
+  <h2 data-toc="Урок">Что было на уроке</h2>
   <p>На уроке считали <b>объём</b> — сколько места занимает предмет. Брали два вида предметов: куб и обычную прямоугольную коробку.</p>
   <p>На уроке записали, из каких частей состоит куб и сколько их. Ещё записали две формулы и решили по ним примеры.</p>
   <p>Про куб — запись по-валенсийски:</p>
@@ -64,7 +64,7 @@
 
 <!-- ===================== 2. ОБЪЯСНЯЕМ С НУЛЯ ===================== -->
 <section id="obyasnyaem">
-  <h2>Объясняем с нуля</h2>
+  <h2 data-toc="С нуля">Объясняем с нуля</h2>
 
   <h3>Блок 1. Объём — это сколько места занимает вещь</h3>
   <p>Ты собираешь рюкзак. Учебники вошли. Пенал вошёл. А куртка уже не лезет. Место внутри кончилось.</p>
@@ -76,32 +76,33 @@
   <p>Объём этого кубика называют <b class="term">кубический сантиметр <i>centímetro cúbico / centímetre cúbic</i></b>. Пишут коротко: cm³.</p>
   <p>Сантиметр, метр, кубический сантиметр — это <b class="term">единицы измерения <i>unidades de medida / unitats de mesura</i></b>: то, чем меряем. Дальше слово «единица» значит именно это, а не цифру 1.</p>
   <figure class="figure">
-    <svg viewBox="0 0 360 218" style="max-width:460px;margin:0 auto" role="img" aria-label="Длину меряют отрезком в 1 сантиметр, площадь — квадратиком, объём — кубиком">
+    <svg viewBox="0 0 360 178" style="max-width:460px;margin:0 auto" role="img" aria-label="Длину меряют отрезком в 1 сантиметр, площадь — квадратиком, объём — кубиком">
       <g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
-        <path d="M22 112 H78"/>
-        <path d="M22 103 V121 M78 103 V121"/>
+        <path d="M8 72 H64"/>
+        <path d="M8 63 V81 M64 63 V81"/>
       </g>
-      <rect x="146" y="84" width="56" height="56" fill="var(--accent)" fill-opacity="0.35" stroke="currentColor" stroke-width="2.5"/>
+      <rect x="138" y="44" width="56" height="56" fill="var(--accent)" fill-opacity="0.35" stroke="currentColor" stroke-width="2.5"/>
       <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
-        <path d="M266 84 L288 62 H344 L322 84 Z" fill="var(--accent)" fill-opacity="0.15"/>
-        <path d="M322 84 L344 62 V118 L322 140 Z" fill="var(--accent)" fill-opacity="0.15"/>
-        <rect x="266" y="84" width="56" height="56" fill="var(--accent)" fill-opacity="0.35"/>
+        <path d="M276 44 L296 24 H352 L332 44 Z" fill="var(--accent)" fill-opacity="0.15"/>
+        <path d="M332 44 L352 24 V80 L332 100 Z" fill="var(--accent)" fill-opacity="0.15"/>
+        <rect x="276" y="44" width="56" height="56" fill="var(--accent)" fill-opacity="0.35"/>
       </g>
+      <!-- подпись стоит вплотную к своей фигуре (10 единиц), до соседней фигуры втрое дальше -->
       <g fill="currentColor" font-size="19">
-        <text x="50" y="94" text-anchor="middle">1 cm</text>
-        <text x="140" y="119" text-anchor="end">1 cm</text>
-        <text x="174" y="164" text-anchor="middle">1 cm</text>
-        <text x="260" y="119" text-anchor="end">1 cm</text>
-        <text x="294" y="164" text-anchor="middle">1 cm</text>
-        <text x="270" y="64" text-anchor="end">1 cm</text>
+        <text x="36" y="54" text-anchor="middle">1 cm</text>
+        <text x="128" y="79" text-anchor="end">1 cm</text>
+        <text x="166" y="124" text-anchor="middle">1 cm</text>
+        <text x="266" y="79" text-anchor="end">1 cm</text>
+        <text x="304" y="124" text-anchor="middle">1 cm</text>
+        <text x="280" y="24" text-anchor="end">1 cm</text>
       </g>
       <g fill="currentColor" font-size="20" text-anchor="middle">
-        <text x="50" y="188" font-weight="700">длина</text>
-        <text x="50" y="210">cm</text>
-        <text x="174" y="188" font-weight="700">площадь</text>
-        <text x="174" y="210">cm²</text>
-        <text x="294" y="188" font-weight="700">объём</text>
-        <text x="294" y="210">cm³</text>
+        <text x="36" y="148" font-weight="700">длина</text>
+        <text x="36" y="170">cm</text>
+        <text x="166" y="148" font-weight="700">площадь</text>
+        <text x="166" y="170">cm²</text>
+        <text x="304" y="148" font-weight="700">объём</text>
+        <text x="304" y="170">cm³</text>
       </g>
     </svg>
     <figcaption>Длину меряют отрезками, площадь — квадратиками, объём — кубиками.</figcaption>
@@ -122,25 +123,26 @@
   <p>Там, где встречаются две грани, получается прямая линия — как сгиб на бумаге. Это <b class="term">ребро <i>arista / aresta</i></b>. Много рёбер — <i lang="es">aristas</i> / <i lang="ca">arestes</i>.</p>
   <p>Уголок, где сходятся три ребра, — <b class="term">вершина <i>vértice / vèrtex</i></b>. Много вершин — <i lang="es">vértices</i> / <i lang="ca">vèrtexs</i>.</p>
   <figure class="figure">
-    <svg viewBox="0 0 360 250" style="max-width:460px;margin:0 auto" role="img" aria-label="Куб: закрашена одна грань, выделено одно ребро, точкой отмечена одна вершина">
+    <svg viewBox="0 0 360 230" style="max-width:460px;margin:0 auto" role="img" aria-label="Куб: закрашена одна грань, выделено одно ребро, точкой отмечена одна вершина">
       <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5" fill="none" opacity="0.6">
-        <path d="M105 165 V35 M105 165 H235 M105 165 L50 220"/>
+        <path d="M117 165 V35 M117 165 H247 M117 165 L62 220"/>
       </g>
       <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
-        <path d="M50 90 L105 35 H235 L180 90 Z" fill="var(--accent)" fill-opacity="0.1"/>
-        <path d="M180 90 L235 35 V165 L180 220 Z" fill="var(--accent)" fill-opacity="0.1"/>
-        <rect x="50" y="90" width="130" height="130" fill="var(--accent)" fill-opacity="0.3"/>
+        <path d="M62 90 L117 35 H247 L192 90 Z" fill="var(--accent)" fill-opacity="0.1"/>
+        <path d="M192 90 L247 35 V165 L192 220 Z" fill="var(--accent)" fill-opacity="0.1"/>
+        <rect x="62" y="90" width="130" height="130" fill="var(--accent)" fill-opacity="0.3"/>
       </g>
-      <path d="M180 90 V220" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="50" cy="90" r="6" fill="currentColor"/>
+      <path d="M192 90 V220" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="62" cy="90" r="6" fill="currentColor"/>
       <g stroke="currentColor" stroke-width="1.5" fill="none">
-        <path d="M45 83 L36 50"/>
-        <path d="M184 196 H256"/>
+        <path d="M60 83 L56 50"/>
+        <path d="M196 196 H264"/>
       </g>
+      <!-- «грань» — в нижнем правом углу грани, где нет пунктира задних рёбер -->
       <g fill="currentColor" font-size="20" font-weight="700">
-        <text x="6" y="42">вершина</text>
-        <text x="115" y="162" text-anchor="middle">грань</text>
-        <text x="262" y="203">ребро</text>
+        <text x="6" y="38">вершина</text>
+        <text x="140" y="203" text-anchor="middle">грань</text>
+        <text x="274" y="203">ребро</text>
       </g>
     </svg>
     <figcaption>Грань — плоская сторона. Ребро — линия, где встречаются две грани. Вершина — уголок.</figcaption>
@@ -213,32 +215,32 @@
   <figure class="figure">
     <svg viewBox="0 0 360 256" style="max-width:460px;margin:0 auto" role="img" aria-label="Куб с тремя равными рёбрами a и коробка с длиной, шириной и высотой">
       <g stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="var(--accent)" fill-opacity="0.15">
-        <path d="M24 96 L50 70 H122 L96 96 Z"/>
-        <path d="M96 96 L122 70 V142 L96 168 Z"/>
-        <rect x="24" y="96" width="72" height="72"/>
+        <path d="M30 96 L56 70 H128 L102 96 Z"/>
+        <path d="M102 96 L128 70 V142 L102 168 Z"/>
+        <rect x="30" y="96" width="72" height="72"/>
         <path d="M226 112 L252 86 H356 L330 112 Z"/>
         <path d="M330 112 L356 86 V142 L330 168 Z"/>
         <rect x="226" y="112" width="104" height="56"/>
       </g>
       <g stroke="var(--accent)" stroke-width="5" stroke-linecap="round" fill="none">
-        <path d="M24 168 H96 M24 96 V168 M96 168 L122 142"/>
+        <path d="M30 168 H102 M30 96 V168 M102 168 L128 142"/>
         <path d="M226 168 H330 M226 112 V168 M226 112 L252 86"/>
       </g>
       <g fill="currentColor" font-size="20" font-style="italic" font-weight="700">
-        <text x="60" y="193" text-anchor="middle">a</text>
-        <text x="12" y="138" text-anchor="middle">a</text>
-        <text x="114" y="171">a</text>
+        <text x="66" y="194" text-anchor="middle">a</text>
+        <text x="14" y="138" text-anchor="middle">a</text>
+        <text x="125" y="173">a</text>
       </g>
       <g fill="currentColor" font-size="19">
-        <text x="278" y="193" text-anchor="middle">длина — <tspan font-weight="700">largo</tspan></text>
-        <text x="230" y="72" text-anchor="end">ширина</text>
-        <text x="230" y="94" text-anchor="end" font-weight="700">ancho</text>
-        <text x="218" y="136" text-anchor="end">высота</text>
-        <text x="218" y="158" text-anchor="end" font-weight="700">alto</text>
+        <text x="278" y="194" text-anchor="middle">длина — <tspan font-weight="700">largo</tspan></text>
+        <text x="225" y="71" text-anchor="end">ширина</text>
+        <text x="225" y="93" text-anchor="end" font-weight="700">ancho</text>
+        <text x="214" y="136" text-anchor="end">высота</text>
+        <text x="214" y="158" text-anchor="end" font-weight="700">alto</text>
       </g>
       <g fill="currentColor" font-size="19" text-anchor="middle">
-        <text x="73" y="224" font-weight="700" font-size="20">куб</text>
-        <text x="73" y="246">cubo / cub</text>
+        <text x="79" y="224" font-weight="700" font-size="20">куб</text>
+        <text x="79" y="246">cubo / cub</text>
         <text x="266" y="224" font-weight="700" font-size="20">коробка</text>
         <text x="266" y="246">ortoedro / ortoedre</text>
       </g>
@@ -284,7 +286,7 @@
       <!-- 2 слоя -->
       <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M54 70 V200 M48 80 L54 70 L60 80 M48 190 L54 200 L60 190"/>
-        <path d="M255 181 L264 210"/>
+        <path d="M255 181 L263 207"/>
       </g>
       <g fill="none" stroke="var(--accent)" stroke-width="2.5">
         <circle cx="320" cy="64" r="20"/>
@@ -304,7 +306,7 @@
     <figcaption>В слое 4&nbsp;·&nbsp;3&nbsp;= 12 кубиков. Слоёв 2. Всего 12&nbsp;·&nbsp;2&nbsp;= 24.</figcaption>
   </figure>
   <p>Мы сделали два умножения подряд:</p>
-  <div class="formula">4 · 3 · 2 = 24</div>
+  <div class="formula">4&nbsp;·&nbsp;3&nbsp;·&nbsp;2 = 24</div>
   <p>Что значат эти числа? 4 — сколько кубиков помещается в длину. 3 — сколько в ширину. 2 — сколько в высоту.</p>
   <p>Пусть каждый кубик — это 1&nbsp;cm³. Тогда коробка 4&nbsp;cm в длину, 3&nbsp;cm в ширину и 2&nbsp;cm в высоту. А её объём — 24&nbsp;cm³.</p>
   <p>Значит, раскладывать кубики не обязательно. Хватит линейки. Измерь три ребра коробки и перемножь три числа.</p>
@@ -340,7 +342,7 @@
       </g>
       <g fill="currentColor" font-size="20" font-weight="700">
         <text x="153" y="246" text-anchor="middle">3</text>
-        <text x="76" y="165" text-anchor="middle">3</text>
+        <text x="74" y="165" text-anchor="middle">3</text>
         <text x="250" y="216">3</text>
       </g>
       <text x="276" y="156" fill="currentColor" font-size="19">слой: <tspan font-weight="700">9</tspan></text>
@@ -348,7 +350,7 @@
     <figcaption>В слое 3&nbsp;·&nbsp;3&nbsp;= 9 кубиков. Слоёв 3. Всего 3&nbsp;·&nbsp;3&nbsp;·&nbsp;3&nbsp;= 27.</figcaption>
   </figure>
   <p>Получилось три раза одно и то же число: 3&nbsp;·&nbsp;3&nbsp;·&nbsp;3. Писать так долго. Поэтому придумали короткую запись:</p>
-  <div class="formula">3 · 3 · 3 = 3³</div>
+  <div class="formula">3&nbsp;·&nbsp;3&nbsp;·&nbsp;3 = 3³</div>
   <p>Читается «три в кубе». По-испански — <span lang="es">tres al cubo</span>, по-валенсийски — <span lang="ca">tres al cub</span>. Слово «в кубе» взялось как раз отсюда: так считают объём куба.</p>
   <p>Для любого куба формула такая:</p>
   <div class="formula">V = a · a · a = a³</div>
@@ -400,16 +402,16 @@
   <p><b>Второе.</b> Считаем нули. У каждого числа 70 один ноль. Чисел три. Значит, нулей три.</p>
   <p><b>Третье.</b> Приписываем три нуля к 343. Получается 343000. С точкой: 343.000.</p>
   <figure class="figure">
-    <svg viewBox="0 0 360 214" style="max-width:460px;margin:0 auto" role="img" aria-label="70 умножить на 70 умножить на 70: семёрки дают 343, три нуля приписываем справа, получается 343.000">
+    <svg viewBox="0 0 360 216" style="max-width:460px;margin:0 auto" role="img" aria-label="70 умножить на 70 умножить на 70: семёрки дают 343, три нуля приписываем справа, получается 343.000">
       <g font-size="30" font-weight="700" text-anchor="middle">
-        <text x="66" y="46" fill="var(--accent)">7</text><text x="95" y="46" fill="currentColor">0</text>
+        <text x="64" y="46" fill="var(--accent)">7</text><text x="95" y="46" fill="currentColor">0</text>
         <text x="129" y="46" fill="currentColor">·</text>
-        <text x="160" y="46" fill="var(--accent)">7</text><text x="189" y="46" fill="currentColor">0</text>
+        <text x="158" y="46" fill="var(--accent)">7</text><text x="189" y="46" fill="currentColor">0</text>
         <text x="223" y="46" fill="currentColor">·</text>
-        <text x="254" y="46" fill="var(--accent)">7</text><text x="283" y="46" fill="currentColor">0</text>
+        <text x="252" y="46" fill="var(--accent)">7</text><text x="283" y="46" fill="currentColor">0</text>
       </g>
       <g fill="none" stroke="var(--muted)" stroke-width="2">
-        <circle cx="95" cy="35" r="16"/><circle cx="189" cy="35" r="16"/><circle cx="283" cy="35" r="16"/>
+        <circle cx="95" cy="35" r="17.5"/><circle cx="189" cy="35" r="17.5"/><circle cx="283" cy="35" r="17.5"/>
       </g>
       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M160 60 L108 86 M108 86 L120 86 M108 86 L114 76"/>
@@ -428,8 +430,8 @@
         <path d="M190 178 V185 H246 V178"/>
       </g>
       <g fill="currentColor" font-size="19">
-        <text x="168" y="206" text-anchor="end">тысячи</text>
-        <text x="192" y="206">три цифры</text>
+        <text x="168" y="208" text-anchor="end">тысячи</text>
+        <text x="192" y="208">три цифры</text>
       </g>
     </svg>
     <figcaption>Цифры умножаем отдельно, нули считаем отдельно. Потом соединяем.</figcaption>
@@ -478,7 +480,7 @@
     </svg>
     <figcaption>Вдвое длиннее, вдвое шире, вдвое выше: 2&nbsp;·&nbsp;2&nbsp;·&nbsp;2&nbsp;= 8.</figcaption>
   </figure>
-  <div class="formula">2 · 2 · 2 = 8</div>
+  <div class="formula">2&nbsp;·&nbsp;2&nbsp;·&nbsp;2 = 8</div>
   <p>Куб вырос сразу в три стороны. Стал вдвое длиннее — кубиков вдвое больше. Стал ещё и вдвое шире — снова вдвое больше. И вдвое выше — ещё раз вдвое. Объём удвоился три раза подряд: 2&nbsp;·&nbsp;2&nbsp;·&nbsp;2&nbsp;= 8.</p>
   <div class="note life"><b>Из жизни</b>Коробка для переезда, у которой длина, ширина и высота вдвое больше, чем у маленькой, вмещает не две маленькие коробки, а восемь. Поэтому большие коробки такие вместительные — и такие тяжёлые.</div>
   <p>Этого правила в записях урока нет. Это наше наблюдение. Но оно удобное: им можно проверять ответы. Ребро стало вдвое длиннее — объём должен вырасти в 8 раз. Если вырос в 2 раза или в 6, ищи, где сбился счёт.</p>
@@ -486,8 +488,8 @@
 
 <!-- ===================== 3. РЕШАЕМ ТАКИЕ ЗАДАНИЯ ===================== -->
 <section id="zadaniya">
-  <h2>Решаем такие задания</h2>
-  <p>Попробуй сначала решить сам на листочке. Потом открывай шаги по одному и сравнивай. Первые пять заданий — с числами из тетради.</p>
+  <h2 data-toc="Задания">Решаем такие задания</h2>
+  <p>Попробуй сначала решить сам на листочке. Потом открывай шаги по одному и сравнивай. Задания 1–5 — с числами из тетради. Шестое — дополнительное, оно свёрнуто в конце.</p>
 
   <h3>Задание 1. Куб с ребром 35&nbsp;cm</h3>
   <div class="steps">
@@ -550,42 +552,73 @@
     <div class="step"><span class="tag">Что дальше</span><p>В тетради у этой задачи есть продолжение. Брусок взвешивают и выясняют, утонет ли он в воде. Об этом — страница <a href="densidad.html">«Плотность: плавает или тонет?»</a>.</p></div>
   </div>
 
-  <h3>Задание 6. Аквариум с подвохом</h3>
-  <div class="steps">
-    <div class="step"><span class="tag">Задание</span><p><span lang="es">Un acuario mide 1&nbsp;m de largo, 40&nbsp;cm de ancho y 50&nbsp;cm de alto. Calcula su volumen en cm³.</span> — Аквариум: длина 1&nbsp;m, ширина 40&nbsp;cm, высота 50&nbsp;cm. Вычисли его объём в cm³.</p></div>
-    <div class="step"><span class="tag">Шаг 1. Ищем подвох</span><p>Длина дана в метрах, а ширина и высота — в сантиметрах. Единицы разные. Умножать пока нельзя.</p></div>
-    <div class="step"><span class="tag">Шаг 2. Переводим в одну единицу</span><p>Ответ нужен в cm³. Значит, всё переводим в cm. В одном метре 100 сантиметров: 1&nbsp;m&nbsp;= 100&nbsp;cm. Если забыл, загляни в урок <a href="../temas/medida.html#leccion-2">«Как переводить длину»</a>.</p></div>
-    <div class="step"><span class="tag">Шаг 3. Формула</span><p>V&nbsp;= <span lang="es">largo&nbsp;×&nbsp;ancho&nbsp;×&nbsp;alto</span> = 100&nbsp;·&nbsp;40&nbsp;·&nbsp;50.</p></div>
-    <div class="step"><span class="tag">Шаг 4. Цифры без нулей</span><p>1&nbsp;·&nbsp;4&nbsp;·&nbsp;5&nbsp;= 20.</p></div>
-    <div class="step"><span class="tag">Шаг 5. Считаем нули</span><p>У 100 два нуля. У 40 один. У 50 один. Всего четыре нуля.</p></div>
-    <div class="step"><span class="tag">Шаг 6. Соединяем</span><p>Пишем 20 и приписываем четыре нуля: 200000. Осторожно: ноль в числе 20 — свой собственный. Он появился от 4&nbsp;·&nbsp;5. К четырём приписанным он не относится.</p></div>
-    <div class="step"><span class="tag">Шаг 7. Ставим точку</span><p>200.000 — двести тысяч.</p></div>
-    <div class="step"><span class="tag">Ответ</span><p>V&nbsp;= 100&nbsp;·&nbsp;40&nbsp;·&nbsp;50&nbsp;= 200.000&nbsp;cm³.</p></div>
-    <div class="step"><span class="tag">Проверка другим путём</span><p>Слой на дне: 100&nbsp;·&nbsp;40&nbsp;= 4000 кубиков. Слоёв 50. 4000&nbsp;·&nbsp;50&nbsp;= 200.000. Сошлось.</p></div>
-  </div>
+  <details class="more">
+    <summary>Ещё задание с подвохом</summary>
+    <p>Этого задания в тетради нет. В нём размеры даны в разных единицах.</p>
+    <h3>Задание 6. Аквариум с подвохом</h3>
+    <div class="steps">
+      <div class="step"><span class="tag">Задание</span><p><span lang="es">Un acuario mide 1&nbsp;m de largo, 40&nbsp;cm de ancho y 50&nbsp;cm de alto. Calcula su volumen en cm³.</span> — Аквариум: длина 1&nbsp;m, ширина 40&nbsp;cm, высота 50&nbsp;cm. Вычисли его объём в cm³.</p></div>
+      <div class="step"><span class="tag">Шаг 1. Ищем подвох</span><p>Длина дана в метрах, а ширина и высота — в сантиметрах. Единицы разные. Умножать пока нельзя.</p></div>
+      <div class="step"><span class="tag">Шаг 2. Переводим в одну единицу</span><p>Ответ нужен в cm³. Значит, всё переводим в cm. В одном метре 100 сантиметров: 1&nbsp;m&nbsp;= 100&nbsp;cm. Если забыл, загляни в урок <a href="../temas/medida.html#leccion-2">«Как переводить длину»</a>.</p></div>
+      <div class="step"><span class="tag">Шаг 3. Формула</span><p>V&nbsp;= <span lang="es">largo&nbsp;×&nbsp;ancho&nbsp;×&nbsp;alto</span> = 100&nbsp;·&nbsp;40&nbsp;·&nbsp;50.</p></div>
+      <div class="step"><span class="tag">Шаг 4. Цифры без нулей</span><p>1&nbsp;·&nbsp;4&nbsp;·&nbsp;5&nbsp;= 20.</p></div>
+      <div class="step"><span class="tag">Шаг 5. Считаем нули</span><p>У 100 два нуля. У 40 один. У 50 один. Всего четыре нуля.</p></div>
+      <div class="step"><span class="tag">Шаг 6. Соединяем</span><p>Пишем 20 и приписываем четыре нуля: 200000. Осторожно: ноль в числе 20 — свой собственный. Он появился от 4&nbsp;·&nbsp;5. К четырём приписанным он не относится.</p></div>
+      <div class="step"><span class="tag">Шаг 7. Ставим точку</span><p>200.000 — двести тысяч.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p>V&nbsp;= 100&nbsp;·&nbsp;40&nbsp;·&nbsp;50&nbsp;= 200.000&nbsp;cm³.</p></div>
+      <div class="step"><span class="tag">Проверка другим путём</span><p>Слой на дне: 100&nbsp;·&nbsp;40&nbsp;= 4000 кубиков. Слоёв 50. 4000&nbsp;·&nbsp;50&nbsp;= 200.000. Сошлось.</p></div>
+    </div>
+  </details>
 </section>
 
 <!-- ===================== 4. ВИДЕО НА РУССКОМ ===================== -->
 <section id="video">
-  <h2>Видео на русском</h2>
-  <p>Сначала дочитай блоки 3 и 4 из «Объясняем с нуля», потом смотри: в видео то же самое, только другими словами. Первый ролик короткий, четыре минуты, — его стоит посмотреть целиком. Второй — запасной: если первый не открывается или хочется услышать объяснение ещё раз.</p>
-  <div class="note idea"><b>Переводчик для видео</b>В русских видео другие слова и немного другая запись:
+  <h2 data-toc="Видео">Видео на русском</h2>
+  <div class="note watch yt-tips"><b>Как смотреть эти видео</b>
     <ul>
-      <li>В русских видео коробку называют «прямоугольный параллелепипед». В твоей школе это <span lang="es">ortoedro</span> или <span lang="es">prisma rectangular</span>.</li>
+      <li>Сначала дочитай блоки 3 и 4 из «Объясняем с нуля». В видео то же самое, только другими словами.</li>
+      <li>Ставь на паузу после каждой мысли и повторяй её своими словами.</li>
+      <li>Если зазвучал английский, открой настройки плеера (шестерёнка) и выбери дорожку «Русский».</li>
+    </ul>
+  </div>
+  <p>Первый ролик короткий, четыре минуты, — его стоит посмотреть целиком. Второй — запасной: если первый не открывается или хочется услышать объяснение ещё раз.</p>
+  <p>В русских видео коробку называют «прямоугольный параллелепипед». В твоей школе это <span lang="es">ortoedro</span> или <span lang="es">prisma rectangular</span>.</p>
+  <details class="more">
+    <summary>Как говорят в русских видео</summary>
+    <p>В русских видео другие слова и немного другая запись:</p>
+    <ul>
       <li>Длину, ширину и высоту в видео называют «измерения». Формулу пишут буквами: V&nbsp;= abc или V&nbsp;= a&nbsp;·&nbsp;b&nbsp;·&nbsp;c. Это то же самое, что <span lang="es">ancho&nbsp;×&nbsp;largo&nbsp;×&nbsp;alto</span>.</li>
       <li>Единицы в видео пишут русскими буквами: см³, дм³, м³. Это те же cm³, dm³, m³.</li>
       <li>Большие числа в видео пишут с пробелом (42&nbsp;875), а не с точкой (42.875).</li>
     </ul>
-  </div>
+  </details>
   <div class="yt" data-yt="uEDDFbYp3LU" data-start="0" data-end="" data-title="Объемы. Объем прямоугольного параллелепипеда | Математика 5 класс #21 | Инфоурок" data-channel="ИНФОУРОК" data-dur="4:07"></div>
-  <p class="yt-why">Посмотри, как коробку заполняют кубиками по слоям и откуда берётся формула. Это то же самое, что наш блок 3 про слой и этажи. За четыре минуты здесь ровно то, что нужно: объём — это число кубиков, слой умножаем на число слоёв, отсюда формула для коробки и для куба. Рисованная анимация с цветными кубиками и спокойный голос диктора. В начале — единицы объёма (мм³, см³, дм³, м³, км³). Около 0:41 — кубический сантиметр: объём кубика с ребром 1&nbsp;см. Около 1:20 коробку 4&nbsp;×&nbsp;3&nbsp;×&nbsp;2&nbsp;см разбирают на кубики и слои: 4&nbsp;см³ → 4&nbsp;·&nbsp;3&nbsp;= 12&nbsp;см³ → (4&nbsp;·&nbsp;3)&nbsp;·&nbsp;2&nbsp;= 24&nbsp;см³. Около 2:07 — правило «длину умножить на ширину и на высоту», в 2:16 — формула V&nbsp;= abc. Около 2:35 — куб с ребром 4&nbsp;см: V&nbsp;= 4&nbsp;·&nbsp;4&nbsp;·&nbsp;4&nbsp;= 64&nbsp;см³. Около 2:50 появляется запись a³: V&nbsp;= a&nbsp;·&nbsp;a&nbsp;·&nbsp;a&nbsp;= a³, и объясняют, почему её называют «кубом числа». В конце — как связаны единицы (1 л&nbsp;= 1&nbsp;дм³&nbsp;= 1000&nbsp;см³, 1&nbsp;м³&nbsp;= 1000&nbsp;дм³) и вопросы для самопроверки. Подробнее про маленькую тройку — в блоке 4 на этой странице.</p>
+  <p class="yt-why">Посмотри, как коробку заполняют кубиками по слоям и откуда берётся формула. Это то же самое, что наш блок 3 про слой и этажи. Рисованная анимация с цветными кубиками, спокойный голос диктора.</p>
+  <ul class="yt-times">
+    <li><b>0:00</b> — единицы объёма: мм³, см³, дм³, м³, км³</li>
+    <li><b>0:41</b> — кубический сантиметр: кубик с ребром 1&nbsp;см</li>
+    <li><b>1:20</b> — коробка 4&nbsp;×&nbsp;3&nbsp;×&nbsp;2&nbsp;см по слоям: 4 → 12 → 24&nbsp;см³</li>
+    <li><b>2:07</b> — правило «длину умножить на ширину и на высоту» и формула V&nbsp;= abc</li>
+    <li><b>2:35</b> — куб с ребром 4&nbsp;см: <span class="nw">V&nbsp;= 4&nbsp;·&nbsp;4&nbsp;·&nbsp;4&nbsp;= 64&nbsp;см³</span></li>
+    <li><b>2:50</b> — запись V&nbsp;= a&nbsp;·&nbsp;a&nbsp;·&nbsp;a&nbsp;= a³ и почему её называют «кубом числа»</li>
+  </ul>
+  <p>Время в отметках примерное. В конце ролика — как связаны единицы (1 л&nbsp;= 1&nbsp;дм³&nbsp;= 1000&nbsp;см³, 1&nbsp;м³&nbsp;= 1000&nbsp;дм³) и вопросы для самопроверки. Про маленькую тройку подробнее — в блоке 4 на этой странице.</p>
   <div class="yt" data-yt="YYDPSGEKYb8" data-start="0" data-end="" data-title="Математика 5 класс. Объем  Объем прямоугольного параллелепипеда" data-channel="Образование. Обучение - Znaika TV. Знайка.ру" data-dur="4:18"></div>
-  <p class="yt-why">Запасное видео — то же самое другим способом: учительница в кадре проговаривает правило вслух, формулы появляются рядом. Сначала — что такое объём и единицы мм³, см³, дм³, м³, км³. Около 0:55 — «см³ — это объём куба с ребром 1&nbsp;см», там же 1&nbsp;дм³&nbsp;= 1 литр (на экране дециметр сокращён «Дц» — это то же, что dm/дм). Около 2:05 коробку 2&nbsp;×&nbsp;3&nbsp;×&nbsp;5&nbsp;см расчерчивают на кубики: V&nbsp;= 5&nbsp;·&nbsp;3&nbsp;·&nbsp;2. Около 2:45 — правило и формула V&nbsp;= abc и откуда взялась буква V. Около 3:35 — пример, доведённый до ответа: 10&nbsp;·&nbsp;4&nbsp;·&nbsp;3&nbsp;= 120&nbsp;см³. Обрати внимание: ответ записан с «см³», с маленькой тройкой. Именно её легко потерять в тетради. В конце — итоговый конспект на экране. Как и в первом ролике, умножения трёх больших чисел (35&nbsp;·&nbsp;35&nbsp;·&nbsp;35, 70&nbsp;·&nbsp;70&nbsp;·&nbsp;70) и сравнения «ребро вдвое — объём в 8 раз» здесь нет — это есть в блоках 5 и 6. Если вдруг зазвучит английский, открой настройки плеера (шестерёнка) и выбери звуковую дорожку «Русский».</p>
+  <p class="yt-why">Запасное видео — то же самое другим способом. Учительница в кадре проговаривает правило вслух, формулы появляются рядом.</p>
+  <ul class="yt-times">
+    <li><b>0:00</b> — что такое объём и единицы: мм³, см³, дм³, м³, км³</li>
+    <li><b>0:55</b> — см³: куб с ребром 1&nbsp;см; 1&nbsp;дм³&nbsp;= 1 литр</li>
+    <li><b>2:05</b> — коробку 2&nbsp;×&nbsp;3&nbsp;×&nbsp;5&nbsp;см расчерчивают на кубики: V&nbsp;= 5&nbsp;·&nbsp;3&nbsp;·&nbsp;2</li>
+    <li><b>2:45</b> — правило, формула V&nbsp;= abc и откуда буква V</li>
+    <li><b>3:35</b> — пример до ответа: 10&nbsp;·&nbsp;4&nbsp;·&nbsp;3&nbsp;= 120&nbsp;см³</li>
+  </ul>
+  <p>Время в отметках примерное. На экране дециметр сокращён «Дц» — это то же, что dm. В последнем примере ответ записан с «см³», с маленькой тройкой: в тетради её легко потерять. В конце ролика — итоговый конспект на экране.</p>
+  <p>В обоих роликах нет умножения трёх больших чисел (35&nbsp;·&nbsp;35&nbsp;·&nbsp;35, 70&nbsp;·&nbsp;70&nbsp;·&nbsp;70) и сравнения «ребро вдвое — объём в 8 раз». Это есть в блоках 5 и 6.</p>
 </section>
 
 <!-- ===================== 5. СЛОВАРИК ТЕМЫ ===================== -->
 <section id="slovar">
-  <h2>Словарик темы</h2>
+  <h2 data-toc="Слова">Словарик темы</h2>
   <div class="table-wrap">
     <table class="vocab">
       <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
@@ -614,7 +647,7 @@
 
 <!-- ===================== 6. ЛОВУШКИ ===================== -->
 <section id="lovushki">
-  <h2>Ловушки</h2>
+  <h2 data-toc="Ловушки">Ловушки</h2>
   <p>В эти ловушки попадают почти все, кто только начинает считать объём. Прочитай их сейчас — и потом будешь узнавать с первого взгляда.</p>
   <h3>Маленькая тройка превратилась в «умножить на 3»</h3>
   <div class="trap">
@@ -645,7 +678,7 @@
 
 <!-- ===================== 7. ПРОВЕРЬ СЕБЯ ===================== -->
 <section id="proverka">
-  <h2>Проверь себя</h2>
+  <h2 data-toc="Тест">Проверь себя</h2>
   <div class="check" data-save="final">
     <h3>Восемь вопросов по теме</h3>
     <script type="application/json">
@@ -665,7 +698,7 @@
 
 <!-- ===================== 8. СВЯЗАННЫЕ УРОКИ ===================== -->
 <section id="svyaz">
-  <h2>Связанные уроки</h2>
+  <h2 data-toc="Ещё уроки">Связанные уроки</h2>
   <div class="related">
     <a href="../temas/volumen.html#leccion-3"><b>Тела и объёмы&nbsp;·&nbsp;урок 3</b><span>Объём призмы и куба: слои кубиков, V&nbsp;= a&nbsp;·&nbsp;b&nbsp;·&nbsp;c и V&nbsp;= a³ — то же самое коротко.</span></a>
     <a href="../temas/volumen.html#leccion-1"><b>Тела и объёмы&nbsp;·&nbsp;урок 1</b><span>Тела: у них есть толщина. Какие бывают тела, что такое куб, ortoedro и cm³.</span></a>

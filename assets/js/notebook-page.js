@@ -1,9 +1,11 @@
 /*
   Страница темы из тетради (clase/<slug>.html):
   a) оглавление-чипы из section[id] > h2, липкое под верхней панелью;
+     подпись чипа — data-toc у h2 (или у section), иначе текст h2;
   b) видео-заглушки .yt[data-yt] → iframe youtube-nocookie по нажатию;
   c) отметка «прочитано» (долистал до «Проверь себя» / конца или прошёл тест);
-  d) список других страниц этой же школьной темы в «Связанных уроках».
+  d) список других страниц этой же школьной темы в «Связанных уроках»;
+  e) ссылка на якорь внутри свёрнутого <details> (details.more) раскрывает этот блок.
   Работает и без записи в реестре (assets/js/notebook.js).
 */
 (function () {
@@ -54,6 +56,13 @@
     const head = main.querySelector(":scope > .clase-head");
     if (head) head.insertAdjacentElement("afterend", toc);
     else main.prepend(toc);
+    /* .is-scroll — ряд не помещается и листается: тогда CSS добавляет затухание у края */
+    function syncScroll() {
+      toc.classList.toggle("is-scroll", track.scrollWidth > track.clientWidth + 1);
+    }
+    syncScroll();
+    window.addEventListener("resize", syncScroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncScroll);
 
     let current = -1;
     function update() {
@@ -288,10 +297,39 @@
     host.appendChild(wrap);
   }
 
+  /* ---------- e) Якорь внутри свёрнутого <details> ----------
+     «Как в задании 6» может вести внутрь details.more. Chromium раскрывает такой блок сам, Safari — не всегда:
+     ссылка тогда никуда не ведёт. Раскрываем свёрнутых предков цели: по нажатию на ссылку (до перехода,
+     дальше браузер сам прокрутит к уже видимой цели), при загрузке с #якорем и на hashchange. */
+  function hashId(href) {
+    try { return decodeURIComponent(String(href || "").replace(/^[^#]*#?/, "")); } catch (e) { return ""; }
+  }
+  /* вернёт цель, если пришлось что-то раскрыть */
+  function reveal(id) {
+    const t = id ? document.getElementById(id) : null;
+    if (!t) return null;
+    let opened = false;
+    for (let d = t.closest("details:not([open])"); d; d = d.parentElement ? d.parentElement.closest("details:not([open])") : null) {
+      d.open = true;
+      opened = true;
+    }
+    return opened ? t : null;
+  }
+  function revealHash() {
+    const t = reveal(hashId(location.hash));
+    if (t) t.scrollIntoView();
+  }
+  document.addEventListener("click", function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) reveal(hashId(a.getAttribute("href")));
+  });
+  window.addEventListener("hashchange", revealHash);
+
   buildToc();
   syncOffsets();
   document.querySelectorAll(".yt[data-yt]").forEach(mountVideo);
   siblings();
   watchRead();
-  window.ESONotebookPage = { mountVideo: mountVideo };
+  revealHash();
+  window.ESONotebookPage = { mountVideo: mountVideo, reveal: reveal };
 })();

@@ -4,6 +4,7 @@
 
     node tools/nw-math.mjs clase/fracciones-suma.html [...]  # переписать файлы
     node tools/nw-math.mjs --dry clase/*.html                # только показать, сколько .nw станет
+    node tools/nw-math.mjs --nbsp temas/*.html               # только неразрывные пробелы, без .nw (старые темы)
 
   Правила:
   - выражение: дробь/число/буква, знак (+ − · × = и « : », « - » с пробелами), снова дробь/число…;
@@ -13,6 +14,12 @@
     переносить можно только перед «=»;
   - знак препинания или кавычка вплотную к дроби («, (, ., ,, :, ;, », ?) — в тот же .nw;
   - старые .nw, внутри которых только математика, сначала снимаются и расставляются заново;
+    .nw, вложенный в другой .nw, снимается (остаётся внешний); внутри оставшихся .nw ничего не меняется —
+    повторный прогон ничего не добавляет;
+  - неразрывные пробелы (&nbsp;) во всём тексте, не только рядом с дробями: между числами вокруг знака
+    («3 · 3», «18 : 3», «10 − 4», «1² · 2») и между числом и единицей («5 cm», «0,92 g», «25 %», «0,07 €»).
+    У «=» пробелы остаются обычными: длинная цепочка переносится только перед «=». Те же правила —
+    в quiz.js для текста тестов;
   - комментарии <!-- -->, <script>, <style>, <svg>, <pre> не трогаются.
 */
 import fs from "node:fs";
@@ -150,8 +157,67 @@ function stripPureNw(html) {
   return html;
 }
 
-/* Обрабатывать только текст вне комментариев, script, style, svg, pre. */
-function transform(html) {
+/* .nw внутри другого .nw — лишняя обёртка (так бывало после повторного прогона): снимаем, внешний остаётся. */
+function unwrapNestedNw(html) {
+  const out = [];
+  const stack = [];
+  let last = 0;
+  const tagRe = /<span\b[^>]*>|<\/span>/g;
+  for (let t = tagRe.exec(html); t; t = tagRe.exec(html)) {
+    if (t[0] === "</span>") {
+      const top = stack.pop();
+      if (top && top.drop) { out.push(html.slice(last, t.index)); last = t.index + t[0].length; }
+      continue;
+    }
+    const isNw = t[0] === '<span class="nw">';
+    const drop = isNw && stack.some((x) => x.nw);
+    if (drop) { out.push(html.slice(last, t.index)); last = t.index + t[0].length; }
+    stack.push({ nw: isNw || /\bclass="(?:[^"]*\s)?nw(?:\s[^"]*)?"/.test(t[0]), drop });
+  }
+  out.push(html.slice(last));
+  return out.join("");
+}
+
+/* Применить fn только к кускам вне элементов с классом nw (их содержимое — как есть). */
+function outsideNw(html, fn) {
+  const OPEN = /<(span|b|i|em|strong)\b[^>]*\bclass="(?:[^"]*\s)?nw(?:\s[^"]*)?"[^>]*>/g;
+  let res = "";
+  let last = 0;
+  for (let m = OPEN.exec(html); m; m = OPEN.exec(html)) {
+    const tag = m[1];
+    const re = new RegExp(`<${tag}\\b[^>]*>|</${tag}>`, "g");
+    re.lastIndex = m.index;
+    let depth = 0;
+    let end = -1;
+    for (let t = re.exec(html); t; t = re.exec(html)) {
+      if (t[0] === `</${tag}>`) { depth--; if (depth === 0) { end = t.index + t[0].length; break; } }
+      else depth++;
+    }
+    if (end < 0) break;
+    res += fn(html.slice(last, m.index)) + html.slice(m.index, end);
+    last = end;
+    OPEN.lastIndex = end;
+  }
+  return res + fn(html.slice(last));
+}
+
+/* Неразрывные пробелы в тексте (не внутри тегов): число — знак — число, число — единица. */
+const NB = "(?: |&nbsp;|\u00a0)";
+const GLUE_OP = new RegExp(String.raw`(\d[a-z]|[\d²³])${NB}([·:×+−])${NB}(?=\d)`, "g"); /* слева число или одночлен «6x» */
+const GLUE_UNIT = /(\d) (?=(?:cm|dm|mm|km|kg|ml|m|g|l)[²³]?(?![A-Za-zÀ-ɏЀ-ӿ])|%|€)/g;
+/* уже неразрывный пробел (&nbsp; или сам символ U+00A0) оставляем как есть, обычный — меняем на &nbsp; */
+const nb = (sp) => (sp === " " ? "&nbsp;" : sp);
+function glue(html) {
+  return html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p
+    .replace(GLUE_OP, (m, a, op) => {
+      const sps = m.slice(a.length).split(op);
+      return a + nb(sps[0]) + op + nb(sps[1]);
+    })
+    .replace(GLUE_UNIT, "$1&nbsp;"))).join("");
+}
+
+/* Обрабатывать только текст вне комментариев, script, style, svg, pre. nbspOnly — без .nw, только &nbsp;. */
+function transform(html, nbspOnly) {
   const SKIP = /<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<svg\b[\s\S]*?<\/svg>|<pre\b[\s\S]*?<\/pre>|<title\b[\s\S]*?<\/title>/g;
   const parts = [];
   let last = 0;
@@ -163,18 +229,21 @@ function transform(html) {
   parts.push({ text: html.slice(last), skip: false });
   return parts.map((p) => {
     if (p.skip) return p.text;
-    let t = stripPureNw(p.text);
-    t = t.replace(RUN, (s) => rewriteRun(s));
-    return t;
+    if (nbspOnly) return glue(p.text);
+    let t = stripPureNw(unwrapNestedNw(p.text));
+    t = outsideNw(t, (x) => x.replace(RUN, (s) => rewriteRun(s)));
+    return glue(t);
   }).join("");
 }
 
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
+const nbspOnly = args.includes("--nbsp");
 for (const f of args.filter((a) => !a.startsWith("--"))) {
   const src = fs.readFileSync(f, "utf8");
-  const out = transform(src);
+  const out = transform(src, nbspOnly);
   const n = (out.match(/<span class="nw">/g) || []).length - (src.match(/<span class="nw">/g) || []).length;
-  console.log(`${f}: .nw ${(src.match(/<span class="nw">/g) || []).length} → ${(out.match(/<span class="nw">/g) || []).length} (${n >= 0 ? "+" : ""}${n})`);
+  const dn = (out.match(/&nbsp;/g) || []).length - (src.match(/&nbsp;/g) || []).length;
+  console.log(`${f}: .nw ${(src.match(/<span class="nw">/g) || []).length} → ${(out.match(/<span class="nw">/g) || []).length} (${n >= 0 ? "+" : ""}${n}), &nbsp; ${dn >= 0 ? "+" : ""}${dn}`);
   if (!dry && out !== src) fs.writeFileSync(f, out);
 }

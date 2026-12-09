@@ -17,6 +17,8 @@
               [] — даты в тетради не видно (карточка покажет «дата не видна»);
     related — slug'и тем основного курса (temas/<slug>.html);
     minutes — сколько минут читать.
+    blurb   — между числом и единицей или знаком пишем   («1 %», «3.600 kg»): иначе на телефоне
+              строка рвётся посередине (check-site об этом предупреждает).
 
   Пустой реестр — нормальное состояние: сайт и раздел работают и без записей.
 */
@@ -50,12 +52,12 @@ window.ESO_NOTEBOOK = {
       related: ["decimales", "fracciones", "division"], minutes: 18 },
     { slug: "porcentaje-cantidad", tema: "fracciones", order: 6, dates: ["2026-10-30"], approx: false,
       title: "Процент от числа", es: "Porcentaje de una cantidad", val: "Percentatge d'una quantitat",
-      blurb: "Что значит «10 % de 140»: процент — одна клетка из ста, сначала находим 1 %, потом берём сколько нужно; быстрые 10 %, 25 % и 50 %.",
+      blurb: "Что значит «10\u00a0% de 140»: процент — одна клетка из ста, сначала находим 1\u00a0%, потом берём сколько нужно; быстрые 10\u00a0%, 25\u00a0% и 50\u00a0%.",
       related: ["proporcionalidad", "fracciones", "division", "decimales"], minutes: 18 },
     /* на развороте даты нет: по соседним страницам — между 30 октября и 5 ноября */
     { slug: "fraccion-cantidad", tema: "fracciones", order: 7, dates: [], approx: false,
       title: "Задачи: дробь от числа", es: "Fracción de una cantidad", val: "Fracció d'una quantitat",
-      blurb: "Как найти часть от всего: 1/3 от 51.000, 4/9 от 3.600 kg. Делим на знаменатель, умножаем на числитель, «de» — это знак умножения.",
+      blurb: "Как найти часть от всего: 1/3 от 51.000, 4/9 от 3.600\u00a0kg. Делим на знаменатель, умножаем на числитель, «de» — это знак умножения.",
       related: ["fracciones", "division", "multiplicacion", "decimales"], minutes: 15 },
     { slug: "fraccion-total", tema: "fracciones", order: 8, dates: [], approx: false,
       title: "Задачи: по части найти целое", es: "Calcular el total conociendo una parte", val: "Calcular el total coneixent una part",

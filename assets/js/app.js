@@ -352,7 +352,8 @@
   function menuHtml() {
     const here = document.body.dataset.topic || "";
     const hereNb = page === "clase" ? document.body.dataset.notebook || "" : "";
-    let html = '<button type="button" class="ghost" data-close style="float:right">Закрыть</button><h2>Все темы</h2>';
+    /* заголовок и «Закрыть» — одной строкой над списком (без float: кнопка не прижимается к «На главную») */
+    let html = '<div class="sheet-head"><h2>Все темы</h2><button type="button" class="ghost" data-close>Закрыть</button></div>';
     html += '<a class="row" href="' + hrefRoot("index.html") + '"><b>На главную</b></a>';
     html += '<a class="row' + (page === "clase-hub" ? " here" : "") + '" href="' + hrefNotebookHub() + '"><span><b>Из тетради</b><br><small>Темы, которые проходили в школе</small></span></a>';
     /* три последних урока; текущая страница раздела — всегда в списке (подсвечена), даже если она старше */
@@ -390,6 +391,8 @@
     /* dates: [] — даты в тетради не видно: пишем это прямо, чтобы карточки в сетке были одинаковыми */
     let top = nbDatesHtml(p) || '<span class="nb-nodate">' + NB_NODATE + "</span>";
     if (tema) top += (top ? " · " : "") + esc(tema.n != null ? "Tema " + tema.n : tema.title);
+    /* в разделе: номер шага в цепочке темы (по order) перед датой — даты идут не по порядку, номер объясняет порядок */
+    if (opts && opts.step) top = '<span class="nb-step">' + opts.step + "</span>" + top;
     return '<a class="nb-card' + (prog.read ? " is-read" : "") + '" href="' + hrefNotebook(p.slug) + '">' +
       (top ? '<span class="nb-card-date">' + top + "</span>" : "") +
       "<strong>" + esc(p.title) + "</strong>" +
@@ -485,8 +488,9 @@
       html += '<section class="nb-group">';
       html += '<h2 class="section-title">' + esc(t.title || label || "Уроки") + "</h2>";
       if (label) html += '<p class="nb-group-es">' + esc(label) + "</p>";
+      if (g.pages.length > 1) html += '<p class="nb-group-how">Номер — порядок объяснения в теме, дата — день урока в тетради.</p>';
       html += '<div class="nb-cards">';
-      g.pages.forEach(function (p) { html += nbCardHtml(p); });
+      g.pages.forEach(function (p, i) { html += nbCardHtml(p, g.pages.length > 1 ? { step: i + 1 } : null); });
       html += "</div></section>";
     });
     root.innerHTML = html;
