@@ -1156,3 +1156,7 @@ ul.yt-times li .frac { text-indent: 0; }
 /* Меню: страницы из тетради под строкой «Из тетради» */
 .sheet a.row.sub { padding-left: 26px; font-size: 16px; }
 .sheet a.row.sub small { font-size: 16px; }
+
+/* Список ответов «a) …, b) …» к рабочему листу: буква пункта уже есть, маркер не нужен */
+.wrap.clase ul.answers { list-style: none; padding-left: 0; margin: 6px 0 14px; }
+.wrap.clase ul.answers li { margin: 6px 0; }
