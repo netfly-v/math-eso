@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Умножение, деление и степень одночленов · Из тетради</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="clase" data-notebook="monomios-producto-division">
+<main id="content" class="wrap clase">
+
+<header class="clase-head">
+  <p class="kicker">Из тетради · Tema 4 · Алгебра</p>
+  <h1>Умножение, деление и степень одночленов</h1>
+  <p class="clase-es"><span lang="es">Producto, división y potencia de monomios</span> / <span lang="ca">Producte, divisió i potència de monomis</span></p>
+  <p class="clase-meta"><span>Урок: ≈ 10 декабря</span><span>20 мин</span></p>
+  <div class="clase-learn">
+    <b>Что ты узнаешь</b>
+    <ul>
+      <li>как умножить и разделить два одночлена: что делать с числами, а что — с маленькими цифрами над буквами;</li>
+      <li>как возвести одночлен в квадрат или в куб и почему <span class="nw">(4<var>x</var>³)²</span> — это <span class="nw">16<var>x</var>⁶</span>;</li>
+      <li>что написать по-испански в три серые рамки на листе.</li>
+    </ul>
+  </div>
+</header>
+
+<section id="urok">
+  <h2 data-toc="Урок">Что было на уроке</h2>
+  <p>В классе раздали рабочий лист на испанском. По-испански такой лист называют <span lang="es">«ficha»</span>. Тема та же: <span lang="es">«Tema 4. Álgebra»</span>.</p>
+  <p>На листе даты нет. 10 декабря — это день, когда лист сфотографировали ещё не заполненным.</p>
+  <p>В задании 7 на листе написано: <span lang="es">«Observa e intenta averiguar cómo se realizan las operaciones con monomios. Después intenta explicarlo en los recuadros sombreados»</span>. По-русски: «Посмотри и попробуй догадаться, как выполняют действия с одночленами. Потом попробуй объяснить это в серых рамках».</p>
+  <p>То есть правил на листе нет. Есть только готовые примеры с ответами. По ним надо самому догадаться, как считали, и записать правило в серую рамку под таблицей.</p>
+  <p>Таблиц пять. Про первые две — сложение и вычитание — есть отдельная страница <a href="monomios-suma-resta.html">«Подобные одночлены: складываем и вычитаем»</a>. Здесь три остальные:</p>
+  <ul>
+    <li><span lang="es">«Producto de monomios»</span> — умножение одночленов;</li>
+    <li><span lang="es">«División de monomios»</span> — деление одночленов;</li>
+    <li><span lang="es">«Potencias de monomios»</span> — степени одночленов.</li>
+  </ul>
+  <div class="tetrad">
+    <span class="tag">Как напечатано на листе</span>
+    <p lang="es"><b>PRODUCTO DE MONOMIOS</b></p>
+    <p><span class="nw">3<var>x</var><var>y</var> · 2<var>y</var> =&nbsp;6<var>x</var><var>y</var>²</span></p>
+    <p><span class="nw">4<var>a</var>²<var>b</var>³&nbsp;·&nbsp;5<var>a</var><var>b</var>²<var>c</var></span> <span class="nw">=&nbsp;20<var>a</var>³<var>b</var>⁵<var>c</var></span></p>
+    <p><span class="nw">2<var>m</var>²<var>n</var>² · (−3<var>m</var>⁴<var>n</var>³)</span> <span class="nw">=&nbsp;−6<var>m</var>⁶<var>n</var>⁵</span></p>
+    <p><span class="nw">(−<var>x</var>²) · (−5<var>y</var>⁴<var>x</var>)</span> <span class="nw">=&nbsp;5<var>y</var>⁴<var>x</var>³</span></p>
+    <p class="gap" lang="es"><b>DIVISIÓN DE MONOMIOS</b></p>
+    <p><span class="nw">10<var>y</var>⁷ : 2<var>y</var>² =&nbsp;5<var>y</var>⁵</span></p>
+    <p><span class="nw">4<var>a</var>²<var>b</var>³ : (−2<var>a</var><var>b</var>²)</span> <span class="nw">=&nbsp;−2<var>a</var><var>b</var></span></p>
+    <p><span class="nw">9<var>m</var>²<var>n</var> : (−3<var>m</var>²)</span> <span class="nw">=&nbsp;−3<var>n</var></span></p>
+    <p class="gap" lang="es"><b>POTENCIAS DE MONOMIOS</b></p>
+    <p><span class="nw">(4<var>x</var>³)² =&nbsp;16<var>x</var>⁶</span></p>
+    <p><span class="nw">(5<var>a</var>³<var>b</var>⁴)²</span> <span class="nw">=&nbsp;25<var>a</var>⁶<var>b</var>⁸</span></p>
+    <p><span class="nw">(2<var>a</var>³<var>x</var>)³ =&nbsp;8<var>a</var>⁹<var>x</var>³</span></p>
+  </div>
+  <div class="note watch"><b>На листе есть опечатка</b>В таблице деления третья строка напечатана с точкой: «<span class="nw">9<var>m</var>²<var>n</var> · (−3<var>m</var>²)</span> <span class="nw">=&nbsp;−3<var>n</var></span>». Но это деление. Таблица про деление, и ответ <span class="nw">−3<var>n</var></span> получается только при делении. Читай эту строку с двоеточием, как у нас.</div>
+  <p>Заданий «реши сам» на эти три действия на сфотографированных страницах нет. Есть только образцы и рамки. Поэтому тренировку мы составили сами: примеры такие же, как на листе.</p>
+  <p>Ниже всё по порядку и с самого начала. Сначала вспомним, что такое маленькая цифра над буквой. Потом разберём три таблицы — и после каждой будет готовая фраза для серой рамки.</p>
+  <p>Задания — из рабочего листа Pedro A. Martínez Ortiz, <span lang="es">maths4everything.com</span> (лицензия CC BY-NC-SA 4.0).</p>
+</section>
+
+<section id="obyasnyaem">
+  <h2 data-toc="С нуля">Объясняем с нуля</h2>
+
+  <h3 id="blok-1">1. Маленькая цифра наверху: что она значит</h3>
+  <p>В ноябре ты считал <a href="volumen-cubo-ortoedro.html">объём куба</a>: <span class="nw"><var>a</var> · <var>a</var> · <var>a</var></span>. Три раза одна и та же буква. Писать так долго. Поэтому придумали короткую запись: <span class="nw"><var>a</var>³</span>.</p>
+  <p>То же самое с любой буквой:</p>
+  <div class="formula"><span class="nw"><var>x</var>³ =&nbsp;<var>x</var> · <var>x</var> · <var>x</var></span></div>
+  <p>То, что перемножают, называют <b class="term">множителями <i>factores / factors</i></b>. В записи 2&nbsp;·&nbsp;5 два множителя: 2 и 5. В записи <span class="nw"><var>x</var> · <var>x</var> · <var>x</var></span> три множителя, и все одинаковые.</p>
+  <p>Маленькая цифра 3 говорит: буква <span class="nw"><var>x</var></span> стоит множителем три раза. Не «<span class="nw"><var>x</var></span> умножить на 3», а «<span class="nw"><var>x</var></span> умножить на себя, всего три буквы».</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 150" role="img" aria-label="Три плитки с буквой x, между ними знаки умножения: x умножить на x умножить на x — это x в третьей степени">
+      <g stroke="currentColor" stroke-width="2">
+        <rect class="fill-light" x="24" y="20" width="56" height="56" rx="8"/>
+        <rect class="fill-light" x="104" y="20" width="56" height="56" rx="8"/>
+        <rect class="fill-light" x="184" y="20" width="56" height="56" rx="8"/>
+      </g>
+      <g font-size="30" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">
+        <text x="52" y="58">x</text>
+        <text x="132" y="58">x</text>
+        <text x="212" y="58">x</text>
+      </g>
+      <g font-size="28" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="92" y="57">·</text>
+        <text x="172" y="57">·</text>
+        <text x="262" y="58">=</text>
+      </g>
+      <text x="284" y="62" font-size="38" font-weight="700" fill="var(--accent)"><tspan font-style="italic">x</tspan>³</text>
+      <path d="M24 84Q24 96 36 96H120Q132 96 132 106Q132 96 144 96H228Q240 96 240 84" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="132" y="132" font-size="20" text-anchor="middle" fill="currentColor">3 одинаковых множителя</text>
+    </svg>
+    <figcaption>Маленькая цифра 3 — это сколько букв <var>x</var> перемножили.</figcaption>
+  </figure>
+  <p>Три слова. Они будут на этом листе и на всех следующих:</p>
+  <ul>
+    <li><b class="term">степень <i>potencia / potència</i></b> — вся запись целиком: <span class="nw"><var>x</var>³</span>;</li>
+    <li><b class="term">основание <i>base / base</i></b> — то, что умножают. Здесь это буква <span class="nw"><var>x</var></span>;</li>
+    <li><b class="term">показатель степени <i>exponente / exponent</i></b> — маленькая цифра наверху. Здесь это 3.</li>
+  </ul>
+  <p>Как это читают в классе: <span class="nw"><var>x</var>²</span> — <span lang="es">«<var>x</var> al cuadrado»</span>, в квадрате. <span class="nw"><var>x</var>³</span> — <span lang="es">«<var>x</var> al cubo»</span>, в кубе. <span class="nw"><var>x</var>⁷</span> — <span lang="es">«<var>x</var> elevado a 7»</span>. По-валенсийски: <span lang="ca">«<var>x</var> al quadrat»</span>, <span lang="ca">«<var>x</var> al cub»</span>, <span lang="ca">«<var>x</var> elevat a 7»</span>.</p>
+  <p><b>Первая невидимая единица.</b> Над буквой может не быть цифры. Тогда показатель равен 1:</p>
+  <div class="formula"><span class="nw"><var>x</var> =&nbsp;<var>x</var>¹</span></div>
+  <p>Одна буква — один множитель. Единицу не пишут, но она есть. Сегодня она понадобится много раз.</p>
+  <p>Теперь вспомним, что такое <b class="term">одночлен <i>monomio / monomi</i></b>. Это число и буквы, которые перемножены между собой. Знаки умножения между ними не пишут:</p>
+  <p><span class="nw">4<var>a</var>²<var>b</var>³</span> <span class="nw">=&nbsp;4 · <var>a</var> · <var>a</var> · <var>b</var> · <var>b</var> · <var>b</var></span></p>
+  <p>У одночлена две части:</p>
+  <ul>
+    <li><b class="term">коэффициент <i>coeficiente / coeficient</i></b> — число впереди. Здесь это 4;</li>
+    <li><b class="term">буквенная часть <i>parte literal / part literal</i></b> — буквы со своими показателями. Здесь это <span class="nw"><var>a</var>²<var>b</var>³</span>.</li>
+  </ul>
+  <figure class="figure">
+    <svg viewBox="0 0 360 204" role="img" aria-label="Одночлен 4a²b³: число 4 — коэффициент, a²b³ — буквенная часть, маленькие цифры 2 и 3 — показатели">
+      <defs><marker id="mpd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs>
+      <text x="96" y="112" font-size="60" font-weight="700" fill="var(--accent)">4</text>
+      <g font-size="60" font-weight="700" font-style="italic" fill="currentColor">
+        <text x="138" y="112">a</text>
+        <text x="198" y="112">b</text>
+      </g>
+      <g font-size="34" font-weight="700" fill="currentColor">
+        <text x="172" y="82">2</text>
+        <text x="240" y="82">3</text>
+      </g>
+      <path d="M96 126H133" stroke="var(--accent)" stroke-width="3"/>
+      <path d="M138 126H262" stroke="currentColor" stroke-width="3"/>
+      <g fill="none" stroke="var(--muted)" stroke-width="2">
+        <path d="M114 132L76 148"/>
+        <path d="M200 132L258 168"/>
+      </g>
+      <g fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#mpd-ar)">
+        <path d="M256 40L188 58"/>
+        <path d="M300 40L260 54"/>
+      </g>
+      <text x="12" y="170" font-size="20" font-weight="700" fill="var(--accent)">коэффициент</text>
+      <text x="348" y="194" font-size="20" font-weight="700" text-anchor="end" fill="currentColor">буквенная часть</text>
+      <text x="348" y="30" font-size="20" font-weight="700" text-anchor="end" fill="currentColor">показатели</text>
+    </svg>
+    <figcaption>Число впереди — коэффициент. Буквы с показателями — буквенная часть.</figcaption>
+  </figure>
+  <p><b>Вторая невидимая единица.</b> Впереди может не быть числа. Тогда коэффициент равен 1. А если впереди только минус, коэффициент равен −1:</p>
+  <div class="formula"><div><span class="nw"><var>x</var>² =&nbsp;1<var>x</var>²</span></div><div><span class="nw">−<var>x</var>² =&nbsp;−1<var>x</var>²</span></div></div>
+  <div class="note idea"><b>Две невидимые единицы</b>Нет цифры над буквой — показатель 1: <span class="nw"><var>x</var> =&nbsp;<var>x</var>¹</span>. Нет числа впереди — коэффициент 1: <span class="nw"><var>x</var>² =&nbsp;1<var>x</var>²</span>. Когда считаешь, дописывай эти единицы карандашом. Так ничего не потеряется.</div>
+
+  <h3 id="blok-2">2. Умножение: числа перемножаем, показатели складываем</h3>
+  <p>Возьми плитку шоколада. В ней 3 дольки в ширину и 2 дольки в высоту. Каждая долька — квадратик. Длину его стороны мы не знаем, поэтому назовём её <span class="nw"><var>x</var></span>.</p>
+  <p>Ширина плитки — три дольки: <span class="nw">3<var>x</var></span>. Высота — две дольки: <span class="nw">2<var>x</var></span>. Площадь прямоугольника — это ширина, умноженная на высоту:</p>
+  <p><span class="nw">3<var>x</var> · 2<var>x</var></span></p>
+  <p>Теперь посчитаем ту же площадь по-другому. Долек в плитке 3&nbsp;·&nbsp;2 =&nbsp;6. Площадь одной дольки — сторона на сторону: <span class="nw"><var>x</var> · <var>x</var> =&nbsp;<var>x</var>²</span>. Шесть долек по <span class="nw"><var>x</var>²</span> — это <span class="nw">6<var>x</var>²</span>.</p>
+  <div class="formula"><span class="nw">3<var>x</var> · 2<var>x</var> =&nbsp;6<var>x</var>²</span></div>
+  <figure class="figure">
+    <svg viewBox="0 0 360 262" role="img" aria-label="Плитка шоколада: три дольки в ширину и две в высоту, сторона дольки x. Долек шесть, площадь каждой x в квадрате. Вся площадь 6x в квадрате">
+      <rect class="fill-light" x="78" y="46" width="240" height="160"/>
+      <g fill="none" stroke="currentColor">
+        <rect x="78" y="46" width="240" height="160" stroke-width="2.5"/>
+        <path d="M158 46V206M238 46V206M78 126H318" stroke-width="1.5"/>
+      </g>
+      <g font-size="24" text-anchor="middle" fill="currentColor">
+        <text x="118" y="94"><tspan font-style="italic">x</tspan>²</text>
+        <text x="198" y="94"><tspan font-style="italic">x</tspan>²</text>
+        <text x="278" y="94"><tspan font-style="italic">x</tspan>²</text>
+        <text x="118" y="174"><tspan font-style="italic">x</tspan>²</text>
+        <text x="198" y="174"><tspan font-style="italic">x</tspan>²</text>
+        <text x="278" y="174"><tspan font-style="italic">x</tspan>²</text>
+      </g>
+      <g font-size="22" font-style="italic" text-anchor="middle" fill="var(--accent)">
+        <text x="118" y="34">x</text>
+        <text x="198" y="34">x</text>
+        <text x="278" y="34">x</text>
+        <text x="56" y="94">x</text>
+        <text x="56" y="174">x</text>
+      </g>
+      <text x="198" y="246" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor">3<tspan font-style="italic">x</tspan> · 2<tspan font-style="italic">x</tspan> = 6<tspan font-style="italic">x</tspan>²</text>
+    </svg>
+    <figcaption>Ширина <span class="nw">3<var>x</var></span>, высота <span class="nw">2<var>x</var></span>. Долек 3&nbsp;·&nbsp;2 =&nbsp;6, каждая площадью <span class="nw"><var>x</var>²</span>. Всего <span class="nw">6<var>x</var>²</span>.</figcaption>
+  </figure>
+  <p>Посмотри, что мы сделали. Числа умножили на числа: 3&nbsp;·&nbsp;2 =&nbsp;6. Буквы умножили на буквы: <span class="nw"><var>x</var> · <var>x</var> =&nbsp;<var>x</var>²</span>. Так делать можно, потому что в одночлене всё перемножено. А множители можно переставлять как угодно: 2&nbsp;·&nbsp;5 — то же самое, что 5&nbsp;·&nbsp;2.</p>
+  <p><b>Почему показатели складываются.</b> Возьмём <span class="nw"><var>x</var>² · <var>x</var>³</span> и раскроем обе записи:</p>
+  <p><span class="nw"><var>x</var>² · <var>x</var>³</span> <span class="nw">=&nbsp;(<var>x</var> · <var>x</var>) · (<var>x</var> · <var>x</var> · <var>x</var>)</span></p>
+  <p>Сосчитай буквы. Две и ещё три — всего пять. Значит, это <span class="nw"><var>x</var>⁵</span>. Показатели сложились: 2&nbsp;+&nbsp;3 =&nbsp;5.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 160" role="img" aria-label="x в квадрате — две плитки, x в кубе — три плитки. Вместе пять плиток: x в пятой степени">
+      <g stroke="currentColor" stroke-width="2">
+        <rect class="fill-light" x="45" y="44" width="44" height="44" rx="6"/>
+        <rect class="fill-light" x="95" y="44" width="44" height="44" rx="6"/>
+        <rect class="fill-mid" x="171" y="44" width="44" height="44" rx="6"/>
+        <rect class="fill-mid" x="221" y="44" width="44" height="44" rx="6"/>
+        <rect class="fill-mid" x="271" y="44" width="44" height="44" rx="6"/>
+      </g>
+      <g font-size="24" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">
+        <text x="67" y="74">x</text>
+        <text x="117" y="74">x</text>
+        <text x="193" y="74">x</text>
+        <text x="243" y="74">x</text>
+        <text x="293" y="74">x</text>
+      </g>
+      <text x="155" y="74" font-size="28" font-weight="700" text-anchor="middle" fill="currentColor">·</text>
+      <g font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="92" y="32"><tspan font-style="italic">x</tspan>²</text>
+        <text x="243" y="32"><tspan font-style="italic">x</tspan>³</text>
+      </g>
+      <path d="M45 96Q45 106 57 106H168Q180 106 180 116Q180 106 192 106H303Q315 106 315 96" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="180" y="144" font-size="20" text-anchor="middle" fill="currentColor">всего 5 букв: <tspan font-style="italic">x</tspan>⁵</text>
+    </svg>
+    <figcaption>2 буквы и ещё 3 буквы — вместе 5. Поэтому <span class="nw"><var>x</var>² · <var>x</var>³ =&nbsp;<var>x</var>⁵</span>.</figcaption>
+  </figure>
+  <p>Коротко это записывают так:</p>
+  <div class="formula"><span class="nw"><var>x</var><sup><var>m</var></sup> · <var>x</var><sup><var>n</var></sup> =&nbsp;<var>x</var><sup><var>m</var>+<var>n</var></sup></span></div>
+  <p>Не пугайся букв <span class="nw"><var>m</var></span> и <span class="nw"><var>n</var></span> наверху. Вместо них может стоять любое число. Формула говорит то же, что и рисунок: буква одна и та же — показатели складываем.</p>
+  <p><b>Правило умножения — три шага:</b></p>
+  <ol>
+    <li>Числа. Перемножаем коэффициенты. Не забываем про знак.</li>
+    <li>Одинаковые буквы. Показатели складываем.</li>
+    <li>Буква без пары. Если буква есть только в одном одночлене, просто переписываем её в ответ.</li>
+  </ol>
+  <p>Проверим на первой строке листа: <span class="nw">3<var>x</var><var>y</var> · 2<var>y</var></span>.</p>
+  <ul>
+    <li>Числа: 3&nbsp;·&nbsp;2 =&nbsp;6.</li>
+    <li>Буква <span class="nw"><var>x</var></span> есть только в первом одночлене. Переписываем: <span class="nw"><var>x</var></span>.</li>
+    <li>Буква <span class="nw"><var>y</var></span> есть в обоих. У каждой невидимый показатель 1. Складываем: 1&nbsp;+&nbsp;1 =&nbsp;2. Получается <span class="nw"><var>y</var>²</span>.</li>
+    <li>Ответ: <span class="nw">6<var>x</var><var>y</var>²</span>. На листе так и напечатано.</li>
+  </ul>
+  <div class="note watch"><b>Умножать можно любые одночлены</b>Складывать можно только <b class="term">подобные одночлены <i>monomios semejantes / monomis semblants</i></b> — те, у которых буквенная часть одинаковая. <span class="nw">3<var>x</var> + 2<var>y</var></span> так и остаётся, короче не запишешь. А умножать можно любые: <span class="nw">3<var>x</var> · 2<var>y</var> =&nbsp;6<var>x</var><var>y</var></span>. И не путай два действия: <span class="nw"><var>x</var> + <var>x</var> =&nbsp;2<var>x</var></span> — это два икса. А <span class="nw"><var>x</var> · <var>x</var> =&nbsp;<var>x</var>²</span> — это икс, умноженный на икс.</div>
+  <div class="note idea"><b>Что вписать в серую рамку под «Producto de monomios»</b><span lang="es">«Se multiplican los coeficientes y se suman los exponentes de las letras iguales»</span>. По-русски: «Коэффициенты перемножаем, показатели одинаковых букв складываем».</div>
+
+  <h3 id="blok-3">3. Знаки: одинаковые дают плюс, разные — минус</h3>
+  <p>На листе у одночленов бывает минус: <span class="nw">−3<var>m</var>⁴<var>n</var>³</span>, <span class="nw">−<var>x</var>²</span>, <span class="nw">−2<var>a</var><var>b</var>²</span>. Поэтому вспомним, как умножают и делят числа со знаками.</p>
+  <p>Ты должен другу 3&nbsp;€. Долг записывают числом с минусом: −3. Теперь ты должен двум друзьям по 3&nbsp;€. Это два раза по −3:</p>
+  <p><span class="nw">2 · (−3) =&nbsp;−6</span></p>
+  <p>Долг стал 6&nbsp;€. Плюс на минус дал минус.</p>
+  <p>А минус на минус? Посмотри на цепочку. В каждой строке первое число на 1 меньше:</p>
+  <ul>
+    <li><span class="nw">2 · (−5) =&nbsp;−10</span></li>
+    <li><span class="nw">1 · (−5) =&nbsp;−5</span></li>
+    <li><span class="nw">0 · (−5) =&nbsp;0</span></li>
+    <li><span class="nw">(−1) · (−5) =&nbsp;5</span></li>
+  </ul>
+  <p>Ответы идут так: −10, −5, 0. Каждый раз на 5 больше. Значит, следующий ответ — 5, с плюсом. Минус на минус дал плюс.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 216" role="img" aria-label="Таблица знаков для умножения и деления: плюс на плюс — плюс, плюс на минус — минус, минус на плюс — минус, минус на минус — плюс">
+      <rect class="fill-mid" x="134" y="76" width="92" height="60"/>
+      <rect class="fill-mid" x="226" y="136" width="92" height="60"/>
+      <g fill="none" stroke="currentColor">
+        <rect x="42" y="16" width="276" height="180" stroke-width="1.5"/>
+        <path d="M226 16V196M42 136H318" stroke-width="1.5"/>
+        <path d="M134 16V196M42 76H318" stroke-width="2.5"/>
+      </g>
+      <text x="88" y="53" font-size="20" text-anchor="middle" fill="var(--muted)">· или :</text>
+      <g font-size="30" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="180" y="57">+</text>
+        <text x="272" y="57">−</text>
+        <text x="88" y="117">+</text>
+        <text x="88" y="177">−</text>
+      </g>
+      <g font-size="34" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="180" y="118">+</text>
+        <text x="272" y="118">−</text>
+        <text x="180" y="178">−</text>
+        <text x="272" y="178">+</text>
+      </g>
+    </svg>
+    <figcaption>Одинаковые знаки — в ответе плюс. Разные знаки — в ответе минус.</figcaption>
+  </figure>
+  <p>При делении знаки работают так же:</p>
+  <ul>
+    <li><span class="nw">4 : (−2) =&nbsp;−2</span> — знаки разные, в ответе минус;</li>
+    <li><span class="nw">9 : (−3) =&nbsp;−3</span> — знаки разные, в ответе минус;</li>
+    <li><span class="nw">(−8) : (−2) =&nbsp;4</span> — знаки одинаковые, в ответе плюс.</li>
+  </ul>
+  <p>В одночлене знак — это часть коэффициента. У <span class="nw">−3<var>m</var>⁴<var>n</var>³</span> коэффициент −3. У <span class="nw">−<var>x</var>²</span> коэффициент −1.</p>
+  <p>Зачем на листе скобки в записи <span class="nw">2<var>m</var>²<var>n</var>² · (−3<var>m</var>⁴<var>n</var>³)</span>? Чтобы два знака, «·» и «−», не стояли рядом. Скобки здесь ничего не меняют. Они просто показывают: минус относится ко второму одночлену.</p>
+  <p>Если знаки ещё путаются, загляни в основной курс: <a href="../temas/enteros.html#leccion-4">Целые числа · урок 4 — Умножение знаков</a> и <a href="../temas/enteros.html#leccion-5">урок 5 — Деление знаков</a>.</p>
+
+  <h3 id="blok-4">4. Деление: числа делим, показатели вычитаем</h3>
+  <p>Вернёмся к шоколадке. Теперь известно другое: площадь плитки <span class="nw">6<var>x</var>²</span>, а высота <span class="nw">2<var>x</var></span>. Какая у неё ширина?</p>
+  <p>Чтобы найти ширину, площадь делят на высоту:</p>
+  <p><span class="nw">6<var>x</var>²&nbsp;:&nbsp;2<var>x</var></span></p>
+  <p>Деление — это умножение наоборот. Мы ищем одночлен, который надо умножить на <span class="nw">2<var>x</var></span>, чтобы получилось <span class="nw">6<var>x</var>²</span>. Числа: 6&nbsp;:&nbsp;2 =&nbsp;3. Буквы: <span class="nw"><var>x</var>² : <var>x</var> =&nbsp;<var>x</var></span>, потому что <span class="nw"><var>x</var> · <var>x</var> =&nbsp;<var>x</var>²</span>. Ответ — <span class="nw">3<var>x</var></span>. Сходится с рисунком: в ширину три дольки.</p>
+  <div class="formula"><span class="nw">6<var>x</var>²&nbsp;:&nbsp;2<var>x</var> =&nbsp;3<var>x</var></span></div>
+  <p><b>Почему показатели вычитаются.</b> Возьмём с листа <span class="nw"><var>y</var>⁷ : <var>y</var>²</span>. Запишем деление дробью. То, что делим, пишем наверху. То, на что делим, — внизу. Наверху семь букв <span class="nw"><var>y</var></span>, внизу две.</p>
+  <p>Ты уже <a href="fracciones-equivalentes.html">сокращал дроби</a>: одинаковое сверху и снизу зачёркивают. Здесь то же самое. Буква <span class="nw"><var>y</var></span> наверху и буква <span class="nw"><var>y</var></span> внизу — это <span class="nw"><var>y</var> : <var>y</var> =&nbsp;1</span>. Зачёркиваем пару. Потом ещё одну пару. Внизу букв больше нет. Наверху осталось 7&nbsp;−&nbsp;2 =&nbsp;5 букв.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 196" role="img" aria-label="Семь букв y над чертой, две под чертой. Две пары зачеркнули, осталось пять букв: y в пятой степени">
+      <g stroke="currentColor" stroke-width="2">
+        <rect x="22" y="16" width="40" height="40" rx="6" fill="none"/>
+        <rect x="68" y="16" width="40" height="40" rx="6" fill="none"/>
+        <rect class="fill-mid" x="114" y="16" width="40" height="40" rx="6"/>
+        <rect class="fill-mid" x="160" y="16" width="40" height="40" rx="6"/>
+        <rect class="fill-mid" x="206" y="16" width="40" height="40" rx="6"/>
+        <rect class="fill-mid" x="252" y="16" width="40" height="40" rx="6"/>
+        <rect class="fill-mid" x="298" y="16" width="40" height="40" rx="6"/>
+        <rect x="22" y="88" width="40" height="40" rx="6" fill="none"/>
+        <rect x="68" y="88" width="40" height="40" rx="6" fill="none"/>
+      </g>
+      <path d="M16 72H344" stroke="currentColor" stroke-width="2.5"/>
+      <g font-size="22" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">
+        <text x="42" y="44">y</text>
+        <text x="88" y="44">y</text>
+        <text x="134" y="44">y</text>
+        <text x="180" y="44">y</text>
+        <text x="226" y="44">y</text>
+        <text x="272" y="44">y</text>
+        <text x="318" y="44">y</text>
+        <text x="42" y="116">y</text>
+        <text x="88" y="116">y</text>
+      </g>
+      <g stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round">
+        <path d="M27 51L57 21M73 51L103 21M27 123L57 93M73 123L103 93"/>
+      </g>
+      <text x="230" y="118" font-size="20" text-anchor="middle" fill="currentColor">осталось 5 букв: <tspan font-style="italic">y</tspan>⁵</text>
+      <text x="180" y="176" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor"><tspan font-style="italic">y</tspan>⁷ : <tspan font-style="italic">y</tspan>² = <tspan font-style="italic">y</tspan>⁵</text>
+    </svg>
+    <figcaption>Две буквы сверху и две снизу сократились. Осталось 7&nbsp;−&nbsp;2 =&nbsp;5 букв.</figcaption>
+  </figure>
+  <div class="formula"><span class="nw"><var>x</var><sup><var>m</var></sup> : <var>x</var><sup><var>n</var></sup> =&nbsp;<var>x</var><sup><var>m</var>−<var>n</var></sup></span></div>
+  <p><b>Правило деления — три шага:</b></p>
+  <ol>
+    <li>Числа. Первый коэффициент делим на второй. Не забываем про знак.</li>
+    <li>Одинаковые буквы. Из показателя в первом одночлене вычитаем показатель во втором.</li>
+    <li>Буква без пары. Если буква есть только в первом одночлене, переписываем её в ответ.</li>
+  </ol>
+  <p>Проверим на первой строке листа: <span class="nw">10<var>y</var>⁷ : 2<var>y</var>²</span>.</p>
+  <ul>
+    <li>Числа: 10&nbsp;:&nbsp;2 =&nbsp;5.</li>
+    <li>Буква <span class="nw"><var>y</var></span>: 7&nbsp;−&nbsp;2 =&nbsp;5. Получается <span class="nw"><var>y</var>⁵</span>.</li>
+    <li>Ответ: <span class="nw">5<var>y</var>⁵</span>.</li>
+    <li>Проверка умножением: <span class="nw">5<var>y</var>⁵ · 2<var>y</var>² =&nbsp;10<var>y</var>⁷</span>. Числа 5&nbsp;·&nbsp;2 =&nbsp;10, показатели 5&nbsp;+&nbsp;2 =&nbsp;7. Сошлось.</li>
+  </ul>
+  <div class="note watch"><b>Делим на весь одночлен</b>На листе написано <span class="nw">10<var>y</var>⁷ : 2<var>y</var>²</span>. Скобок нет, но делят на весь одночлен <span class="nw">2<var>y</var>²</span>, а не только на число 2. В таблицах листа всё, что стоит после двоеточия, — это одно целое. На него и делим. Скобки там ставят, только если одночлен начинается с минуса: <span class="nw">(−2<var>a</var><var>b</var>²)</span>.</div>
+  <p><b>Когда буква исчезает.</b> Третья строка листа: <span class="nw">9<var>m</var>²<var>n</var> : (−3<var>m</var>²)</span>. Буква <span class="nw"><var>m</var></span> в обоих одночленах с показателем 2. Что будет, если <span class="nw"><var>m</var>²</span> разделить на <span class="nw"><var>m</var>²</span>?</p>
+  <p>Любое число, кроме нуля, делённое само на себя, даёт 1. Например, 5&nbsp;:&nbsp;5 =&nbsp;1. Здесь так же:</p>
+  <div class="formula"><span class="nw"><var>m</var>² : <var>m</var>² =&nbsp;1</span></div>
+  <p>По правилу выходит то же самое: 2&nbsp;−&nbsp;2 =&nbsp;0. Ноль букв <span class="nw"><var>m</var></span> — значит, буквы <span class="nw"><var>m</var></span> в ответе нет. На её месте остался множитель 1, а его не пишут.</p>
+  <p>Теперь вся строка: числа <span class="nw">9 : (−3) =&nbsp;−3</span>. Буква <span class="nw"><var>m</var></span> исчезла. Буква <span class="nw"><var>n</var></span> осталась. Ответ: <span class="nw">−3<var>n</var></span>.</p>
+  <div class="note idea"><b>Что вписать в серую рамку под «División de monomios»</b><span lang="es">«Se dividen los coeficientes y se restan los exponentes de las letras iguales»</span>. По-русски: «Коэффициенты делим, показатели одинаковых букв вычитаем».</div>
+
+  <h3 id="blok-5">5. Возводим одночлен в степень: в степень идёт всё, что в скобках</h3>
+  <p>Теперь шоколадка квадратная: 3 дольки в ширину и 3 в высоту. Сторона дольки снова <span class="nw"><var>x</var></span>. Значит, сторона всей плитки — <span class="nw">3<var>x</var></span>.</p>
+  <p>Площадь квадрата — это сторона, умноженная на себя. То есть сторона в квадрате:</p>
+  <p><span class="nw">(3<var>x</var>)² =&nbsp;3<var>x</var> · 3<var>x</var></span></p>
+  <p>Посчитаем дольки. Их 3&nbsp;·&nbsp;3 =&nbsp;9. Площадь каждой — <span class="nw"><var>x</var>²</span>. Вся плитка — <span class="nw">9<var>x</var>²</span>.</p>
+  <div class="formula"><span class="nw">(3<var>x</var>)² =&nbsp;9<var>x</var>²</span></div>
+  <figure class="figure">
+    <svg viewBox="0 0 360 292" style="max-width:400px" role="img" aria-label="Квадратная плитка: три дольки в ширину и три в высоту, сторона дольки x. Долек девять, площадь каждой x в квадрате. Вся площадь 9x в квадрате">
+      <rect class="fill-light" x="96" y="44" width="210" height="210"/>
+      <g fill="none" stroke="currentColor">
+        <rect x="96" y="44" width="210" height="210" stroke-width="2.5"/>
+        <path d="M166 44V254M236 44V254M96 114H306M96 184H306" stroke-width="1.5"/>
+      </g>
+      <g font-size="22" text-anchor="middle" fill="currentColor">
+        <text x="131" y="87"><tspan font-style="italic">x</tspan>²</text>
+        <text x="201" y="87"><tspan font-style="italic">x</tspan>²</text>
+        <text x="271" y="87"><tspan font-style="italic">x</tspan>²</text>
+        <text x="131" y="157"><tspan font-style="italic">x</tspan>²</text>
+        <text x="201" y="157"><tspan font-style="italic">x</tspan>²</text>
+        <text x="271" y="157"><tspan font-style="italic">x</tspan>²</text>
+        <text x="131" y="227"><tspan font-style="italic">x</tspan>²</text>
+        <text x="201" y="227"><tspan font-style="italic">x</tspan>²</text>
+        <text x="271" y="227"><tspan font-style="italic">x</tspan>²</text>
+      </g>
+      <g font-size="22" font-style="italic" text-anchor="middle" fill="var(--accent)">
+        <text x="131" y="32">x</text>
+        <text x="201" y="32">x</text>
+        <text x="271" y="32">x</text>
+        <text x="74" y="87">x</text>
+        <text x="74" y="157">x</text>
+        <text x="74" y="227">x</text>
+      </g>
+      <text x="201" y="282" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor">3<tspan font-style="italic">x</tspan> · 3<tspan font-style="italic">x</tspan> = 9<tspan font-style="italic">x</tspan>²</text>
+    </svg>
+    <figcaption>Долек девять, а не три. Поэтому <span class="nw">(3<var>x</var>)² =&nbsp;9<var>x</var>²</span>, а не <span class="nw">3<var>x</var>²</span>.</figcaption>
+  </figure>
+  <p>Смотри внимательно: получилось <span class="nw">9<var>x</var>²</span>, а не <span class="nw">3<var>x</var>²</span>. В квадрат возвели и число 3, и букву <span class="nw"><var>x</var></span>. Степень за скобкой относится ко всему, что стоит в скобках.</p>
+  <div class="formula"><span class="nw">(<var>a</var> · <var>b</var>)<sup><var>n</var></sup> =&nbsp;<var>a</var><sup><var>n</var></sup> · <var>b</var><sup><var>n</var></sup></span></div>
+  <p>Здесь <span class="nw"><var>a</var></span> и <span class="nw"><var>b</var></span> — два множителя в скобках. У нас это были 3 и <span class="nw"><var>x</var></span>. Буква <span class="nw"><var>n</var></span> наверху — показатель за скобкой. У нас это была 2. Формула говорит: показатель получает каждый множитель.</p>
+  <p><b>А если у буквы уже есть показатель?</b> Возьмём <span class="nw">(<var>x</var>³)²</span>. Квадрат значит «умножить на себя»:</p>
+  <p><span class="nw">(<var>x</var>³)² =&nbsp;<var>x</var>³ · <var>x</var>³</span></p>
+  <p>Это умножение, а его мы уже умеем: показатели складываем. 3&nbsp;+&nbsp;3 =&nbsp;6. Получается <span class="nw"><var>x</var>⁶</span>.</p>
+  <p>Два раза по три — это 2&nbsp;·&nbsp;3. Поэтому быстрее не складывать, а сразу умножить показатели: 3&nbsp;·&nbsp;2 =&nbsp;6.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 190" role="img" aria-label="Два ряда по три плитки с буквой x. Каждый ряд — x в кубе. Всего шесть плиток: x в шестой степени">
+      <g stroke="currentColor" stroke-width="2">
+        <rect class="fill-light" x="60" y="16" width="44" height="44" rx="6"/>
+        <rect class="fill-light" x="110" y="16" width="44" height="44" rx="6"/>
+        <rect class="fill-light" x="160" y="16" width="44" height="44" rx="6"/>
+        <rect class="fill-mid" x="60" y="76" width="44" height="44" rx="6"/>
+        <rect class="fill-mid" x="110" y="76" width="44" height="44" rx="6"/>
+        <rect class="fill-mid" x="160" y="76" width="44" height="44" rx="6"/>
+      </g>
+      <g font-size="24" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">
+        <text x="82" y="46">x</text>
+        <text x="132" y="46">x</text>
+        <text x="182" y="46">x</text>
+        <text x="82" y="106">x</text>
+        <text x="132" y="106">x</text>
+        <text x="182" y="106">x</text>
+      </g>
+      <g font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="236" y="46"><tspan font-style="italic">x</tspan>³</text>
+        <text x="236" y="106"><tspan font-style="italic">x</tspan>³</text>
+      </g>
+      <path d="M264 16Q274 16 274 28V56Q274 68 284 68Q274 68 274 80V108Q274 120 264 120" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="292" y="76" font-size="22" font-weight="700" fill="var(--accent)">(<tspan font-style="italic">x</tspan>³)²</text>
+      <text x="180" y="164" font-size="20" text-anchor="middle" fill="currentColor">2 ряда по 3 буквы: <tspan font-style="italic">x</tspan>⁶</text>
+    </svg>
+    <figcaption><span class="nw">(<var>x</var>³)²</span> — это <span class="nw"><var>x</var>³</span> два раза. Букв 2&nbsp;·&nbsp;3 =&nbsp;6.</figcaption>
+  </figure>
+  <div class="formula"><span class="nw">(<var>x</var><sup><var>m</var></sup>)<sup><var>n</var></sup> =&nbsp;<var>x</var><sup><var>m</var>·<var>n</var></sup></span></div>
+  <p><b>Правило степени — два шага:</b></p>
+  <ol>
+    <li>Число. Коэффициент возводим в степень.</li>
+    <li>Буквы. Показатель каждой буквы умножаем на показатель степени, который стоит за скобкой.</li>
+  </ol>
+  <p>Проверим на первой строке листа: <span class="nw">(4<var>x</var>³)²</span>.</p>
+  <ul>
+    <li>Число: <span class="nw">4² =&nbsp;4&nbsp;·&nbsp;4 =&nbsp;16</span>.</li>
+    <li>Буква <span class="nw"><var>x</var></span>: 3&nbsp;·&nbsp;2 =&nbsp;6. Получается <span class="nw"><var>x</var>⁶</span>.</li>
+    <li>Ответ: <span class="nw">16<var>x</var>⁶</span>.</li>
+    <li>Проверка длинным путём: <span class="nw">(4<var>x</var>³)²</span> <span class="nw">=&nbsp;4<var>x</var>³&nbsp;·&nbsp;4<var>x</var>³</span>. Числа 4&nbsp;·&nbsp;4 =&nbsp;16. Показатели 3&nbsp;+&nbsp;3 =&nbsp;6. Тоже <span class="nw">16<var>x</var>⁶</span>.</li>
+  </ul>
+  <div class="note watch"><b><span class="nw">4²</span> — это не <span class="nw">4&nbsp;·&nbsp;2</span></b>Показатель говорит, сколько раз число умножают само на себя. <span class="nw">4² =&nbsp;4&nbsp;·&nbsp;4 =&nbsp;16</span>, а не 8. <span class="nw">2³</span> <span class="nw">=&nbsp;2&nbsp;·&nbsp;2&nbsp;·&nbsp;2</span> <span class="nw">=&nbsp;8</span>, а не 6.</div>
+  <p>Действие «поставить показатель над скобкой и посчитать» называется <b class="term">возвести в степень <i>elevar a una potencia / elevar a una potència</i></b>. Показатель 2 — <b class="term">в квадрат <i>al cuadrado / al quadrat</i></b>. Показатель 3 — <b class="term">в куб <i>al cubo / al cub</i></b>.</p>
+  <div class="note idea"><b>Что вписать в серую рамку под «Potencias de monomios»</b><span lang="es">«Se eleva el coeficiente a la potencia y se multiplican los exponentes de las letras por el exponente de la potencia»</span>. По-русски: «Коэффициент возводим в степень, показатели букв умножаем на показатель степени».</div>
+
+  <h3 id="blok-6">6. Всё вместе: что делать с показателями</h3>
+  <p>На листе пять действий с одночленами. Числа впереди ведут себя как обычные числа: их складывают, вычитают, умножают, делят, возводят в степень. А вот с показателями в каждом действии поступают по-своему. Это и есть самое трудное место темы.</p>
+  <div class="table-wrap">
+    <table class="stack-sm">
+      <thead><tr><th>Действие</th><th>Числа впереди</th><th>Показатели одинаковых букв</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Сложение и вычитание (только подобные)</th><td data-label="Числа впереди">складываем или вычитаем</td><td data-label="Показатели одинаковых букв">не трогаем</td><td data-label="Пример"><span class="nw">3<var>x</var>²&nbsp;+&nbsp;5<var>x</var>² =&nbsp;8<var>x</var>²</span></td></tr>
+        <tr><th scope="row">Умножение</th><td data-label="Числа впереди">перемножаем</td><td data-label="Показатели одинаковых букв">складываем</td><td data-label="Пример"><span class="nw">3<var>x</var>²&nbsp;·&nbsp;5<var>x</var>² =&nbsp;15<var>x</var>⁴</span></td></tr>
+        <tr><th scope="row">Деление</th><td data-label="Числа впереди">делим</td><td data-label="Показатели одинаковых букв">вычитаем</td><td data-label="Пример"><span class="nw">15<var>x</var>⁴ : 5<var>x</var>² =&nbsp;3<var>x</var>²</span></td></tr>
+        <tr><th scope="row">Степень</th><td data-label="Числа впереди">возводим в степень</td><td data-label="Показатели одинаковых букв">умножаем</td><td data-label="Пример"><span class="nw">(3<var>x</var>²)² =&nbsp;9<var>x</var>⁴</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Как это запомнить? При умножении, делении и степени действие с показателями на одну ступеньку проще, чем действие с одночленами. Степень — это много одинаковых умножений, поэтому показатели умножаем. Умножение одночленов — это подсчёт букв подряд, поэтому показатели складываем. Деление — обратное умножению, поэтому показатели вычитаем.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 232" role="img" aria-label="Умножаем одночлены — показатели складываем. Делим одночлены — показатели вычитаем. Возводим одночлен в степень — показатели умножаем">
+      <defs><marker id="mpd-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+      <g font-size="20" text-anchor="middle" fill="var(--muted)">
+        <text x="85" y="26">с одночленами</text>
+        <text x="275" y="26">с показателями</text>
+      </g>
+      <g stroke="currentColor" stroke-width="2">
+        <rect class="fill-light" x="10" y="47" width="150" height="46" rx="10"/>
+        <rect class="fill-light" x="10" y="111" width="150" height="46" rx="10"/>
+        <rect class="fill-light" x="10" y="175" width="150" height="46" rx="10"/>
+        <rect class="fill-mid" x="200" y="47" width="150" height="46" rx="10"/>
+        <rect class="fill-mid" x="200" y="111" width="150" height="46" rx="10"/>
+        <rect class="fill-mid" x="200" y="175" width="150" height="46" rx="10"/>
+      </g>
+      <g font-size="20" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="85" y="77">умножаем</text>
+        <text x="85" y="141">делим</text>
+        <text x="85" y="205">в степень</text>
+        <text x="275" y="77">складываем</text>
+        <text x="275" y="141">вычитаем</text>
+        <text x="275" y="205">умножаем</text>
+      </g>
+      <g stroke="var(--accent)" stroke-width="2.5" marker-end="url(#mpd-ar2)">
+        <path d="M166 70H194"/>
+        <path d="M166 134H194"/>
+        <path d="M166 198H194"/>
+      </g>
+    </svg>
+    <figcaption>Слева — что делаем с одночленами. Справа — что при этом делаем с показателями одинаковых букв.</figcaption>
+  </figure>
+  <p>Четыре формулы этой страницы вместе:</p>
+  <div class="formula">
+    <div><span class="nw"><var>x</var><sup><var>m</var></sup> · <var>x</var><sup><var>n</var></sup> =&nbsp;<var>x</var><sup><var>m</var>+<var>n</var></sup></span></div>
+    <div><span class="nw"><var>x</var><sup><var>m</var></sup> : <var>x</var><sup><var>n</var></sup> =&nbsp;<var>x</var><sup><var>m</var>−<var>n</var></sup></span></div>
+    <div><span class="nw">(<var>x</var><sup><var>m</var></sup>)<sup><var>n</var></sup> =&nbsp;<var>x</var><sup><var>m</var>·<var>n</var></sup></span></div>
+    <div><span class="nw">(<var>a</var> · <var>b</var>)<sup><var>n</var></sup> =&nbsp;<var>a</var><sup><var>n</var></sup> · <var>b</var><sup><var>n</var></sup></span></div>
+  </div>
+  <div class="note idea"><b>Если забыл правило — раскрой запись</b>Не помнишь, складывать показатели или умножать? Распиши степени длинно и сосчитай буквы. <span class="nw"><var>x</var>² · <var>x</var>³</span> — это <span class="nw">(<var>x</var> · <var>x</var>) · (<var>x</var> · <var>x</var> · <var>x</var>)</span>, пять букв. <span class="nw">(<var>x</var>³)²</span> — это <span class="nw">(<var>x</var> · <var>x</var> · <var>x</var>) · (<var>x</var> · <var>x</var> · <var>x</var>)</span>, шесть букв. Этот способ работает всегда.</div>
+</section>
+
+<section id="zadaniya">
+  <h2 data-toc="Задания">Решаем такие задания</h2>
+  <p>Это строки из таблиц листа — по две из каждой. Ответы на листе уже напечатаны. Твоя задача — понять, как их получили. Попробуй сначала объяснить сам, потом открывай шаги по одному.</p>
+
+  <h3 id="zadanie-1">Задание 1. Умножение: буква без пары</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span class="nw">4<var>a</var>²<var>b</var>³&nbsp;·&nbsp;5<var>a</var><var>b</var>²<var>c</var></span>. На листе ответ <span class="nw">20<var>a</var>³<var>b</var>⁵<var>c</var></span>. Как он получился?</p></div>
+    <div class="step"><span class="tag">Что видим</span><p>Два одночлена, между ними точка. Точка — это умножение.</p></div>
+    <div class="step"><span class="tag">Числа</span><p>4&nbsp;·&nbsp;5 =&nbsp;20.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>a</var></span></span><p>В первом одночлене <span class="nw"><var>a</var>²</span>, во втором просто <span class="nw"><var>a</var></span>. У неё невидимый показатель 1. Складываем: 2&nbsp;+&nbsp;1 =&nbsp;3. Получается <span class="nw"><var>a</var>³</span>.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>b</var></span></span><p>В первом <span class="nw"><var>b</var>³</span>, во втором <span class="nw"><var>b</var>²</span>. Складываем: 3&nbsp;+&nbsp;2 =&nbsp;5. Получается <span class="nw"><var>b</var>⁵</span>.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>c</var></span></span><p>Она есть только во втором одночлене. Пары у неё нет. Переписываем как есть: <span class="nw"><var>c</var></span>.</p></div>
+    <div class="step"><span class="tag">Собираем</span><p>Число, потом буквы по порядку: <span class="nw">20<var>a</var>³<var>b</var>⁵<var>c</var></span>.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw">4<var>a</var>²<var>b</var>³&nbsp;·&nbsp;5<var>a</var><var>b</var>²<var>c</var></span> <span class="nw">=&nbsp;20<var>a</var>³<var>b</var>⁵<var>c</var></span>.</p></div>
+  </div>
+
+  <h3 id="zadanie-2">Задание 2. Умножение: два минуса</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span class="nw">(−<var>x</var>²) · (−5<var>y</var>⁴<var>x</var>)</span>. На листе ответ <span class="nw">5<var>y</var>⁴<var>x</var>³</span>. Как он получился?</p></div>
+    <div class="step"><span class="tag">Ищем коэффициенты</span><p>У <span class="nw">−<var>x</var>²</span> числа не видно, только минус. Значит, коэффициент −1. У второго одночлена коэффициент −5.</p></div>
+    <div class="step"><span class="tag">Знак и числа</span><p><span class="nw">(−1) · (−5) =&nbsp;5</span>. Знаки одинаковые — в ответе плюс.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>x</var></span></span><p>В первом одночлене <span class="nw"><var>x</var>²</span>, во втором <span class="nw"><var>x</var></span> в самом конце, с невидимым показателем 1. Складываем: 2&nbsp;+&nbsp;1 =&nbsp;3. Получается <span class="nw"><var>x</var>³</span>.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>y</var></span></span><p><span class="nw"><var>y</var>⁴</span> есть только во втором одночлене. Переписываем: <span class="nw"><var>y</var>⁴</span>.</p></div>
+    <div class="step"><span class="tag">Собираем</span><p><span class="nw">5<var>x</var>³<var>y</var>⁴</span>.</p></div>
+    <div class="step"><span class="tag">Как на листе</span><p>На листе написано по-другому: <span class="nw">5<var>y</var>⁴<var>x</var>³</span>. Это тот же ответ. Буквы — множители, а множители можно переставлять. Обычно буквы пишут по алфавиту: <span class="nw">5<var>x</var>³<var>y</var>⁴</span>.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw">(−<var>x</var>²) · (−5<var>y</var>⁴<var>x</var>)</span> <span class="nw">=&nbsp;5<var>x</var>³<var>y</var>⁴</span>.</p></div>
+  </div>
+
+  <h3 id="zadanie-3">Задание 3. Деление: знаки разные</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span class="nw">4<var>a</var>²<var>b</var>³ : (−2<var>a</var><var>b</var>²)</span>. На листе ответ <span class="nw">−2<var>a</var><var>b</var></span>. Как он получился?</p></div>
+    <div class="step"><span class="tag">Что видим</span><p>Двоеточие — это деление. Делим на весь одночлен в скобках.</p></div>
+    <div class="step"><span class="tag">Знак и числа</span><p><span class="nw">4 : (−2) =&nbsp;−2</span>. Знаки разные — в ответе минус.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>a</var></span></span><p>Наверху <span class="nw"><var>a</var>²</span>, делим на <span class="nw"><var>a</var></span> с невидимым показателем 1. Вычитаем: 2&nbsp;−&nbsp;1 =&nbsp;1. Получается <span class="nw"><var>a</var>¹</span>, то есть просто <span class="nw"><var>a</var></span>.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>b</var></span></span><p><span class="nw"><var>b</var>³</span> делим на <span class="nw"><var>b</var>²</span>. Вычитаем: 3&nbsp;−&nbsp;2 =&nbsp;1. Получается <span class="nw"><var>b</var></span>.</p></div>
+    <div class="step"><span class="tag">Собираем</span><p><span class="nw">−2<var>a</var><var>b</var></span>.</p></div>
+    <div class="step"><span class="tag">Проверка умножением</span><p>Ответ умножаем на то, на что делили: <span class="nw">−2<var>a</var><var>b</var> · (−2<var>a</var><var>b</var>²)</span>. Числа: <span class="nw">(−2) · (−2) =&nbsp;4</span>. Буква <span class="nw"><var>a</var></span>: 1&nbsp;+&nbsp;1 =&nbsp;2. Буква <span class="nw"><var>b</var></span>: 1&nbsp;+&nbsp;2 =&nbsp;3. Получилось <span class="nw">4<var>a</var>²<var>b</var>³</span> — то, что делили. Значит, всё верно.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw">4<var>a</var>²<var>b</var>³ : (−2<var>a</var><var>b</var>²)</span> <span class="nw">=&nbsp;−2<var>a</var><var>b</var></span>.</p></div>
+  </div>
+
+  <h3 id="zadanie-4">Задание 4. Деление: буква исчезает</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span class="nw">9<var>m</var>²<var>n</var> : (−3<var>m</var>²)</span>. На листе ответ <span class="nw">−3<var>n</var></span>. Как он получился?</p></div>
+    <div class="step"><span class="tag">Знак и числа</span><p><span class="nw">9 : (−3) =&nbsp;−3</span>. Знаки разные — в ответе минус.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>m</var></span></span><p><span class="nw"><var>m</var>²</span> делим на <span class="nw"><var>m</var>²</span>. Одинаковое на одинаковое — это 1. По правилу то же самое: 2&nbsp;−&nbsp;2 =&nbsp;0, букв <span class="nw"><var>m</var></span> не осталось.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>n</var></span></span><p>Она есть только в первом одночлене. Делить её не на что. Переписываем: <span class="nw"><var>n</var></span>.</p></div>
+    <div class="step"><span class="tag">Собираем</span><p><span class="nw">−3&nbsp;·&nbsp;1 · <var>n</var></span>. Единицу не пишут: <span class="nw">−3<var>n</var></span>.</p></div>
+    <div class="step"><span class="tag">Проверка умножением</span><p><span class="nw">−3<var>n</var> · (−3<var>m</var>²)</span>. Числа: <span class="nw">(−3) · (−3) =&nbsp;9</span>. Буквы: <span class="nw"><var>m</var>²</span> и <span class="nw"><var>n</var></span>. Получилось <span class="nw">9<var>m</var>²<var>n</var></span>. Всё верно.</p></div>
+    <div class="step"><span class="tag">А если точка?</span><p>На листе в этой строке напечатана точка. Если бы там и правда стояло умножение, вышло бы <span class="nw">9<var>m</var>²<var>n</var> · (−3<var>m</var>²)</span> <span class="nw">=&nbsp;−27<var>m</var>⁴<var>n</var></span>. На листе ответ <span class="nw">−3<var>n</var></span>. Значит, это деление.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw">9<var>m</var>²<var>n</var> : (−3<var>m</var>²)</span> <span class="nw">=&nbsp;−3<var>n</var></span>.</p></div>
+  </div>
+
+  <h3 id="zadanie-5">Задание 5. Степень: квадрат одночлена</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span class="nw">(4<var>x</var>³)²</span>. На листе ответ <span class="nw">16<var>x</var>⁶</span>. Как он получился?</p></div>
+    <div class="step"><span class="tag">Что значит запись</span><p>Маленькая 2 стоит за скобкой. Значит, в квадрат возводят всё, что в скобках: и число 4, и <span class="nw"><var>x</var>³</span>.</p></div>
+    <div class="step"><span class="tag">Число</span><p><span class="nw">4² =&nbsp;4&nbsp;·&nbsp;4 =&nbsp;16</span>.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>x</var></span></span><p>У неё показатель 3. Умножаем его на показатель за скобкой: 3&nbsp;·&nbsp;2 =&nbsp;6. Получается <span class="nw"><var>x</var>⁶</span>.</p></div>
+    <div class="step"><span class="tag">Собираем</span><p><span class="nw">16<var>x</var>⁶</span>.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Длинным путём: <span class="nw">(4<var>x</var>³)²</span> <span class="nw">=&nbsp;4<var>x</var>³&nbsp;·&nbsp;4<var>x</var>³</span>. Числа: 4&nbsp;·&nbsp;4 =&nbsp;16. Показатели: 3&nbsp;+&nbsp;3 =&nbsp;6. Тоже <span class="nw">16<var>x</var>⁶</span>.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw">(4<var>x</var>³)² =&nbsp;16<var>x</var>⁶</span>.</p></div>
+  </div>
+
+  <h3 id="zadanie-6">Задание 6. Степень: куб и невидимая единица</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p><span class="nw">(2<var>a</var>³<var>x</var>)³</span>. На листе ответ <span class="nw">8<var>a</var>⁹<var>x</var>³</span>. Как он получился?</p></div>
+    <div class="step"><span class="tag">Что значит запись</span><p>Маленькая 3 за скобкой — это куб. Всё, что в скобках, берём множителем три раза: <span class="nw">2<var>a</var>³<var>x</var> · 2<var>a</var>³<var>x</var> · 2<var>a</var>³<var>x</var></span>.</p></div>
+    <div class="step"><span class="tag">Число</span><p><span class="nw">2³</span> <span class="nw">=&nbsp;2&nbsp;·&nbsp;2&nbsp;·&nbsp;2</span> <span class="nw">=&nbsp;8</span>. Не 6: мы не умножаем 2 на 3.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>a</var></span></span><p>Показатель 3 умножаем на 3: 3&nbsp;·&nbsp;3 =&nbsp;9. Получается <span class="nw"><var>a</var>⁹</span>.</p></div>
+    <div class="step"><span class="tag">Буква <span class="nw"><var>x</var></span></span><p>Цифры над ней нет. Значит, показатель 1. Умножаем: 1&nbsp;·&nbsp;3 =&nbsp;3. Получается <span class="nw"><var>x</var>³</span>.</p></div>
+    <div class="step"><span class="tag">Собираем</span><p><span class="nw">8<var>a</var>⁹<var>x</var>³</span>.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="nw">(2<var>a</var>³<var>x</var>)³ =&nbsp;8<var>a</var>⁹<var>x</var>³</span>.</p></div>
+  </div>
+
+  <h3 id="ramki">Серые рамки: три правила вместе</h3>
+  <p>Теперь можно заполнить рамки на листе. Лист на испанском, поэтому сначала испанский вариант. Если учительница просит писать по-валенсийски — рядом есть и он.</p>
+  <div class="note idea"><b>Рамка под «Producto de monomios»</b>
+    <p><b>ES:</b> <span lang="es">Se multiplican los coeficientes y se suman los exponentes de las letras iguales.</span></p>
+    <p><b>VAL:</b> <span lang="ca">Es multipliquen els coeficients i se sumen els exponents de les lletres iguals.</span></p>
+    <p><b>RU:</b> Коэффициенты перемножаем, показатели одинаковых букв складываем.</p>
+  </div>
+  <div class="note idea"><b>Рамка под «División de monomios»</b>
+    <p><b>ES:</b> <span lang="es">Se dividen los coeficientes y se restan los exponentes de las letras iguales.</span></p>
+    <p><b>VAL:</b> <span lang="ca">Es dividixen els coeficients i es resten els exponents de les lletres iguals.</span></p>
+    <p><b>RU:</b> Коэффициенты делим, показатели одинаковых букв вычитаем.</p>
+  </div>
+  <div class="note idea"><b>Рамка под «Potencias de monomios»</b>
+    <p><b>ES:</b> <span lang="es">Se eleva el coeficiente a la potencia y se multiplican los exponentes de las letras por el exponente de la potencia.</span></p>
+    <p><b>VAL:</b> <span lang="ca">S'eleva el coeficient a la potència i es multipliquen els exponents de les lletres per l'exponent de la potència.</span></p>
+    <p><b>RU:</b> Коэффициент возводим в степень, показатели букв умножаем на показатель степени.</p>
+  </div>
+  <p>Не списывай фразу сразу. Сначала скажи правило по-русски своими словами и покажи его на одной строке таблицы. Потом уже пиши по-испански.</p>
+
+  <details class="more">
+    <summary>Ответы ко всем пунктам листа</summary>
+    <p>Здесь все десять строк трёх таблиц. Для каждой — как посчитали число и каждую букву.</p>
+    <p><b>Умножение — <span lang="es">«Producto de monomios»</span></b></p>
+    <div class="table-wrap">
+      <table class="stack-sm">
+        <thead><tr><th>Строка листа</th><th>Числа</th><th>Буквы</th><th>Ответ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="nw">3<var>x</var><var>y</var> · 2<var>y</var></span></th><td data-label="Числа"><span class="nw">3&nbsp;·&nbsp;2 =&nbsp;6</span></td><td data-label="Буквы"><span class="nw"><var>x</var></span> без пары; <span class="nw"><var>y</var></span>: 1&nbsp;+&nbsp;1 =&nbsp;2</td><td data-label="Ответ"><span class="nw">6<var>x</var><var>y</var>²</span></td></tr>
+          <tr><th scope="row"><span class="nw">4<var>a</var>²<var>b</var>³&nbsp;·&nbsp;5<var>a</var><var>b</var>²<var>c</var></span></th><td data-label="Числа"><span class="nw">4&nbsp;·&nbsp;5 =&nbsp;20</span></td><td data-label="Буквы"><span class="nw"><var>a</var></span>: 2&nbsp;+&nbsp;1 =&nbsp;3; <span class="nw"><var>b</var></span>: 3&nbsp;+&nbsp;2 =&nbsp;5; <span class="nw"><var>c</var></span> без пары</td><td data-label="Ответ"><span class="nw">20<var>a</var>³<var>b</var>⁵<var>c</var></span></td></tr>
+          <tr><th scope="row"><span class="nw">2<var>m</var>²<var>n</var>² · (−3<var>m</var>⁴<var>n</var>³)</span></th><td data-label="Числа"><span class="nw">2 · (−3) =&nbsp;−6</span></td><td data-label="Буквы"><span class="nw"><var>m</var></span>: 2&nbsp;+&nbsp;4 =&nbsp;6; <span class="nw"><var>n</var></span>: 2&nbsp;+&nbsp;3 =&nbsp;5</td><td data-label="Ответ"><span class="nw">−6<var>m</var>⁶<var>n</var>⁵</span></td></tr>
+          <tr><th scope="row"><span class="nw">(−<var>x</var>²) · (−5<var>y</var>⁴<var>x</var>)</span></th><td data-label="Числа"><span class="nw">(−1) · (−5) =&nbsp;5</span></td><td data-label="Буквы"><span class="nw"><var>x</var></span>: 2&nbsp;+&nbsp;1 =&nbsp;3; <span class="nw"><var>y</var>⁴</span> без пары</td><td data-label="Ответ"><span class="nw">5<var>y</var>⁴<var>x</var>³</span>, то же, что <span class="nw">5<var>x</var>³<var>y</var>⁴</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Деление — <span lang="es">«División de monomios»</span></b></p>
+    <div class="table-wrap">
+      <table class="stack-sm">
+        <thead><tr><th>Строка листа</th><th>Числа</th><th>Буквы</th><th>Ответ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="nw">10<var>y</var>⁷ : 2<var>y</var>²</span></th><td data-label="Числа"><span class="nw">10&nbsp;:&nbsp;2 =&nbsp;5</span></td><td data-label="Буквы"><span class="nw"><var>y</var></span>: 7&nbsp;−&nbsp;2 =&nbsp;5</td><td data-label="Ответ"><span class="nw">5<var>y</var>⁵</span></td></tr>
+          <tr><th scope="row"><span class="nw">4<var>a</var>²<var>b</var>³ : (−2<var>a</var><var>b</var>²)</span></th><td data-label="Числа"><span class="nw">4 : (−2) =&nbsp;−2</span></td><td data-label="Буквы"><span class="nw"><var>a</var></span>: 2&nbsp;−&nbsp;1 =&nbsp;1; <span class="nw"><var>b</var></span>: 3&nbsp;−&nbsp;2 =&nbsp;1</td><td data-label="Ответ"><span class="nw">−2<var>a</var><var>b</var></span></td></tr>
+          <tr><th scope="row"><span class="nw">9<var>m</var>²<var>n</var> : (−3<var>m</var>²)</span></th><td data-label="Числа"><span class="nw">9 : (−3) =&nbsp;−3</span></td><td data-label="Буквы"><span class="nw"><var>m</var>² : <var>m</var>² =&nbsp;1</span>, буква исчезла; <span class="nw"><var>n</var></span> без пары</td><td data-label="Ответ"><span class="nw">−3<var>n</var></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Степень — <span lang="es">«Potencias de monomios»</span></b></p>
+    <div class="table-wrap">
+      <table class="stack-sm">
+        <thead><tr><th>Строка листа</th><th>Число</th><th>Буквы</th><th>Ответ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="nw">(4<var>x</var>³)²</span></th><td data-label="Число"><span class="nw">4² =&nbsp;4&nbsp;·&nbsp;4 =&nbsp;16</span></td><td data-label="Буквы"><span class="nw"><var>x</var></span>: 3&nbsp;·&nbsp;2 =&nbsp;6</td><td data-label="Ответ"><span class="nw">16<var>x</var>⁶</span></td></tr>
+          <tr><th scope="row"><span class="nw">(5<var>a</var>³<var>b</var>⁴)²</span></th><td data-label="Число"><span class="nw">5² =&nbsp;5&nbsp;·&nbsp;5 =&nbsp;25</span></td><td data-label="Буквы"><span class="nw"><var>a</var></span>: 3&nbsp;·&nbsp;2 =&nbsp;6; <span class="nw"><var>b</var></span>: 4&nbsp;·&nbsp;2 =&nbsp;8</td><td data-label="Ответ"><span class="nw">25<var>a</var>⁶<var>b</var>⁸</span></td></tr>
+          <tr><th scope="row"><span class="nw">(2<var>a</var>³<var>x</var>)³</span></th><td data-label="Число"><span class="nw">2³</span> <span class="nw">=&nbsp;2&nbsp;·&nbsp;2&nbsp;·&nbsp;2</span> <span class="nw">=&nbsp;8</span></td><td data-label="Буквы"><span class="nw"><var>a</var></span>: 3&nbsp;·&nbsp;3 =&nbsp;9; <span class="nw"><var>x</var></span>: 1&nbsp;·&nbsp;3 =&nbsp;3</td><td data-label="Ответ"><span class="nw">8<var>a</var>⁹<var>x</var>³</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="more">
+    <summary>Ещё задания для тренировки</summary>
+    <p>На листе таких заданий нет, мы составили их сами по образцу таблиц. Реши на листочке, потом открывай шаги.</p>
+    <div class="steps">
+      <div class="step"><span class="tag">Тренировка 1</span><p><span class="nw">2<var>x</var>³&nbsp;·&nbsp;5<var>x</var>²</span></p></div>
+      <div class="step"><span class="tag">Числа</span><p>2&nbsp;·&nbsp;5 =&nbsp;10.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>x</var></span></span><p>Умножение — показатели складываем: 3&nbsp;+&nbsp;2 =&nbsp;5.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p><span class="nw">10<var>x</var>⁵</span>.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="tag">Тренировка 2</span><p><span class="nw">(−3<var>a</var>) · 4<var>a</var>²<var>b</var></span></p></div>
+      <div class="step"><span class="tag">Знак и числа</span><p><span class="nw">(−3) · 4 =&nbsp;−12</span>. Знаки разные — минус.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>a</var></span></span><p>У первой <span class="nw"><var>a</var></span> невидимый показатель 1. Складываем: 1&nbsp;+&nbsp;2 =&nbsp;3.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>b</var></span></span><p>Без пары. Переписываем.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p><span class="nw">−12<var>a</var>³<var>b</var></span>.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="tag">Тренировка 3</span><p><span class="nw">12<var>x</var>⁵ : 4<var>x</var>²</span></p></div>
+      <div class="step"><span class="tag">Числа</span><p>12&nbsp;:&nbsp;4 =&nbsp;3.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>x</var></span></span><p>Деление — показатели вычитаем: 5&nbsp;−&nbsp;2 =&nbsp;3.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p><span class="nw">3<var>x</var>³</span>. Проверка: <span class="nw">3<var>x</var>³&nbsp;·&nbsp;4<var>x</var>² =&nbsp;12<var>x</var>⁵</span>.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="tag">Тренировка 4</span><p><span class="nw">8<var>a</var>³<var>b</var>² : (−2<var>a</var><var>b</var>²)</span></p></div>
+      <div class="step"><span class="tag">Знак и числа</span><p><span class="nw">8 : (−2) =&nbsp;−4</span>. Знаки разные — минус.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>a</var></span></span><p>3&nbsp;−&nbsp;1 =&nbsp;2. Получается <span class="nw"><var>a</var>²</span>.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>b</var></span></span><p><span class="nw"><var>b</var>² : <var>b</var>² =&nbsp;1</span>. Буква исчезает.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p><span class="nw">−4<var>a</var>²</span>. Проверка: <span class="nw">−4<var>a</var>² · (−2<var>a</var><var>b</var>²)</span> <span class="nw">=&nbsp;8<var>a</var>³<var>b</var>²</span>.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="tag">Тренировка 5</span><p><span class="nw">(3<var>x</var>²)³</span></p></div>
+      <div class="step"><span class="tag">Число</span><p><span class="nw">3³</span> <span class="nw">=&nbsp;3&nbsp;·&nbsp;3&nbsp;·&nbsp;3</span> <span class="nw">=&nbsp;27</span>. Не 9: тройку берём множителем три раза.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>x</var></span></span><p>Степень — показатели умножаем: 2&nbsp;·&nbsp;3 =&nbsp;6.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p><span class="nw">27<var>x</var>⁶</span>.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="tag">Тренировка 6</span><p><span class="nw">(−2<var>x</var><var>y</var>²)²</span></p></div>
+      <div class="step"><span class="tag">Число</span><p><span class="nw">(−2)²</span> <span class="nw">=&nbsp;(−2) · (−2)</span> <span class="nw">=&nbsp;4</span>. Минус на минус — плюс.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>x</var></span></span><p>Невидимый показатель 1. Умножаем: 1&nbsp;·&nbsp;2 =&nbsp;2. Получается <span class="nw"><var>x</var>²</span>.</p></div>
+      <div class="step"><span class="tag">Буква <span class="nw"><var>y</var></span></span><p>2&nbsp;·&nbsp;2 =&nbsp;4. Получается <span class="nw"><var>y</var>⁴</span>.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p><span class="nw">4<var>x</var>²<var>y</var>⁴</span>.</p></div>
+    </div>
+  </details>
+</section>
+
+<section id="video">
+  <h2 data-toc="Видео">Видео на русском</h2>
+  <div class="note watch yt-tips"><b>Как смотреть эти видео</b>
+    <ul>
+      <li>Смотри по одному примеру: посмотрел — поставь на паузу и повтори своими словами.</li>
+      <li>Если в начале реклама — пропусти её.</li>
+      <li>В первом видео пишут от руки тонкими линиями. На телефоне поверни его боком или открой видео на весь экран.</li>
+    </ul>
+  </div>
+  <details class="more">
+    <summary>Как это называется в русских видео</summary>
+    <ul>
+      <li>В русских видео букву часто называют «переменная». Это та же буква.</li>
+      <li>«Степень с натуральным показателем» — это обычная степень, как у нас: показатель 1, 2, 3 и так далее.</li>
+      <li>«Одночлен стандартного вида» — одночлен, в котором всё уже перемножено: одно число впереди и каждая буква по одному разу. Все ответы в таблицах листа — такие.</li>
+      <li>Деление в русских видео часто пишут дробной чертой, а не двоеточием. Это одно и то же.</li>
+      <li>Осторожно: в русских учебниках «степенью одночлена» называют сумму всех его показателей (по-испански <span lang="es">«grado»</span>). На листе и в заголовке этой страницы «степень» значит другое — возведение одночлена в степень, по-испански <span lang="es">«potencia»</span>. В видео ищи слова «возведение одночлена в степень».</li>
+      <li>Испанских слов <span lang="es">producto</span>, <span lang="es">división</span>, <span lang="es">potencia</span> в видео не будет. Они есть в <a href="#slovar">словарике ниже</a>.</li>
+    </ul>
+  </details>
+  <p>Три коротких куска из видео на русском, по теме 7 класса российской школы. Целиком смотреть не нужно: у каждого видео указано, с какой минуты и до какой.</p>
+  <div class="yt" data-yt="_P0LKCgokQM" data-start="0" data-end="270" data-title="Умножение и деление степеней. Алгебра, 7 класс" data-channel="Онлайн-математика Д.В." data-dur="7:24"></div>
+  <p class="yt-why">Здесь показывают, почему при умножении показатели складывают: <span class="nw"><var>y</var>³ · <var>y</var>⁴</span> расписывают как семь множителей <span class="nw"><var>y</var></span>. Потом то же правило для деления и короткие примеры с одной буквой. Это наши блоки 2 и 4, только без чисел впереди.</p>
+  <ul class="yt-times">
+    <li><b>0:20</b> — почему показатели складывают: <span class="nw"><var>y</var>³ · <var>y</var>⁴ =&nbsp;<var>y</var>⁷</span></li>
+    <li><b>1:20</b> — два правила: умножение и деление степеней</li>
+    <li><b>2:05</b> — примеры на умножение: <span class="nw"><var>m</var>³ · <var>m</var>⁸ =&nbsp;<var>m</var>¹¹</span></li>
+    <li><b>3:25</b> — буква без показателя: <span class="nw"><var>n</var>⁵ · <var>n</var> · <var>n</var>³ · <var>n</var>⁶</span> <span class="nw">=&nbsp;<var>n</var>¹⁵</span></li>
+    <li><b>3:55</b> — деление: <span class="nw"><var>a</var>²¹ : <var>a</var> =&nbsp;<var>a</var>²⁰</span></li>
+  </ul>
+  <div class="yt" data-yt="oVEQ5DZSdzs" data-start="0" data-end="270" data-title="Алгебра 7 класс. Умножение одночленов. Возведение в степень" data-channel="Образование. Обучение - Znaika TV. Знайка.ру" data-dur="6:39"></div>
+  <p class="yt-why">Учительница спокойно решает два примера, очень похожих на строки листа. Числа перемножает отдельно, одинаковые буквы — отдельно, и каждый шаг записан на экране крупным печатным шрифтом. Во втором примере видно, что в квадрат возводят и число 4, и каждую букву. Кусок с 2:05 до 3:10 можно пролистать: такого задания на листе нет.</p>
+  <ul class="yt-times">
+    <li><b>0:25</b> — умножение: <span class="nw">2<var>a</var><var>b</var>⁴ · (−3<var>a</var>²<var>b</var>)</span> <span class="nw">=&nbsp;−6<var>a</var>³<var>b</var>⁵</span></li>
+    <li><b>2:05</b> — обратное задание: <span class="nw">12<var>a</var>³<var>b</var>⁴</span> как произведение</li>
+    <li><b>3:10</b> — квадрат одночлена: <span class="nw">(4<var>x</var>³<var>y</var>²)²</span> <span class="nw">=&nbsp;16<var>x</var>⁶<var>y</var>⁴</span></li>
+  </ul>
+  <div class="yt" data-yt="EzCjVnWhWe0" data-start="0" data-end="180" data-title="Алгебра 7 класс. Деление одночлена на одночлен" data-channel="Образование. Обучение - Znaika TV. Знайка.ру" data-dur="5:11"></div>
+  <p class="yt-why">Та же учительница делит одночлены: числа делит, показатели вычитает — как в таблице <span lang="es">División</span> на листе. Деление записано двоеточием и разложено по частям: числа отдельно, каждая буква отдельно. Видно, как буква исчезает: <span class="nw"><var>a</var> : <var>a</var> =&nbsp;1</span>.</p>
+  <ul class="yt-times">
+    <li><b>0:45</b> — деление на число: <span class="nw">14<var>x</var><var>y</var> : 7 =&nbsp;2<var>x</var><var>y</var></span></li>
+    <li><b>1:10</b> — буква исчезает: <span class="nw">25<var>a</var><var>x</var> : 5<var>a</var> =&nbsp;5<var>x</var></span></li>
+    <li><b>1:30</b> — две буквы сразу: <span class="nw">48<var>a</var>³<var>x</var>²&nbsp;:&nbsp;6<var>a</var>²<var>x</var></span> <span class="nw">=&nbsp;8<var>a</var><var>x</var></span></li>
+    <li><b>2:50</b> — правило деления степеней</li>
+  </ul>
+</section>
+
+<section id="slovar">
+  <h2 data-toc="Слова">Словарик темы</h2>
+  <div class="table-wrap">
+    <table class="vocab">
+      <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
+      <tbody>
+        <tr><td>одночлен</td><td lang="es">monomio</td><td lang="ca">monomi</td></tr>
+        <tr><td>множитель</td><td lang="es">factor</td><td lang="ca">factor</td></tr>
+        <tr><td>умножение (произведение) одночленов</td><td lang="es">producto de monomios</td><td lang="ca">producte de monomis</td></tr>
+        <tr><td>деление одночленов</td><td lang="es">división de monomios</td><td lang="ca">divisió de monomis</td></tr>
+        <tr><td>степени одночленов</td><td lang="es">potencias de monomios</td><td lang="ca">potències de monomis</td></tr>
+        <tr><td>степень</td><td lang="es">potencia</td><td lang="ca">potència</td></tr>
+        <tr><td>основание</td><td lang="es">base</td><td lang="ca">base</td></tr>
+        <tr><td>показатель степени</td><td lang="es">exponente</td><td lang="ca">exponent</td></tr>
+        <tr><td>коэффициент</td><td lang="es">coeficiente</td><td lang="ca">coeficient</td></tr>
+        <tr><td>буквенная часть</td><td lang="es">parte literal</td><td lang="ca">part literal</td></tr>
+        <tr><td>возвести в степень</td><td lang="es">elevar a una potencia</td><td lang="ca">elevar a una potència</td></tr>
+        <tr><td>в квадрате / в кубе</td><td lang="es">al cuadrado / al cubo</td><td lang="ca">al quadrat / al cub</td></tr>
+        <tr><td>знак</td><td lang="es">signo</td><td lang="ca">signe</td></tr>
+        <tr><td>одинаковые буквы</td><td lang="es">letras iguales</td><td lang="ca">lletres iguals</td></tr>
+        <tr><td>серая рамка</td><td lang="es">recuadro sombreado</td><td lang="ca">requadre ombrejat</td></tr>
+        <tr><td>посмотри и объясни</td><td lang="es">observa y explica</td><td lang="ca">observa i explica</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Лист написан по-испански. Валенсийские слова — наш перевод, на случай если учительница говорит на уроке по-валенсийски.</p>
+</section>
+
+<section id="lovushki">
+  <h2 data-toc="Ловушки">Ловушки</h2>
+  <p>В этой теме три похожих правила, и их легко перепутать. Вот места, где спотыкаются чаще всего.</p>
+
+  <h3>1. Перепутать <span class="nw"><var>x</var> + <var>x</var></span> и <span class="nw"><var>x</var> · <var>x</var></span></h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw"><var>x</var> · <var>x</var> =&nbsp;2<var>x</var></span>. Умножение посчитали как сложение.</p>
+    <p class="right"><span class="lbl">Так правильно</span><span class="nw"><var>x</var> · <var>x</var> =&nbsp;<var>x</var>²</span> — буква два раза стоит множителем. А <span class="nw">2<var>x</var></span> — это <span class="nw"><var>x</var> + <var>x</var></span>. Проверь числом 5: 5&nbsp;·&nbsp;5 =&nbsp;25, а 5&nbsp;+&nbsp;5 =&nbsp;10.</p>
+  </div>
+
+  <h3>2. Сделать с показателями не то действие</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw"><var>x</var>² · <var>x</var>³ =&nbsp;<var>x</var>⁶</span> — показатели перемножили. <span class="nw">(<var>x</var>³)² =&nbsp;<var>x</var>⁵</span> — показатели сложили. В <span class="nw"><var>y</var>⁷ : <var>y</var>²</span> показатели поделили: 7&nbsp;:&nbsp;2.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Умножаем одночлены — показатели складываем: <span class="nw"><var>x</var>² · <var>x</var>³ =&nbsp;<var>x</var>⁵</span>. Возводим в степень — умножаем: <span class="nw">(<var>x</var>³)² =&nbsp;<var>x</var>⁶</span>. Делим — вычитаем: <span class="nw"><var>y</var>⁷ : <var>y</var>² =&nbsp;<var>y</var>⁵</span>. Если сомневаешься, распиши длинно и сосчитай буквы.</p>
+  </div>
+
+  <h3>3. Забыть про число в скобках</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw">(4<var>x</var>³)² =&nbsp;4<var>x</var>⁶</span> — число не возвели в квадрат. Или <span class="nw">(4<var>x</var>³)² =&nbsp;8<var>x</var>⁶</span> — число умножили на 2.</p>
+    <p class="right"><span class="lbl">Так правильно</span>В степень возводят всё, что в скобках. <span class="nw">4² =&nbsp;4&nbsp;·&nbsp;4 =&nbsp;16</span>. Ответ: <span class="nw">(4<var>x</var>³)² =&nbsp;16<var>x</var>⁶</span>.</p>
+  </div>
+
+  <h3>4. Потерять невидимую единицу или букву</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw"><var>a</var>² · <var>a</var> =&nbsp;<var>a</var>²</span> — у второй буквы «нет показателя», её не посчитали. <span class="nw">4<var>a</var>²<var>b</var>³&nbsp;·&nbsp;5<var>a</var><var>b</var>²<var>c</var></span> <span class="nw">=&nbsp;20<var>a</var>³<var>b</var>⁵</span> — буква <span class="nw"><var>c</var></span> потерялась. <span class="nw"><var>m</var>² : <var>m</var>² =&nbsp;0</span> — «всё сократилось, значит ноль».</p>
+    <p class="right"><span class="lbl">Так правильно</span>У буквы без цифры показатель 1: <span class="nw"><var>a</var>² · <var>a</var> =&nbsp;<var>a</var>³</span>. Буква без пары переходит в ответ: <span class="nw">20<var>a</var>³<var>b</var>⁵<var>c</var></span>. Одинаковое, делённое на одинаковое, — это 1, а не 0 и не <span class="nw"><var>m</var></span>: <span class="nw"><var>m</var>² : <var>m</var>² =&nbsp;1</span>. Поэтому <span class="nw">9<var>m</var>²<var>n</var> : (−3<var>m</var>²)</span> <span class="nw">=&nbsp;−3<var>n</var></span>.</p>
+  </div>
+
+  <h3>5. Не посмотреть на знаки</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw">(−<var>x</var>²) · (−5<var>y</var>⁴<var>x</var>)</span> <span class="nw">=&nbsp;−5<var>x</var>³<var>y</var>⁴</span> — минус просто переписали. <span class="nw">4<var>a</var>²<var>b</var>³ : (−2<var>a</var><var>b</var>²)</span> <span class="nw">=&nbsp;2<var>a</var><var>b</var></span> — минус потеряли.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Сначала знак. Одинаковые знаки дают плюс: <span class="nw">(−1) · (−5) =&nbsp;5</span>, ответ <span class="nw">5<var>x</var>³<var>y</var>⁴</span>. Разные знаки дают минус: <span class="nw">4 : (−2) =&nbsp;−2</span>, ответ <span class="nw">−2<var>a</var><var>b</var></span>.</p>
+  </div>
+</section>
+
+<section id="proverka">
+  <h2 data-toc="Тест">Проверь себя</h2>
+  <p>Восемь вопросов. В двух нужно написать одно число, в остальных — выбрать ответ.</p>
+  <div class="check" data-save="final">
+    <h3>Восемь вопросов про одночлены</h3>
+    <script type="application/json">
+[
+  {"type":"number","q":"Умножаем x⁴ · x². Какой показатель будет у x в ответе? Напиши одно число.","answer":"6","hint":"Распиши длинно: (x · x · x · x) · (x · x). Сосчитай буквы.","solution":"При умножении показатели одинаковой буквы складываем: 4 + 2 = 6. Получается x⁶."},
+  {"type":"tf","q":"x · x = 2x.","answer":false,"hint":"Сравни x + x и x · x. Поставь вместо x число 5.","solution":"Неверно. x · x = x²: буква два раза стоит множителем. А 2x — это x + x. Проверка числом 5: 5 · 5 = 25, а 5 + 5 = 10."},
+  {"type":"choice","q":"Чему равно 4x² · 3x⁵?","options":["7x⁷","12x¹⁰","12x⁷","7x¹⁰"],"answer":2,"hint":"Числа перемножь. Показатели одинаковой буквы сложи.","solution":"Числа: 4 · 3 = 12. Показатели: 2 + 5 = 7. Ответ: 12x⁷."},
+  {"type":"choice","q":"Чему равно 20a⁶ : 5a²?","options":["4a⁴","4a³","15a⁴","4a⁸"],"answer":0,"hint":"Числа раздели. Из первого показателя вычти второй.","solution":"Числа: 20 : 5 = 4. Показатели: 6 − 2 = 4. Ответ: 4a⁴. Проверка умножением: 4a⁴ · 5a² = 20a⁶."},
+  {"type":"number","q":"Одночлен возводят в куб: (2x³)³. Какой коэффициент будет в ответе? Напиши одно число.","answer":"8","hint":"Коэффициент тоже возводят в куб. Куб — это число три раза множителем.","solution":"2³ = 2 · 2 · 2 = 8. Показатель буквы: 3 · 3 = 9. Весь ответ: 8x⁹. Коэффициент 8."},
+  {"type":"choice","q":"Строка с листа: 9m²n : (−3m²). Что получится?","options":["3n","−3mn","−27m⁴n","−3n"],"answer":3,"hint":"Числа раздели и посмотри на знаки. Что получится, если m² разделить на m²?","solution":"Числа: 9 : (−3) = −3. Буква m: m² : m² = 1, она исчезает. Буква n остаётся. Ответ: −3n."},
+  {"type":"choice","q":"Строка с листа: (−x²) · (−5y⁴x). Что получится?","options":["−5x³y⁴","5x³y⁴","5x²y⁴","−6x³y⁴"],"answer":1,"hint":"У −x² коэффициент −1. У последней буквы x невидимый показатель 1.","solution":"Числа: (−1) · (−5) = 5, минус на минус даёт плюс. Буква x: 2 + 1 = 3. Буква y без пары, переписываем y⁴. Ответ: 5x³y⁴. На листе он записан как 5y⁴x³ — это то же самое."},
+  {"type":"choice","q":"Чему равно (2a²b)³?","options":["6a⁶b³","8a⁵b³","8a⁶b³","8a⁶b"],"answer":2,"hint":"В куб возводят всё, что в скобках: число и каждую букву. У b невидимый показатель 1.","solution":"Число: 2³ = 2 · 2 · 2 = 8. Буква a: 2 · 3 = 6. Буква b: 1 · 3 = 3. Ответ: 8a⁶b³."}
+]
+    </script>
+  </div>
+</section>
+
+<section id="svyaz">
+  <h2 data-toc="Ещё уроки">Связанные уроки</h2>
+  <div class="related">
+    <a href="../temas/algebra.html#leccion-5"><b>Алгебра · урок 5</b><span>Многочлен и умножение одночленов: коэффициенты отдельно, буквы отдельно</span></a>
+    <a href="../temas/potencias.html#leccion-1"><b>Степени · урок 1</b><span>Что такое степень: основание и показатель на числах</span></a>
+    <a href="../temas/potencias.html#leccion-4"><b>Степени · урок 4</b><span>Умножение и деление степеней: почему показатели складываются, вычитаются и умножаются</span></a>
+    <a href="../temas/enteros.html#leccion-4"><b>Целые числа · урок 4</b><span>Умножение знаков: почему минус на минус даёт плюс</span></a>
+    <a href="../temas/enteros.html#leccion-5"><b>Целые числа · урок 5</b><span>Деление знаков: знаки при делении</span></a>
+  </div>
+</section>
+
+<details class="parents">
+  <summary>Для родителей</summary>
+  <p>Это продолжение темы <span lang="es">«Tema 4. Álgebra»</span>. В классе раздали печатный рабочий лист на испанском. В задании 7 даны готовые примеры в таблицах, а правило ребёнок должен вывести сам и записать в серую рамку под таблицей. На этой странице — три таблицы: умножение, деление и степень одночленов. Тренировочных заданий на эти действия на сфотографированных страницах нет, поэтому примеры для тренировки и тест мы составили сами. На листе нет даты: 10 декабря — день, когда его сфотографировали. Валенсийского на листе тоже нет: все слова в столбце <span lang="ca">«Valencià»</span> — наш перевод. Стоит узнать у ребёнка или учительницы, на каком языке заполнять рамки и есть ли у листа следующие страницы с заданиями.</p>
+  <p>Как идти по листу. Не начинайте с правила. Закройте ответ в первой строке таблицы и спросите: «Что стало с числами? А что с маленькими цифрами над буквами?» Пусть ребёнок сам заметит: при умножении числа перемножили, а показатели сложили. Потом проверьте догадку на второй и третьей строке. Только после этого впишите фразу в серую рамку. Так же пройдите деление и степень. Если догадаться не выходит, попросите расписать степени длинно: <span class="nw"><var>x</var>² · <var>x</var>³</span> — это <span class="nw">(<var>x</var> · <var>x</var>) · (<var>x</var> · <var>x</var> · <var>x</var>)</span>, и сосчитать буквы. Этот приём снимает почти все вопросы. В третьей строке таблицы деления на листе опечатка: стоит точка вместо двоеточия. Скажите об этом заранее, чтобы она не сбила с толку.</p>
+  <p>Проверка за пять минут. Дайте три примера подряд: <span class="nw"><var>x</var>² · <var>x</var>³</span>, <span class="nw">(<var>x</var>³)²</span> и <span class="nw"><var>x</var>⁵ : <var>x</var>²</span>. Ответы: <span class="nw"><var>x</var>⁵</span>, <span class="nw"><var>x</var>⁶</span> и <span class="nw"><var>x</var>³</span>. Если ребёнок каждый раз говорит, что делает с показателями — «складываю», «умножаю», «вычитаю», — тема понята. Потом спросите: «Чему равно <span class="nw">(3<var>x</var>)²</span>?» Ответ <span class="nw">9<var>x</var>²</span>. Если звучит «<span class="nw">3<var>x</var>²</span>» или «<span class="nw">6<var>x</var>²</span>» — вернитесь вместе к <a href="#blok-5">блоку 5</a> и рисунку с квадратной шоколадкой. И ещё один вопрос: «Чем <span class="nw"><var>x</var> + <var>x</var></span> отличается от <span class="nw"><var>x</var> · <var>x</var></span>?» (<span class="nw">2<var>x</var></span> и <span class="nw"><var>x</var>²</span>.)</p>
+  <p>В российской школе это 7 класс, начало курса алгебры: темы «Свойства степени с натуральным показателем» и «Одночлены. Умножение одночленов. Возведение одночлена в степень». Слова почти те же: одночлен, коэффициент, степень, основание, показатель. Если ребёнок путается в знаках (минус на минус) или не помнит, что такое степень числа, сначала пройдите с ним уроки из блока «Связанные уроки» — без них эта тема не удержится.</p>
+</details>
+
+</main>
+<script src="../assets/js/topics.js"></script>
+<script src="../assets/js/notebook.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/notebook-page.js"></script>
+</body>
+</html>

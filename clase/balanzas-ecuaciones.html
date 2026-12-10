@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Весы и уравнение: что лежит в коробке? · Из тетради</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="clase" data-notebook="balanzas-ecuaciones">
+<main id="content" class="wrap clase">
+
+<header class="clase-head">
+  <p class="kicker">Из тетради · Tema 4 · Алгебра</p>
+  <h1>Весы и уравнение: что лежит в коробке?</h1>
+  <p class="clase-es"><span lang="es">Balanzas y ecuaciones</span> / <span lang="ca">Balances i equacions</span></p>
+  <p class="clase-meta"><span>Урок: ≈ 10 декабря</span><span>20 мин</span></p>
+  <div class="clase-learn">
+    <b>Что ты узнаешь</b>
+    <ul>
+      <li>что значат на весах коробка, светлый шар и тёмный шар;</li>
+      <li>как тремя честными ходами узнать, что лежит в коробке;</li>
+      <li>как записать весы коротко — уравнением, например <var>x</var> − 1 = 3.</li>
+    </ul>
+  </div>
+</header>
+
+<section id="urok">
+  <h2 data-toc="Урок">Что было на уроке</h2>
+  <p>В классе раздали рабочий лист. По-испански он называется <span lang="es">«ficha»</span>. Лист напечатан на испанском. Весы нарисованы в заданиях 13 и 14. Задание 12 перед ними отсылает к комиксу.</p>
+  <p>Даты на листе нет. 10 декабря — это день, когда лист сфотографировали. Тогда он был ещё не решён. Поэтому в шапке стоит «≈».</p>
+  <p>Что просят в этих заданиях:</p>
+  <ol>
+    <li><b>Задание 12.</b> Перечитать главу комикса, который идёт вместе с листом. В комиксе есть подсказка к весам. Комикса у нас нет. Но на этой странице всё объяснено и без него.</li>
+    <li><b>Задание 13.</b> Нарисованы шесть весов. На чашах лежат закрытые коробки и шары. Нужно догадаться, что лежит в коробках.</li>
+    <li><b>Задание 14.</b> Показано, как записать весы одной короткой строчкой: <var>X</var> − 1 = 3.</li>
+  </ol>
+  <div class="tetrad">
+    <span class="tag">Как напечатано на листе</span>
+    <p lang="es">12. Antes de continuar, vuelve a leer el capítulo […] «El reto de Álgebra».</p>
+    <p>— Прежде чем продолжить, перечитай главу «Испытание Алгебры».</p>
+    <p class="gap" lang="es">13. Álgebra ha pedido a Pi y Phi que averigüen de manera lógica el contenido de las siguientes cajas. ¿Podríais ayudarlos?</p>
+    <p>— Алгебра попросила Пи и Фи логически выяснить, что лежит в этих коробках. Сможете им помочь?</p>
+    <p lang="es">BALANZA&nbsp;1 · BALANZA&nbsp;2 · BALANZA&nbsp;3 · BALANZA&nbsp;4 · BALANZA&nbsp;5 · BALANZA&nbsp;6</p>
+    <p class="gap" lang="es">14. Las balanzas de la actividad anterior podrían representarse de una manera matemática más cómoda. Si imaginamos que las esferas transparentes son positivas y las oscuras son negativas, la siguiente balanza podría escribirse como sigue:</p>
+    <p lang="es">X − 1 = 3</p>
+    <p>— Весы из прошлого задания можно записать математически удобнее. Если представить, что прозрачные шары положительные, а тёмные отрицательные, эти весы можно записать так: X − 1 = 3.</p>
+  </div>
+  <p><span lang="es">Álgebra</span>, <span lang="es">Pi</span> и <span lang="es">Phi</span> — это герои комикса. Для решения они не нужны.</p>
+  <p>Ответов на листе нет. Ниже мы разберём всё по порядку: сначала что значат весы, коробки и шары, потом как решать, потом как записывать.</p>
+  <p>Задания — из рабочего листа Pedro A. Martínez Ortiz, <span lang="es">maths4everything.com</span> (лицензия CC BY-NC-SA 4.0).</p>
+</section>
+
+<section id="obyasnyaem">
+  <h2 data-toc="С нуля">Объясняем с нуля</h2>
+
+  <h3 id="blok-1">1. Весы стоят ровно — значит, «равно»</h3>
+  <p>Представь качели-доску на детской площадке. Ты садишься на один край, друг — на другой. Если вы весите одинаково, доска стоит ровно. Если кто-то тяжелее, его край опускается.</p>
+  <p><b class="term">Весы <i>balanza / balança</i></b> с двумя чашами работают так же. <b class="term">Чаша <i>platillo / plat</i></b> — это тарелка, на которую кладут груз. У весов их две: левая и правая.</p>
+  <p>Все шесть весов на листе стоят ровно. Чтобы это было видно сразу, на каждых весах нарисован знак «=».</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 136" role="img" aria-label="Весы стоят ровно: на левой чаше три шара и на правой три шара"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 40V66H270V40" stroke-width="3"/><path d="M12 40H168M192 40H348" stroke-width="4"/><path d="M180 84V92M150 92H210" stroke-width="4"/></g><rect x="146" y="52" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 63H192M168 73H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="65" cy="26" r="11"/><circle cx="90" cy="26" r="11"/><circle cx="115" cy="26" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="26" r="11"/><circle cx="270" cy="26" r="11"/><circle cx="295" cy="26" r="11"/></g><g font-size="20" font-weight="400" text-anchor="middle" fill="var(--muted)"><text x="90" y="120">левая чаша</text><text x="270" y="120">правая чаша</text></g></svg>
+    <figcaption>Слева 3 шара, справа 3 шара. Весы стоят ровно: 3 = 3.</figcaption>
+  </figure>
+  <p>Запись со знаком «=» — это <b class="term">равенство <i>igualdad / igualtat</i></b>. 3 = 3 — это равенство. Оно говорит: слева столько же, сколько справа.</p>
+  <div class="note idea"><b>Главное</b>Весы стоят ровно. Значит, на левой чаше столько же, сколько на правой. Весы — это нарисованный знак «=».</div>
+
+  <h3 id="blok-2">2. Коробка — это число, которое мы пока не знаем</h3>
+  <p>На весах с листа лежат не только шары. Там есть <b class="term">коробка <i>caja / caixa</i></b> с крестиком. Коробка закрыта. Внутри лежат шары, но сколько их — не видно.</p>
+  <p>Задание 13 просит <b class="term">выяснить логически <i>averiguar de manera lógica / esbrinar de manera lògica</i></b> её <b class="term">содержимое <i>contenido / contingut</i></b>. То есть не подглядеть, а додуматься.</p>
+  <p>Число, которое мы пока не знаем, — это <b class="term">неизвестное <i>incógnita / incògnita</i></b>. Его обозначают буквой. Чаще всего это буква <var>x</var>. Посмотри: крестик на коробке сам похож на букву <var>x</var>. Так мы коробку и назовём.</p>
+  <p>Ты уже встречал такую коробку на странице <a href="lenguaje-algebraico.html">«Язык алгебры»</a>. Там буква тоже была числом в закрытой коробке.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 118" role="img" aria-label="Весы 1: слева коробка и два светлых шара, справа три светлых шара"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 50V76H270V50" stroke-width="3"/><path d="M12 50H168M192 50H348" stroke-width="4"/><path d="M180 94V102M150 102H210" stroke-width="4"/></g><rect x="146" y="62" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 73H192M168 83H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="46" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="62" y="37">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="97.5" cy="36" r="11"/><circle cx="122.5" cy="36" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="36" r="11"/><circle cx="270" cy="36" r="11"/><circle cx="295" cy="36" r="11"/></g></svg>
+    <figcaption>Весы 1 с листа. Слева коробка и 2 шара. Справа 3 шара. Сколько шаров в коробке?</figcaption>
+  </figure>
+  <p>Попробуй угадать. Слева коробка и ещё 2 шара. Справа 3 шара. Весы ровно. Значит, в коробке 1 шар: 1 и 2 — это как раз 3.</p>
+  <p>Угадал — отлично. Но дальше весы будут труднее. На весах 4 лежат четыре коробки и десять шаров. Там угадать уже тяжело. Нужен способ, который работает всегда. Он будет в <a href="#blok-4">блоке 4</a>.</p>
+  <div class="note idea"><b>Важно</b>На одних весах во всех коробках лежит одно и то же. Если коробок три, в каждой из них поровну. На других весах в коробках может лежать другое число.</div>
+
+  <h3 id="blok-3">3. Светлый шар — это +1, тёмный шар — это −1</h3>
+  <p>На листе шары двух видов. <b class="term">Шар <i>esfera / esfera</i></b> — по-испански и по-валенсийски это одно и то же слово.</p>
+  <ul>
+    <li><b class="term">Светлый шар <i>esfera transparente / esfera transparent</i></b>. На листе он белый, там его называют «прозрачным».</li>
+    <li><b class="term">Тёмный шар <i>esfera oscura / esfera fosca</i></b>.</li>
+  </ul>
+  <p>На наших рисунках светлый шар — белый кружок. Тёмный шар — тёмный закрашенный кружок.</p>
+  <p>Светлый шар — обычный грузик. Он давит на чашу вниз. Один светлый шар считаем как +1.</p>
+  <p>Тёмный шар — шар наоборот. Представь воздушный шарик с гелием, который привязали к чаше. Он не давит на чашу, а тянет её вверх. Один тёмный шар тянет вверх ровно так же сильно, как один светлый давит вниз. Один тёмный шар считаем как −1.</p>
+  <p>Число с плюсом называют <b class="term">положительным <i>positivo / positiu</i></b>. Число с минусом — <b class="term">отрицательным <i>negativo / negatiu</i></b>. На листе об этом сказано в задании 14: <span lang="es">«las esferas transparentes son positivas y las oscuras son negativas»</span>. То есть светлые шары положительные, а тёмные — отрицательные.</p>
+  <p>Что будет, если на одной чаше лежат рядом светлый и тёмный шар? Один давит вниз. Другой так же сильно тянет вверх. Вместе они ничего не меняют: +1 и −1 дают 0. Такую пару можно убрать с чаши. Весы этого не заметят.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 170" role="img" aria-label="Светлый шар — плюс один, тёмный шар — минус один, пара светлый и тёмный — ноль"><g font-size="20" text-anchor="middle" fill="currentColor"><text x="62" y="26">светлый</text><text x="180" y="26">тёмный</text><text x="298" y="26">пара</text></g><circle cx="62" cy="62" r="16" fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2.5"/><path d="M62 84V104" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M55 100L62 112L69 100Z" fill="currentColor"/><circle cx="180" cy="92" r="16" fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2.5"/><path d="M180 70V50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M173 54L180 42L187 54Z" fill="currentColor"/><circle cx="281" cy="77" r="14" fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2.5"/><circle cx="315" cy="77" r="14" fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2.5"/><rect x="258" y="56" width="80" height="42" rx="21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/><g font-size="26" font-weight="700" text-anchor="middle"><text x="62" y="152" fill="currentColor">+1</text><text x="180" y="152" fill="currentColor">−1</text><text x="298" y="152" fill="var(--accent)">0</text></g></svg>
+    <figcaption>Светлый давит вниз: +1. Тёмный тянет вверх: −1. Вместе они дают 0.</figcaption>
+  </figure>
+  <div class="note life"><b>Как деньги и долг</b>Светлый шар — это 1&nbsp;€ у тебя в кармане. Тёмный шар — это долг 1&nbsp;€. У тебя есть 1&nbsp;€ и ты должен 1&nbsp;€. Отдал долг — осталось 0. Пять светлых и два тёмных — это 5&nbsp;€ и долг 2&nbsp;€. После расчёта останется 3&nbsp;€.</div>
+  <div class="note watch"><b>Тёмный не значит тяжёлый</b>Тёмный шар не добавляет вес. Он отнимает. Чаша с коробкой и двумя тёмными шарами легче, чем чаша с одной коробкой.</div>
+  <p>Почему +1 и −1 вместе дают 0, есть в уроке <a href="../temas/enteros.html#leccion-2">«Целые числа · урок 2 — Сложение целых»</a>.</p>
+  <p><b>В коробке тоже могут лежать тёмные шары.</b> Посмотри на рисунок.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 142" role="img" aria-label="Слева коробка и два светлых шара, правая чаша пустая, весы стоят ровно"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 50V76H270V50" stroke-width="3"/><path d="M12 50H168M192 50H348" stroke-width="4"/><path d="M180 94V102M150 102H210" stroke-width="4"/></g><rect x="146" y="62" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 73H192M168 83H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="46" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="62" y="37">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="97.5" cy="36" r="11"/><circle cx="122.5" cy="36" r="11"/></g><g font-size="20" font-weight="400" text-anchor="middle" fill="currentColor"><text x="270" y="130">пусто = 0</text></g></svg>
+    <figcaption>Справа пусто, а весы ровно. Значит, в коробке 2 тёмных шара: они гасят 2 светлых.</figcaption>
+  </figure>
+  <p>Слева коробка и 2 светлых шара. Справа пусто. Пустая чаша — это ноль. А весы стоят ровно! Значит, слева тоже должен получиться ноль. Кто-то гасит два светлых шара. Это могут сделать только два тёмных. Они и лежат в коробке.</p>
+  <p>Записывают так: <var>x</var> = −2. Читаем: «в коробке 2 тёмных шара». Это не ошибка. Такой ответ будет на весах 5 и 6.</p>
+
+  <h3 id="blok-4">4. Три честных хода</h3>
+  <p>Чтобы узнать, что в коробке, нужно оставить её на чаше одну. Всё, что лежит рядом с ней, надо убрать. Но убирать надо так, чтобы весы остались ровными. Для этого есть три честных хода.</p>
+  <p><b>Ход 1. Снять одинаковое с обеих чаш.</b></p>
+  <p>Почему так можно? У тебя 5&nbsp;€ и у друга 5&nbsp;€. Вы купили по мороженому за 3&nbsp;€. У каждого осталось по 2&nbsp;€. Было поровну — и осталось поровну. С весами то же самое.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 284" role="img" aria-label="Слева коробка и три светлых шара, справа пять светлых. Сняли по три светлых с каждой чаши: слева коробка, справа два шара"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 62V88H270V62" stroke-width="3"/><path d="M12 62H168M192 62H348" stroke-width="4"/><path d="M180 106V114M150 114H210" stroke-width="4"/></g><rect x="146" y="74" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 85H192M168 95H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="33.5" y="27" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="49.5" y="49">x</text></g><g fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3"><circle cx="85" cy="48" r="11"/><circle cx="110" cy="48" r="11"/><circle cx="135" cy="48" r="11"/></g><path d="M79 42L91 54M91 42L79 54M104 42L116 54M116 42L104 54M129 42L141 54M141 42L129 54" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="48" r="11"/><circle cx="270" cy="48" r="11"/></g><g fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3"><circle cx="295" cy="48" r="11"/><circle cx="257.5" cy="26" r="11"/><circle cx="282.5" cy="26" r="11"/></g><path d="M289 42L301 54M301 42L289 54M251.5 20L263.5 32M263.5 20L251.5 32M276.5 20L288.5 32M288.5 20L276.5 32" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M34 128V156M326 128V156" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M27 152L34 164L41 152ZM319 152L326 164L333 152Z" fill="var(--muted)"/><text x="180" y="153" font-size="20" text-anchor="middle" fill="currentColor">сняли по 3 светлых</text><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 216V242H270V216" stroke-width="3"/><path d="M12 216H168M192 216H348" stroke-width="4"/><path d="M180 260V268M150 268H210" stroke-width="4"/></g><rect x="146" y="228" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 239H192M168 249H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="74" y="181" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="90" y="203">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="257.5" cy="202" r="11"/><circle cx="282.5" cy="202" r="11"/></g></svg>
+    <figcaption>Ход 1. Сняли по 3 шара с каждой чаши. Весы остались ровными. В коробке 2 шара.</figcaption>
+  </figure>
+  <p><b>Ход 2. Положить одинаковое на обе чаши.</b></p>
+  <p>Почему так можно? У тебя и у друга денег поровну. Каждому подарили по 1&nbsp;€. Снова поровну.</p>
+  <p><b>Ход 3. Убрать пару «светлый + тёмный» на одной чаше.</b></p>
+  <p>Почему так можно? Такая пара — это ноль. Убрать ноль — значит ничего не изменить.</p>
+  <p>Зачем нужен ход 2? Он помогает, когда рядом с коробкой лежит тёмный шар. Снять тёмные шары с обеих чаш нельзя: на другой чаше тёмных нет. Тогда делаем хитро. Кладём на обе чаши по светлому шару. Рядом с тёмным появляется светлый. Получается пара. А пару можно убрать ходом 3.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 426" role="img" aria-label="Слева коробка и два тёмных шара, справа один светлый. Положили по два светлых на каждую чашу. Слева две пары исчезли: осталась коробка, справа три светлых"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 50V76H270V50" stroke-width="3"/><path d="M12 50H168M192 50H348" stroke-width="4"/><path d="M180 94V102M150 102H210" stroke-width="4"/></g><rect x="146" y="62" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 73H192M168 83H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="46" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="62" y="37">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="97.5" cy="36" r="11"/><circle cx="122.5" cy="36" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="270" cy="36" r="11"/></g><path d="M34 116V144M326 116V144" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M27 140L34 152L41 140ZM319 140L326 152L333 140Z" fill="var(--muted)"/><text x="180" y="141" font-size="20" text-anchor="middle" fill="currentColor">положили по 2 светлых</text><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 204V230H270V204" stroke-width="3"/><path d="M12 204H168M192 204H348" stroke-width="4"/><path d="M180 248V256M150 256H210" stroke-width="4"/></g><rect x="146" y="216" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 227H192M168 237H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="15" y="169" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="31" y="191">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="67" cy="190" r="11"/><circle cx="126" cy="190" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="var(--accent)" stroke-width="3"><circle cx="92" cy="190" r="11"/><circle cx="151" cy="190" r="11"/></g><g fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"><rect x="53" y="176" width="53" height="28" rx="14"/><rect x="112" y="176" width="53" height="28" rx="14"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="190" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="var(--accent)" stroke-width="3"><circle cx="270" cy="190" r="11"/><circle cx="295" cy="190" r="11"/></g><path d="M34 270V298M326 270V298" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M27 294L34 306L41 294ZM319 294L326 306L333 294Z" fill="var(--muted)"/><text x="180" y="295" font-size="20" text-anchor="middle" fill="currentColor">пары исчезли</text><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 358V384H270V358" stroke-width="3"/><path d="M12 358H168M192 358H348" stroke-width="4"/><path d="M180 402V410M150 410H210" stroke-width="4"/></g><rect x="146" y="370" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 381H192M168 391H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="74" y="323" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="90" y="345">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="344" r="11"/><circle cx="270" cy="344" r="11"/><circle cx="295" cy="344" r="11"/></g></svg>
+    <figcaption>Ходы 2 и 3. Положили по 2 светлых на каждую чашу. Слева две пары исчезли. В коробке 3 шара.</figcaption>
+  </figure>
+  <div class="note watch"><b>Только с одной чаши — нельзя</b>Ходы 1 и 2 всегда делают с двумя чашами сразу. Снял шар только слева — левая чаша стала легче, весы перекосило. Ход 3 другой: пара исчезает внутри одной чаши, потому что пара ничего не весит.</div>
+
+  <h3 id="blok-5">5. Когда коробок несколько</h3>
+  <p>На весах 3, 4, 5 и 6 коробок много. Они лежат на обеих чашах. Здесь помогают две мысли.</p>
+  <p><b>Мысль первая: коробки тоже можно снимать.</b> Все коробки на одних весах одинаковые. Значит, снять по одной коробке с каждой чаши — это честный ход 1. Сняли одинаковое — весы остались ровными.</p>
+  <p>Сначала снимаем коробки, пока они не останутся только на одной чаше. Потом разбираемся с шарами.</p>
+  <p><b>Мысль вторая: в конце делим поровну.</b> Бывает, что в конце остаются две коробки, а не одна. Например: 2 коробки слева и 6 светлых шаров справа. В коробках поровну. Делим шары на две равные кучки: 6&nbsp;:&nbsp;2 = 3. В каждой коробке 3 шара.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 142" role="img" aria-label="Слева две коробки, справа шесть светлых шаров, разделённых на две кучки по три"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 50V76H270V50" stroke-width="3"/><path d="M12 50H168M192 50H348" stroke-width="4"/><path d="M180 94V102M150 102H210" stroke-width="4"/></g><rect x="146" y="62" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 73H192M168 83H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="56" y="15" width="32" height="32" rx="4"/><rect x="92" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="72" y="37">x</text><text x="108" y="37">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="205" cy="36" r="11"/><circle cx="229" cy="36" r="11"/><circle cx="253" cy="36" r="11"/><circle cx="287" cy="36" r="11"/><circle cx="311" cy="36" r="11"/><circle cx="335" cy="36" r="11"/></g><g fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"><rect x="191" y="22" width="76" height="28" rx="14"/><rect x="273" y="22" width="76" height="28" rx="14"/></g><g font-size="20" font-weight="400" text-anchor="middle" fill="currentColor"><text x="90" y="130">2 коробки</text><text x="270" y="130">3 и 3</text></g></svg>
+    <figcaption>Две одинаковые коробки весят как 6 шаров. Делим поровну: в каждой 3.</figcaption>
+  </figure>
+  <div class="note idea"><b>Порядок работы</b>
+    <ol>
+      <li>Снимаем коробки, пока они не останутся на одной чаше.</li>
+      <li>Убираем шары рядом с коробками: ходами 1, 2 и 3.</li>
+      <li>Если коробок осталось несколько — делим поровну.</li>
+      <li>Проверяем ответ.</li>
+    </ol>
+  </div>
+
+  <h3 id="blok-6">6. От весов к записи: уравнение</h3>
+  <p>Рисовать весы каждый раз долго. Задание 14 показывает, как записать их одной строчкой. Нужно только заменить каждую вещь значком.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>На весах</th><th>В записи</th></tr></thead>
+      <tbody>
+        <tr><td>коробка</td><td><var>x</var></td></tr>
+        <tr><td>две коробки</td><td>2<var>x</var> (это <var>x</var> + <var>x</var>)</td></tr>
+        <tr><td>светлый шар</td><td>+ 1</td></tr>
+        <tr><td>тёмный шар</td><td>− 1</td></tr>
+        <tr><td>весы стоят ровно</td><td>=</td></tr>
+        <tr><td>пустая чаша</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Запись 2<var>x</var> значит «2 умножить на <var>x</var>». Точку между числом и буквой не пишут. Об этом было на странице <a href="lenguaje-algebraico.html">«Язык алгебры»</a>.</p>
+  <p>Теперь весы с листа, из задания 14. Слева лежат 1 тёмный шар и коробка. Справа — 3 светлых шара.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 192" role="img" aria-label="Весы из задания 14: слева коробка и один тёмный шар, справа три светлых шара. Запись: икс минус один равно три"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 50V76H270V50" stroke-width="3"/><path d="M12 50H168M192 50H348" stroke-width="4"/><path d="M180 94V102M150 102H210" stroke-width="4"/></g><rect x="146" y="62" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 73H192M168 83H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="89.5" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="105.5" y="37">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="70" cy="36" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="36" r="11"/><circle cx="270" cy="36" r="11"/><circle cx="295" cy="36" r="11"/></g><g font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)"><text x="90" y="132"><tspan font-style="italic">x</tspan> − 1</text><text x="270" y="132">3</text></g><text x="180" y="178" font-size="30" font-weight="700" text-anchor="middle" fill="currentColor"><tspan font-style="italic">x</tspan> − 1 = 3</text></svg>
+    <figcaption>Левая чаша — это <var>x</var> − 1. Правая чаша — это 3. Весы ровно — ставим «=».</figcaption>
+  </figure>
+  <p>Записываем по частям:</p>
+  <ul>
+    <li>левая чаша: коробка и тёмный шар — это <var>x</var> − 1;</li>
+    <li>весы ровно — ставим «=»;</li>
+    <li>правая чаша: три светлых шара — это 3.</li>
+  </ul>
+  <div class="formula"><var>x</var> − 1 = 3</div>
+  <p>Такая запись — это <b class="term">уравнение <i>ecuación / equació</i></b>. Уравнение — это равенство, в котором есть неизвестное число. Найти это число — значит решить уравнение. Само найденное число называют <b class="term">решением <i>solución / solució</i></b>.</p>
+  <p>На листе написана большая буква <var>X</var>. В тетради обычно пишут маленькую <var>x</var>. Это одна и та же буква.</p>
+  <div class="note watch"><b>Сначала коробки, потом шары</b>На рисунке тёмный шар может лежать перед коробкой. Запись −1&nbsp;+&nbsp;<var>x</var> = 3 тоже верная. Но обычно сначала пишут коробки, потом шары: <var>x</var> − 1 = 3. Порядок предметов на чаше ничего не меняет.</div>
+  <p><b>Ходы в записи.</b> Каждый ход с весами можно записать числами:</p>
+  <ul>
+    <li>сняли по 2 светлых с каждой чаши — отняли 2 слева и справа от «=»;</li>
+    <li>положили по 2 светлых на каждую чашу — прибавили 2 слева и справа;</li>
+    <li>пара исчезла — это − 1&nbsp;+&nbsp;1 = 0.</li>
+  </ul>
+  <p>То, что стоит слева от «=», и то, что справа, — это <b class="term">части уравнения <i>miembros de la ecuación / membres de l'equació</i></b>. Левая чаша — первая часть (<span lang="es">primer miembro</span>), правая — вторая (<span lang="es">segundo miembro</span>).</p>
+  <p><b>Проверка.</b> Нашёл ответ — проверь его. Поставь число на место <var>x</var> и посчитай каждую чашу отдельно. Это называется «подставить». Если слева и справа получилось одно и то же число, ответ верный. Это и есть <b class="term">проверка <i>comprobación / comprovació</i></b>.</p>
+  <p>Подробнее про уравнения — в уроке <a href="../temas/ecuaciones.html#leccion-1">«Уравнения · урок 1 — Уравнение — это весы»</a>.</p>
+</section>
+
+<section id="zadaniya">
+  <h2 data-toc="Задания">Решаем такие задания</h2>
+  <p>Возьми лист и иди по весам по порядку. Сначала попробуй сам, потом открывай шаги по одному. Под каждыми весами на рисунке подписано, как чаша выглядит в записи.</p>
+
+  <h3 id="zadanie-1">Задание 1. Весы 1: шары только светлые</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 360 146" role="img" aria-label="Весы 1: слева коробка и два светлых шара, справа три светлых шара"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 50V76H270V50" stroke-width="3"/><path d="M12 50H168M192 50H348" stroke-width="4"/><path d="M180 94V102M150 102H210" stroke-width="4"/></g><rect x="146" y="62" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 73H192M168 83H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="46" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="62" y="37">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="97.5" cy="36" r="11"/><circle cx="122.5" cy="36" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="36" r="11"/><circle cx="270" cy="36" r="11"/><circle cx="295" cy="36" r="11"/></g><g font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)"><text x="90" y="132"><tspan font-style="italic">x</tspan> + 2</text><text x="270" y="132">3</text></g></svg>
+    <figcaption>Весы 1: <var>x</var> + 2 = 3.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>BALANZA&nbsp;1. Слева коробка и 2 светлых шара. Справа 3 светлых шара. Что лежит в коробке?</p></div>
+    <div class="step"><span class="tag">Что мешает</span><p>Рядом с коробкой лежат 2 светлых шара. Мы хотим оставить коробку одну.</p></div>
+    <div class="step"><span class="tag">Ход 1</span><p>Снимаем по 2 светлых шара с каждой чаши. Слева осталась только коробка. Справа было 3 шара, осталось 3&nbsp;−&nbsp;2 = 1.</p><p>В записи: <var>x</var> + 2 = 3. Отнимаем 2 слева и справа: <var>x</var> = 3&nbsp;−&nbsp;2.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><var>x</var> = 1. В коробке 1 светлый шар.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Ставим 1 на место <var>x</var>. Слева 1&nbsp;+&nbsp;2 = 3. Справа 3. Одинаково — ответ верный.</p></div>
+  </div>
+
+  <h3 id="zadanie-2">Задание 2. Весы 2: первый раз тёмные шары</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 360 324" role="img" aria-label="Весы 2: слева коробка и два тёмных шара, справа четыре светлых. Положили по два светлых на каждую чашу: слева две пары, справа шесть светлых"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 62V88H270V62" stroke-width="3"/><path d="M12 62H168M192 62H348" stroke-width="4"/><path d="M180 106V114M150 114H210" stroke-width="4"/></g><rect x="146" y="74" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 85H192M168 95H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="46" y="27" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="62" y="49">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="97.5" cy="48" r="11"/><circle cx="122.5" cy="48" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="245" cy="48" r="11"/><circle cx="270" cy="48" r="11"/><circle cx="295" cy="48" r="11"/><circle cx="257.5" cy="26" r="11"/></g><g font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)"><text x="90" y="144"><tspan font-style="italic">x</tspan> − 2</text><text x="270" y="144">4</text></g><path d="M34 156V184M326 156V184" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M27 180L34 192L41 180ZM319 180L326 192L333 180Z" fill="var(--muted)"/><text x="180" y="181" font-size="20" text-anchor="middle" fill="currentColor">положили по 2 светлых</text><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 256V282H270V256" stroke-width="3"/><path d="M12 256H168M192 256H348" stroke-width="4"/><path d="M180 300V308M150 308H210" stroke-width="4"/></g><rect x="146" y="268" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 279H192M168 289H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="15" y="221" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="31" y="243">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="67" cy="242" r="11"/><circle cx="126" cy="242" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="var(--accent)" stroke-width="3"><circle cx="92" cy="242" r="11"/><circle cx="151" cy="242" r="11"/></g><g fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"><rect x="53" y="228" width="53" height="28" rx="14"/><rect x="112" y="228" width="53" height="28" rx="14"/></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="232.5" cy="242" r="11"/><circle cx="257.5" cy="242" r="11"/><circle cx="282.5" cy="242" r="11"/><circle cx="245" cy="220" r="11"/></g><g fill="var(--ball-light, #fffdf8)" stroke="var(--accent)" stroke-width="3"><circle cx="307.5" cy="242" r="11"/><circle cx="295" cy="220" r="11"/></g></svg>
+    <figcaption>Весы 2: <var>x</var> − 2 = 4. Кладём по 2 светлых на каждую чашу. Слева пары исчезают, справа становится 6.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>BALANZA&nbsp;2. Слева коробка и 2 тёмных шара. Справа 4 светлых шара. Что лежит в коробке?</p></div>
+    <div class="step"><span class="tag">Что мешает</span><p>Рядом с коробкой лежат 2 тёмных шара. Снять их с обеих чаш нельзя: справа тёмных нет.</p></div>
+    <div class="step"><span class="tag">Ход 2</span><p>Кладём на каждую чашу по 2 светлых шара. Слева теперь коробка, 2 тёмных и 2 светлых. Справа 4&nbsp;+&nbsp;2 = 6 светлых.</p></div>
+    <div class="step"><span class="tag">Ход 3</span><p>Слева 2 тёмных и 2 светлых — это две пары. Пары исчезают. Слева осталась только коробка.</p><p>В записи: <var>x</var> − 2 = 4. Прибавляем 2 слева и справа: <var>x</var> = 4&nbsp;+&nbsp;2.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><var>x</var> = 6. В коробке 6 светлых шаров.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Ставим 6 на место <var>x</var>. Слева 6&nbsp;−&nbsp;2 = 4. Справа 4. Одинаково — ответ верный.</p></div>
+  </div>
+  <p>Посмотри на ответ ещё раз. В коробке 6, а не 2. Тёмные шары тянут чашу вверх. Чтобы весы стояли ровно, в коробке должно быть больше, чем справа.</p>
+
+  <h3 id="zadanie-3">Задание 3. Весы 3: коробки на обеих чашах</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 360 158" role="img" aria-label="Весы 3: слева коробка и пять светлых шаров, справа две коробки и три светлых шара"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 62V88H270V62" stroke-width="3"/><path d="M12 62H168M192 62H348" stroke-width="4"/><path d="M180 106V114M150 114H210" stroke-width="4"/></g><rect x="146" y="74" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 85H192M168 95H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="33.5" y="27" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="49.5" y="49">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="85" cy="48" r="11"/><circle cx="110" cy="48" r="11"/><circle cx="135" cy="48" r="11"/><circle cx="97.5" cy="26" r="11"/><circle cx="122.5" cy="26" r="11"/></g><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="208" y="27" width="32" height="32" rx="4"/><rect x="244" y="27" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="224" y="49">x</text><text x="260" y="49">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="295.5" cy="48" r="11"/><circle cx="320.5" cy="48" r="11"/><circle cx="308" cy="26" r="11"/></g><g font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)"><text x="90" y="144"><tspan font-style="italic">x</tspan> + 5</text><text x="270" y="144">2<tspan font-style="italic">x</tspan> + 3</text></g></svg>
+    <figcaption>Весы 3: <var>x</var> + 5 = 2<var>x</var> + 3.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>BALANZA&nbsp;3. Слева коробка и 5 светлых шаров. Справа 2 коробки и 3 светлых шара. Что лежит в каждой коробке?</p></div>
+    <div class="step"><span class="tag">Сначала коробки</span><p>Коробки есть на обеих чашах. Снимаем по одной коробке с каждой чаши. Это честно: коробки одинаковые. Слева остались 5 светлых. Справа — 1 коробка и 3 светлых.</p><p>В записи: было <var>x</var> + 5 = 2<var>x</var> + 3, стало 5 = <var>x</var> + 3.</p></div>
+    <div class="step"><span class="tag">Потом шары</span><p>Снимаем по 3 светлых с каждой чаши. Слева 5&nbsp;−&nbsp;3 = 2 шара. Справа осталась только коробка.</p><p>В записи: 2 = <var>x</var>.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><var>x</var> = 2. В каждой коробке 2 светлых шара. Коробка осталась справа — так тоже можно. 2 = <var>x</var> и <var>x</var> = 2 значат одно и то же.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Ставим 2 на место <var>x</var>. Слева 2&nbsp;+&nbsp;5 = 7. Справа 2&nbsp;·&nbsp;2&nbsp;+&nbsp;3 = 7. Одинаково — ответ верный.</p></div>
+  </div>
+
+  <h3 id="zadanie-4">Задание 4. Весы 4: в конце остаются две коробки</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 360 192" role="img" aria-label="Весы 4: слева три коробки и семь тёмных шаров, справа коробка и три светлых шара"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 96V122H270V96" stroke-width="3"/><path d="M12 96H168M192 96H348" stroke-width="4"/><path d="M180 140V148M150 148H210" stroke-width="4"/></g><rect x="146" y="108" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 119H192M168 129H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="38" y="61" width="32" height="32" rx="4"/><rect x="74" y="61" width="32" height="32" rx="4"/><rect x="110" y="61" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="54" y="83">x</text><text x="90" y="83">x</text><text x="126" y="83">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="40" cy="48" r="11"/><circle cx="65" cy="48" r="11"/><circle cx="90" cy="48" r="11"/><circle cx="115" cy="48" r="11"/><circle cx="140" cy="48" r="11"/><circle cx="77.5" cy="26" r="11"/><circle cx="102.5" cy="26" r="11"/></g><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="226" y="61" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="242" y="83">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="277.5" cy="82" r="11"/><circle cx="302.5" cy="82" r="11"/><circle cx="290" cy="60" r="11"/></g><g font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)"><text x="90" y="178">3<tspan font-style="italic">x</tspan> − 7</text><text x="270" y="178"><tspan font-style="italic">x</tspan> + 3</text></g></svg>
+    <figcaption>Весы 4: 3<var>x</var> − 7 = <var>x</var> + 3.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>BALANZA&nbsp;4. Слева 3 коробки и 7 тёмных шаров. Справа 1 коробка и 3 светлых шара. Что лежит в каждой коробке?</p></div>
+    <div class="step"><span class="tag">Сначала коробки</span><p>Снимаем по одной коробке с каждой чаши. Слева остались 2 коробки и 7 тёмных. Справа — 3 светлых.</p><p>В записи: было 3<var>x</var> − 7 = <var>x</var> + 3, стало 2<var>x</var> − 7 = 3.</p></div>
+    <div class="step"><span class="tag">Убираем тёмные</span><p>Кладём на каждую чашу по 7 светлых шаров. Слева 7 тёмных и 7 светлых — это семь пар, они исчезают. Слева остались 2 коробки. Справа 3&nbsp;+&nbsp;7 = 10 светлых.</p><p>В записи: 2<var>x</var> = 10.</p></div>
+    <div class="step"><span class="tag">Делим поровну</span><p>Две одинаковые коробки весят как 10 шаров. Значит, одна коробка — это 10&nbsp;:&nbsp;2 = 5.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><var>x</var> = 5. В каждой коробке 5 светлых шаров.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Ставим 5 на место <var>x</var>. Слева 3&nbsp;·&nbsp;5&nbsp;−&nbsp;7 = 15&nbsp;−&nbsp;7 = 8. Справа 5&nbsp;+&nbsp;3 = 8. Одинаково — ответ верный.</p></div>
+  </div>
+
+  <h3 id="zadanie-5">Задание 5. Весы 5: в коробках тёмные шары</h3>
+  <p>На листе тёмные шары напечатаны на тёмном фоне, их трудно сосчитать. Мы насчитали на весах 5 справа 4 тёмных шара. Сверь это число со своим листом. Если у тебя шаров другое число, ходы останутся теми же, но ответ может не поделиться поровну. Тогда пересчитай шары ещё раз и скажи взрослым — мы поправим страницу.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 180" role="img" aria-label="Весы 5: слева четыре коробки и пять светлых шаров, справа коробка и четыре тёмных шара"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 84V110H270V84" stroke-width="3"/><path d="M12 84H168M192 84H348" stroke-width="4"/><path d="M180 128V136M150 136H210" stroke-width="4"/></g><rect x="146" y="96" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 107H192M168 117H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="15.5" y="49" width="32" height="32" rx="4"/><rect x="51.5" y="49" width="32" height="32" rx="4"/><rect x="15.5" y="15" width="32" height="32" rx="4"/><rect x="51.5" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="31.5" y="71">x</text><text x="67.5" y="71">x</text><text x="31.5" y="37">x</text><text x="67.5" y="37">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="103" cy="70" r="11"/><circle cx="128" cy="70" r="11"/><circle cx="153" cy="70" r="11"/><circle cx="115.5" cy="48" r="11"/><circle cx="140.5" cy="48" r="11"/></g><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="213.5" y="49" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="229.5" y="71">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="265" cy="70" r="11"/><circle cx="290" cy="70" r="11"/><circle cx="315" cy="70" r="11"/><circle cx="277.5" cy="48" r="11"/></g><g font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)"><text x="90" y="166">4<tspan font-style="italic">x</tspan> + 5</text><text x="270" y="166"><tspan font-style="italic">x</tspan> − 4</text></g></svg>
+    <figcaption>Весы 5: 4<var>x</var> + 5 = <var>x</var> − 4.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>BALANZA&nbsp;5. Слева 4 коробки и 5 светлых шаров. Справа 1 коробка и 4 тёмных шара. Что лежит в каждой коробке?</p></div>
+    <div class="step"><span class="tag">Сначала коробки</span><p>Снимаем по одной коробке с каждой чаши. Слева остались 3 коробки и 5 светлых. Справа — только 4 тёмных.</p><p>В записи: было 4<var>x</var> + 5 = <var>x</var> − 4, стало 3<var>x</var> + 5 = −4.</p></div>
+    <div class="step"><span class="tag">Убираем светлые</span><p>Рядом с коробками лежат 5 светлых шаров. Снять их с обеих чаш нельзя: справа светлых нет. Поэтому кладём на каждую чашу по 5 тёмных. Слева 5 светлых и 5 тёмных — это пять пар, они исчезают. Слева остались 3 коробки. Справа 4&nbsp;+&nbsp;5 = 9 тёмных.</p><p>В записи: 3<var>x</var> = −9.</p></div>
+    <div class="step"><span class="tag">Делим поровну</span><p>Три одинаковые коробки — это 9 тёмных шаров. Делим: 9&nbsp;:&nbsp;3 = 3. В каждой коробке 3 тёмных шара.</p><p>В записи: 3<var>x</var> = −9, значит, <var>x</var> = −9&nbsp;:&nbsp;3 = −3. Минус остаётся: шары в коробке тёмные.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><var>x</var> = −3. Минус значит, что шары в коробке тёмные. Отрицательный ответ — это нормально.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Ставим −3 на место <var>x</var>. Слева 4 · (−3) + 5 = −12&nbsp;+&nbsp;5 = −7. Справа −3&nbsp;−&nbsp;4 = −7. Одинаково — ответ верный.</p></div>
+  </div>
+  <p>Ту же проверку можно сделать на шарах. Слева 4 коробки по 3 тёмных — это 12 тёмных. Ещё там 5 светлых. Пять пар исчезают, остаётся 7 тёмных. Справа 4 тёмных и ещё 3 тёмных в коробке — тоже 7 тёмных.</p>
+  <p>Весы 6 решаются точно так же. Попробуй сам. Решение — в блоке <a href="#vesy-6">«Ответы ко всем пунктам листа»</a> ниже.</p>
+
+  <h3 id="zadanie-6">Задание 6. Образец из задания 14: читаем запись <var>X</var> − 1 = 3</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>Задание 14 с листа. Слева 1 тёмный шар и коробка. Справа 3 светлых шара. Рядом написано: <var>X</var> − 1 = 3. Прочитай эту запись и реши уравнение без рисунка.</p></div>
+    <div class="step"><span class="tag">Читаем запись</span><p><var>X</var> — это коробка. «− 1» — один тёмный шар. «=» — весы стоят ровно. 3 — три светлых шара.</p></div>
+    <div class="step"><span class="tag">Что мешает</span><p>Рядом с <var>x</var> стоит «− 1». Это тёмный шар. Чтобы он исчез, нужен светлый: + 1.</p></div>
+    <div class="step"><span class="tag">Прибавляем 1 слева и справа</span><p><var>x</var> − 1&nbsp;+&nbsp;1 = 3&nbsp;+&nbsp;1. Это тот же ход 2: положили по светлому шару на каждую чашу.</p></div>
+    <div class="step"><span class="tag">Считаем</span><p>Слева − 1&nbsp;+&nbsp;1 = 0, остаётся <var>x</var>. Справа 3&nbsp;+&nbsp;1 = 4.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><var>x</var> = 4. В коробке 4 светлых шара.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Ставим 4 на место <var>x</var>. Слева 4&nbsp;−&nbsp;1 = 3. Справа 3. Одинаково — ответ верный.</p></div>
+  </div>
+  <p>Ниже на этой странице листа пусто. Скорее всего, на следующей странице просят так же записать весы 1–6. Все шесть записей уже есть в блоке с ответами.</p>
+
+  <details class="more">
+    <summary>Ответы ко всем пунктам листа</summary>
+    <p>Сначала реши сам, потом сверяйся. Запись уравнением — как в задании 14.</p>
+
+    <h3>Весы 1</h3>
+    <ul>
+      <li><b>Лежит:</b> слева коробка и 2 светлых; справа 3 светлых.</li>
+      <li><b>Уравнение:</b> <var>x</var> + 2 = 3.</li>
+      <li><b>Ходы:</b> снять по 2 светлых с каждой чаши.</li>
+      <li><b>Ответ:</b> <var>x</var> = 1. В коробке 1 светлый шар.</li>
+      <li><b>Проверка:</b> 1&nbsp;+&nbsp;2 = 3.</li>
+    </ul>
+
+    <h3>Весы 2</h3>
+    <ul>
+      <li><b>Лежит:</b> слева коробка и 2 тёмных; справа 4 светлых.</li>
+      <li><b>Уравнение:</b> <var>x</var> − 2 = 4.</li>
+      <li><b>Ходы:</b> положить по 2 светлых на каждую чашу; слева две пары исчезают.</li>
+      <li><b>Ответ:</b> <var>x</var> = 6. В коробке 6 светлых шаров.</li>
+      <li><b>Проверка:</b> 6&nbsp;−&nbsp;2 = 4.</li>
+    </ul>
+
+    <h3>Весы 3</h3>
+    <ul>
+      <li><b>Лежит:</b> слева коробка и 5 светлых; справа 2 коробки и 3 светлых.</li>
+      <li><b>Уравнение:</b> <var>x</var> + 5 = 2<var>x</var> + 3.</li>
+      <li><b>Ходы:</b> снять по коробке (5 = <var>x</var> + 3); снять по 3 светлых (2 = <var>x</var>).</li>
+      <li><b>Ответ:</b> <var>x</var> = 2. В каждой коробке 2 светлых шара.</li>
+      <li><b>Проверка:</b> 2&nbsp;+&nbsp;5 = 7 и 2&nbsp;·&nbsp;2&nbsp;+&nbsp;3 = 7.</li>
+    </ul>
+
+    <h3>Весы 4</h3>
+    <ul>
+      <li><b>Лежит:</b> слева 3 коробки и 7 тёмных; справа коробка и 3 светлых.</li>
+      <li><b>Уравнение:</b> 3<var>x</var> − 7 = <var>x</var> + 3.</li>
+      <li><b>Ходы:</b> снять по коробке (2<var>x</var> − 7 = 3); положить по 7 светлых (2<var>x</var> = 10); поделить поровну (10&nbsp;:&nbsp;2 = 5).</li>
+      <li><b>Ответ:</b> <var>x</var> = 5. В каждой коробке 5 светлых шаров.</li>
+      <li><b>Проверка:</b> 3&nbsp;·&nbsp;5&nbsp;−&nbsp;7 = 8 и 5&nbsp;+&nbsp;3 = 8.</li>
+    </ul>
+
+    <h3>Весы 5</h3>
+    <ul>
+      <li><b>Лежит:</b> слева 4 коробки и 5 светлых; справа коробка и 4 тёмных.</li>
+      <li><b>Уравнение:</b> 4<var>x</var> + 5 = <var>x</var> − 4.</li>
+      <li><b>Ходы:</b> снять по коробке (3<var>x</var> + 5 = −4); положить по 5 тёмных (3<var>x</var> = −9); поделить поровну (9 тёмных на 3 коробки).</li>
+      <li><b>Ответ:</b> <var>x</var> = −3. В каждой коробке 3 тёмных шара.</li>
+      <li><b>Проверка:</b> 4 · (−3) + 5 = −7 и −3&nbsp;−&nbsp;4 = −7.</li>
+    </ul>
+
+    <h3 id="vesy-6">Весы 6</h3>
+    <p>На листе на весах 6 справа мы насчитали 9 тёмных шаров. Они напечатаны тёмным по тёмному. Сверь это число со своим листом.</p>
+    <figure class="figure">
+      <svg viewBox="0 0 360 180" role="img" aria-label="Весы 6: слева пять коробок и три светлых шара, справа две коробки и девять тёмных шаров"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M90 84V110H270V84" stroke-width="3"/><path d="M12 84H168M192 84H348" stroke-width="4"/><path d="M180 128V136M150 136H210" stroke-width="4"/></g><rect x="146" y="96" width="68" height="32" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M168 107H192M168 117H192" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="13" y="49" width="32" height="32" rx="4"/><rect x="47" y="49" width="32" height="32" rx="4"/><rect x="81" y="49" width="32" height="32" rx="4"/><rect x="13" y="15" width="32" height="32" rx="4"/><rect x="81" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="29" y="71">x</text><text x="63" y="71">x</text><text x="97" y="71">x</text><text x="29" y="37">x</text><text x="97" y="37">x</text></g><g fill="var(--ball-light, #fffdf8)" stroke="currentColor" stroke-width="2"><circle cx="130.5" cy="70" r="11"/><circle cx="155.5" cy="70" r="11"/><circle cx="143" cy="48" r="11"/></g><g fill="var(--card)" stroke="currentColor" stroke-width="2"><rect x="201" y="49" width="32" height="32" rx="4"/><rect x="201" y="15" width="32" height="32" rx="4"/></g><g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="var(--accent)"><text x="217" y="71">x</text><text x="217" y="37">x</text></g><g fill="var(--ball-dark, #44403c)" stroke="currentColor" stroke-width="2"><circle cx="252.5" cy="70" r="11"/><circle cx="277.5" cy="70" r="11"/><circle cx="302.5" cy="70" r="11"/><circle cx="327.5" cy="70" r="11"/><circle cx="265" cy="48" r="11"/><circle cx="290" cy="48" r="11"/><circle cx="315" cy="48" r="11"/><circle cx="277.5" cy="26" r="11"/><circle cx="302.5" cy="26" r="11"/></g><g font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)"><text x="90" y="166">5<tspan font-style="italic">x</tspan> + 3</text><text x="270" y="166">2<tspan font-style="italic">x</tspan> − 9</text></g></svg>
+      <figcaption>Весы 6: 5<var>x</var> + 3 = 2<var>x</var> − 9.</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step"><span class="tag">Задание</span><p>BALANZA&nbsp;6. Слева 5 коробок и 3 светлых шара. Справа 2 коробки и 9 тёмных шаров. Что лежит в каждой коробке?</p></div>
+      <div class="step"><span class="tag">Сначала коробки</span><p>Справа 2 коробки. Снимаем по 2 коробки с каждой чаши. Слева остались 3 коробки и 3 светлых. Справа — только 9 тёмных.</p><p>В записи: было 5<var>x</var> + 3 = 2<var>x</var> − 9, стало 3<var>x</var> + 3 = −9.</p></div>
+      <div class="step"><span class="tag">Убираем светлые</span><p>Кладём на каждую чашу по 3 тёмных. Слева три пары исчезают, остаются 3 коробки. Справа 9&nbsp;+&nbsp;3 = 12 тёмных.</p><p>В записи: 3<var>x</var> = −12.</p></div>
+      <div class="step"><span class="tag">Делим поровну</span><p>12 тёмных шаров на 3 коробки: 12&nbsp;:&nbsp;3 = 4. В каждой коробке 4 тёмных шара.</p><p>В записи: <var>x</var> = −12&nbsp;:&nbsp;3 = −4.</p></div>
+      <div class="step"><span class="tag">Ответ</span><p><var>x</var> = −4. В каждой коробке 4 тёмных шара.</p></div>
+      <div class="step"><span class="tag">Проверка</span><p>Слева 5 · (−4) + 3 = −20&nbsp;+&nbsp;3 = −17. Справа 2 · (−4) − 9 = −8&nbsp;−&nbsp;9 = −17. Одинаково — ответ верный.</p></div>
+    </div>
+
+    <h3>Задание 14 (образец)</h3>
+    <ul>
+      <li><b>Лежит:</b> слева 1 тёмный шар и коробка; справа 3 светлых.</li>
+      <li><b>Уравнение:</b> <var>x</var> − 1 = 3 (оно уже напечатано на листе).</li>
+      <li><b>Ответ:</b> <var>x</var> = 4. На листе решать его не просят.</li>
+    </ul>
+  </details>
+
+  <details class="more">
+    <summary>Как записать ответ на листе по-испански</summary>
+    <p>Лист на испанском. Ответ и объяснение тоже удобно писать по-испански. Вот готовые фразы.</p>
+    <div class="table-wrap">
+      <table class="stack-sm">
+        <thead><tr><th>По-испански</th><th>По-русски</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" lang="es">En la caja hay 1 esfera transparente.</th><td data-label="По-русски">В коробке 1 светлый шар.</td></tr>
+          <tr><th scope="row" lang="es">En la caja hay 6 esferas transparentes.</th><td data-label="По-русски">В коробке 6 светлых шаров.</td></tr>
+          <tr><th scope="row" lang="es">En cada caja hay 3 esferas oscuras.</th><td data-label="По-русски">В каждой коробке 3 тёмных шара.</td></tr>
+          <tr><th scope="row" lang="es">Quito 2 esferas transparentes de cada platillo.</th><td data-label="По-русски">Снимаю по 2 светлых шара с каждой чаши.</td></tr>
+          <tr><th scope="row" lang="es">Quito una caja de cada platillo.</th><td data-label="По-русски">Снимаю по одной коробке с каждой чаши.</td></tr>
+          <tr><th scope="row" lang="es">Añado 2 esferas transparentes a cada platillo.</th><td data-label="По-русски">Кладу по 2 светлых шара на каждую чашу.</td></tr>
+          <tr><th scope="row" lang="es">Una esfera transparente y una oscura se anulan.</th><td data-label="По-русски">Светлый и тёмный шар вместе дают ноль.</td></tr>
+          <tr><th scope="row" lang="es">Dos cajas iguales valen 10: cada una vale 5.</th><td data-label="По-русски">Две одинаковые коробки — это 10: каждая — 5.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="more">
+    <summary>Ещё пять весов для тренировки</summary>
+    <p>Нарисуй весы в тетради или сразу запиши уравнение. Ответы — под списком.</p>
+    <ol>
+      <li>Слева коробка и 4 светлых шара. Справа 7 светлых.</li>
+      <li>Слева коробка и 3 тёмных шара. Справа 2 светлых.</li>
+      <li>Слева 2 коробки и 1 светлый шар. Справа коробка и 6 светлых.</li>
+      <li>Слева 3 коробки и 2 тёмных шара. Справа коробка и 6 светлых.</li>
+      <li>Слева 2 коробки и 5 светлых шаров. Справа 1 светлый.</li>
+    </ol>
+    <p><b>Ответы</b></p>
+    <ol>
+      <li><var>x</var> + 4 = 7. Снимаем по 4 светлых: <var>x</var> = 3.</li>
+      <li><var>x</var> − 3 = 2. Кладём по 3 светлых: <var>x</var> = 5.</li>
+      <li>2<var>x</var> + 1 = <var>x</var> + 6. Снимаем по коробке и по 1 светлому: <var>x</var> = 5.</li>
+      <li>3<var>x</var> − 2 = <var>x</var> + 6. Снимаем по коробке: 2<var>x</var> − 2 = 6. Кладём по 2 светлых: 2<var>x</var> = 8. Одна коробка: <var>x</var> = 4.</li>
+      <li>2<var>x</var> + 5 = 1. Кладём по 5 тёмных: 2<var>x</var> = −4. Одна коробка: <var>x</var> = −2, то есть 2 тёмных шара.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="video">
+  <h2 data-toc="Видео">Видео на русском</h2>
+  <div class="note watch yt-tips"><b>Как смотреть эти видео</b>
+    <ul>
+      <li>Смотри кусочками: посмотрел один пример — поставь на паузу и повтори его на своих весах.</li>
+      <li>Если в начале реклама — пропусти её.</li>
+      <li>Если зазвучал английский, открой настройки плеера (шестерёнка) и выбери звуковую дорожку «Русский».</li>
+    </ul>
+  </div>
+  <details class="more">
+    <summary>Как говорят в русских видео</summary>
+    <ul>
+      <li>В русских видео решение уравнения называют «корень уравнения». Это то же число, что лежит в коробке.</li>
+      <li>То, что стоит слева от «=», называют «левая часть». То, что справа, — «правая часть». Это наши левая и правая чаши. Саму чашу там называют «чашка весов».</li>
+      <li>«Перенести слагаемое с другим знаком» — это наш ход: положить одинаковое на обе чаши или снять одинаковое с обеих чаш. Было <var>x</var> − 2 = 4, стало <var>x</var> = 4&nbsp;+&nbsp;2.</li>
+      <li>Букву <var>x</var> там называют «неизвестное» или «переменная». Это наша коробка.</li>
+      <li>Знаки в русских видео такие же, как в твоей тетради: умножение — точка, деление — двоеточие.</li>
+    </ul>
+  </details>
+  <p>Сначала посмотри первое видео: оно про весы 1–2 и задание 14. Потом второе: оно про весы 3–4.</p>
+
+  <div class="yt" data-yt="Lgz-AyTS83k" data-start="0" data-end="" data-title="Уравнения как весы Часть 1" data-channel="Школа Битнера" data-dur="2:58"></div>
+  <p class="yt-why">Мультик на три минуты, крупные надписи. Уравнение показывают на весах: с обеих чаш снимают одинаковый груз — это наш ход 1 из блока 4. Потом то же записывают уравнением, как в задании 14. Тёмных шаров в этом видео нет: там все грузы обычные, как наши светлые шары.</p>
+  <ul class="yt-times">
+    <li><b>0:06</b> — весы в равновесии: на чашах поровну</li>
+    <li><b>0:20</b> — с обеих чаш убрали по 6</li>
+    <li><b>0:32</b> — на обе чаши добавили по 8</li>
+    <li><b>1:14</b> — запись <var>x</var> + 3 = 15 и решение, как весы 1</li>
+    <li><b>1:56</b> — <var>x</var> − 4 = 11: прибавляют 4 к обеим частям</li>
+    <li><b>2:30</b> — правило «оставить икс в одиночестве»</li>
+  </ul>
+  <p>Пример <var>x</var> − 4 = 11 — это как наши весы 2 и задание 14. «Прибавить 4 к обеим частям» — то же, что положить по 4 светлых шара на обе чаши.</p>
+
+  <div class="yt" data-yt="UG1JdeczVCI" data-start="0" data-end="" data-title="Решение уравнений. Пример с весами 2" data-channel="KhanAcademyRussian" data-dur="6:59"></div>
+  <p class="yt-why">Здесь коробки лежат на обеих чашах — как на весах 3–6. Порядок ходов тот же, что у нас: снять по коробке, потом по гирьке (гирька — маленький грузик, как наш светлый шар), потом поделить поровну и проверить. Буква здесь <var>y</var>, а не <var>x</var>. Тёмных шаров и ответов с минусом тут нет. Рисунок тонкими линиями на чёрном фоне: на телефоне разверни видео на весь экран. Время в списке примерное.</p>
+  <ul class="yt-times">
+    <li><b>0:00</b> — что лежит на чашах</li>
+    <li><b>1:15</b> — запись 3<var>y</var> + 3 = <var>y</var> + 7</li>
+    <li><b>2:45</b> — снимают по коробке с каждой чаши</li>
+    <li><b>4:10</b> — снимают по 3 гирьки</li>
+    <li><b>5:25</b> — делят пополам: <var>y</var> = 2</li>
+    <li><b>6:15</b> — проверка</li>
+  </ul>
+  <p>«Две коробки весят 4, значит, одна — 2» — так же, как на весах 4: 2<var>x</var> = 10, значит, <var>x</var> = 5.</p>
+</section>
+
+<section id="slovar">
+  <h2 data-toc="Слова">Словарик темы</h2>
+  <div class="table-wrap">
+    <table class="vocab">
+      <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
+      <tbody>
+        <tr><td>весы</td><td lang="es">balanza</td><td lang="ca">balança</td></tr>
+        <tr><td>чаша весов</td><td lang="es">platillo</td><td lang="ca">plat (platet)</td></tr>
+        <tr><td>коробка</td><td lang="es">caja</td><td lang="ca">caixa</td></tr>
+        <tr><td>шар</td><td lang="es">esfera</td><td lang="ca">esfera</td></tr>
+        <tr><td>прозрачный (светлый) / тёмный</td><td lang="es">transparente / oscura</td><td lang="ca">transparent / fosca</td></tr>
+        <tr><td>положительный / отрицательный</td><td lang="es">positivo / negativo</td><td lang="ca">positiu / negatiu</td></tr>
+        <tr><td>содержимое</td><td lang="es">contenido</td><td lang="ca">contingut</td></tr>
+        <tr><td>неизвестное</td><td lang="es">incógnita</td><td lang="ca">incògnita</td></tr>
+        <tr><td>равенство</td><td lang="es">igualdad</td><td lang="ca">igualtat</td></tr>
+        <tr><td>уравнение</td><td lang="es">ecuación</td><td lang="ca">equació</td></tr>
+        <tr><td>часть уравнения</td><td lang="es">miembro</td><td lang="ca">membre</td></tr>
+        <tr><td>решение</td><td lang="es">solución</td><td lang="ca">solució</td></tr>
+        <tr><td>проверка</td><td lang="es">comprobación</td><td lang="ca">comprovació</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Фразы из заданий листа</h3>
+  <div class="table-wrap">
+    <table class="vocab">
+      <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
+      <tbody>
+        <tr><td>выяснить логически</td><td lang="es">averiguar de manera lógica</td><td lang="ca">esbrinar de manera lògica</td></tr>
+        <tr><td>предыдущее задание</td><td lang="es">actividad anterior</td><td lang="ca">activitat anterior</td></tr>
+        <tr><td>можно записать так</td><td lang="es">podría escribirse como sigue</td><td lang="ca">es podria escriure així</td></tr>
+        <tr><td>перечитай главу</td><td lang="es">vuelve a leer el capítulo</td><td lang="ca">torna a llegir el capítol</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="lovushki">
+  <h2 data-toc="Ловушки">Ловушки</h2>
+
+  <h3>1. Сняли шары только с одной чаши</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Весы: <var>x</var> + 2 = 3. Сняли 2 шара только слева. Справа всё оставили. Получилось <var>x</var> = 3. Но тогда слева стало легче, и весы уже не ровные.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Снимаем по 2 шара с каждой чаши. Слева коробка, справа 3&nbsp;−&nbsp;2 = 1. Ответ: <var>x</var> = 1. Проверка: 1&nbsp;+&nbsp;2 = 3.</p>
+  </div>
+
+  <h3>2. Тёмные шары просто отняли от правой чаши</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Весы: <var>x</var> − 2 = 4. «Там двойка и минус, значит, отнимаю»: <var>x</var> = 4&nbsp;−&nbsp;2 = 2. Проверка не сходится: 2&nbsp;−&nbsp;2 = 0, а справа 4.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Тёмные шары убирают светлыми. Кладём по 2 светлых на каждую чашу: <var>x</var> = 4&nbsp;+&nbsp;2 = 6. Проверка: 6&nbsp;−&nbsp;2 = 4.</p>
+  </div>
+
+  <h3>3. Остановились на двух коробках</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Получилось 2<var>x</var> = 10 — и в ответ записали 10. Но 10 — это две коробки вместе.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Спрашивают про одну коробку. Делим поровну: 10&nbsp;:&nbsp;2 = 5. Ответ: <var>x</var> = 5.</p>
+  </div>
+
+  <h3>4. «Ответ с минусом — значит, я ошибся»</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Получилось <var>x</var> = −3. «Такого не бывает», — и решение зачеркнули.</p>
+    <p class="right"><span class="lbl">Так правильно</span><var>x</var> = −3 значит: в коробке 3 тёмных шара. Проверяем: 4 · (−3) + 5 = −7 и −3&nbsp;−&nbsp;4 = −7. Сошлось — ответ верный.</p>
+  </div>
+
+  <h3>5. Тёмный шар записали с плюсом</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>Слева коробка и 1 тёмный шар, справа 3 светлых. Записали <var>x</var> + 1 = 3: «шар же добавили на чашу».</p>
+    <p class="right"><span class="lbl">Так правильно</span>Тёмный шар — это −1. Пишем <var>x</var> − 1 = 3. С плюсом пишут только светлые шары.</p>
+  </div>
+</section>
+
+<section id="proverka">
+  <h2 data-toc="Тест">Проверь себя</h2>
+  <p>Если в коробке тёмные шары, ответ пиши с минусом: <code>-2</code>.</p>
+  <div class="check" data-save="final">
+    <h3>Восемь вопросов про весы</h3>
+    <script type="application/json">
+[
+  {"type":"choice","q":"На весах с листа лежит коробка с крестиком. Что она означает?","options":["Число 10","Число, которое мы пока не знаем","Знак «равно»","Пустое место"],"answer":1,"hint":"Коробка закрыта: внутри что-то есть, но не видно, сколько.","solution":"Коробка — это число, которое мы пока не знаем. Его обозначают буквой x."},
+  {"type":"number","q":"На одной чаше лежат 5 светлых шаров и 2 тёмных. Пары «светлый + тёмный» исчезают. Сколько светлых шаров останется?","answer":"3","hint":"Каждый тёмный шар забирает с собой один светлый.","solution":"3. Два тёмных шара забирают два светлых. Остаётся 5 − 2 = 3 светлых."},
+  {"type":"number","q":"Слева коробка и 4 светлых шара. Справа 9 светлых. Весы стоят ровно. Сколько светлых шаров в коробке?","answer":"5","hint":"Сними по 4 светлых шара с каждой чаши.","solution":"5. Снимаем по 4 светлых с каждой чаши. Слева остаётся коробка, справа 9 − 4 = 5. Проверка: 5 + 4 = 9."},
+  {"type":"choice","q":"Слева 2 коробки и 3 тёмных шара. Справа коробка и 4 светлых. Как записать эти весы?","options":["2x + 3 = x + 4","2x − 3 = x + 4","2x − 3 = x − 4","2x − 3 = 4"],"answer":1,"hint":"Светлый шар — это + 1, тёмный — это − 1. Сначала запиши левую чашу, потом правую.","solution":"Две коробки — это 2x. Три тёмных шара — это − 3. Справа коробка — это x, четыре светлых шара — это + 4. Получается 2x − 3 = x + 4."},
+  {"type":"number","q":"Слева коробка и 3 тёмных шара. Справа 5 светлых. Запись: x − 3 = 5. Сколько светлых шаров в коробке?","answer":"8","hint":"Тёмные шары нельзя просто снять: справа их нет. Положи на каждую чашу по 3 светлых.","solution":"8. Кладём по 3 светлых на каждую чашу. Слева три пары исчезают, остаётся коробка. Справа 5 + 3 = 8. Проверка: 8 − 3 = 5."},
+  {"type":"tf","q":"Весы записаны так: 2x − 3 = x + 2. Проверь подстановкой: ответ x = 4 подходит.","answer":false,"hint":"Поставь 4 на место x и посчитай каждую чашу отдельно.","solution":"Неверно. Слева 2 · 4 − 3 = 5. Справа 4 + 2 = 6. Числа разные, весы не ровные. Подходит x = 5: слева 2 · 5 − 3 = 7 и справа 5 + 2 = 7."},
+  {"type":"number","q":"Слева 3 коробки и 2 светлых шара. Справа коробка и 8 светлых. Запись: 3x + 2 = x + 8. Сколько шаров в одной коробке?","answer":"3","hint":"Сними по коробке и по 2 светлых с каждой чаши. Останутся 2 коробки. Потом подели поровну.","solution":"3. Снимаем по коробке: 2x + 2 = 8. Снимаем по 2 светлых: 2x = 6. Две коробки — это 6, одна — 3. Проверка: 3 · 3 + 2 = 11 и 3 + 8 = 11."},
+  {"type":"number","q":"Слева 3 коробки и 4 светлых шара. Справа коробка и 2 тёмных. Запись: 3x + 4 = x − 2. Чему равен x? Если в коробке тёмные шары, ответ пиши с минусом, например <code>-2</code>.","answer":"-3","retry":"Пока не то. Проверь знак: тёмные шары в коробке — это минус.","hint":"Сними по коробке. Потом положи на каждую чашу по 4 тёмных: слева они уберут 4 светлых.","solution":"x = −3: в каждой коробке 3 тёмных шара. Снимаем по коробке: 2x + 4 = −2. Кладём по 4 тёмных: 2x = −6. Одна коробка: −3. Проверка: 3 · (−3) + 4 = −5 и −3 − 2 = −5."}
+]
+    </script>
+  </div>
+</section>
+
+<section id="svyaz">
+  <h2 data-toc="Ещё уроки">Связанные уроки</h2>
+  <div class="related">
+    <a href="../temas/ecuaciones.html#leccion-1"><b>Уравнения · урок 1</b><span>Уравнение — это весы</span></a>
+    <a href="../temas/ecuaciones.html#leccion-2"><b>Уравнения · урок 2</b><span>Плюс и минус убирают противоположным действием</span></a>
+    <a href="../temas/ecuaciones.html#leccion-3"><b>Уравнения · урок 3</b><span>Умножение и деление: от 2<var>x</var> = 10 к <var>x</var> = 5</span></a>
+    <a href="../temas/ecuaciones.html#leccion-4"><b>Уравнения · урок 4</b><span>Икс с обеих сторон и скобки — как на весах 3–6</span></a>
+    <a href="../temas/enteros.html#leccion-2"><b>Целые числа · урок 2</b><span>Сложение целых: почему +1 и −1 дают 0</span></a>
+  </div>
+</section>
+
+<details class="parents">
+  <summary>Для родителей</summary>
+  <p>Это печатный рабочий лист на испанском (автор — Pedro A. Martínez Ortiz, <span lang="es">maths4everything.com</span>). Валенсийского на листе нет. Записей ребёнка на нём пока тоже нет, поэтому страница объясняет всё с самого начала. Задания 12–14 — подводка к уравнениям: весы в равновесии изображают знак «=», коробка — неизвестное <var>x</var>, светлый шар — «+1», тёмный — «−1». В российской школе это тема «Уравнения»: простые уравнения решают в 5 классе, уравнения с отрицательными числами и с <var>x</var> в обеих частях — в 6 классе («Решение уравнений», перенос слагаемых), а в 7 классе тема возвращается как «Линейное уравнение с одной переменной».</p>
+  <p>Как идти по листу. Сначала прочитайте вместе <a href="#blok-1">блоки 1–4</a>: без них весы с тёмными шарами непонятны. Потом возьмите лист и идите по весам по порядку, от первых к шестым. Удобно разложить всё на столе: две тарелки — чаши, спичечные коробки — коробки, светлые и тёмные пуговицы или монеты двух видов — шары. Пусть ребёнок сам двигает предметы и каждый раз говорит вслух, что он делает с обеими чашами. Весы 1 и 3 обычно идут быстро. На весах 2 и 4 остановитесь на главной трудности: тёмные шары нельзя «просто снять», их гасят светлыми. Весы 5 и 6 дают отрицательный ответ. Скажите заранее, что это не ошибка.</p>
+  <p>О чём спросить. «Почему нельзя снять шары только с одной чаши?» Хороший ответ: «Весы перекосятся». «Что значит <var>x</var> = −3?» Хороший ответ: «В коробке три тёмных шара». «Как проверить ответ?» Хороший ответ: «Поставить число вместо <var>x</var> и посчитать обе чаши». Проверка за пять минут: нарисуйте весы «коробка и 3 тёмных шара = 2 светлых» и попросите найти, что в коробке (ответ 5), а потом записать их уравнением (<var>x</var> − 3 = 2). Если ребёнок отвечает −1, вернитесь к <a href="#blok-4">блоку 4</a> и к <a href="#zadanie-2">заданию 2</a>.</p>
+  <p>Что стоит сверить по бумажному листу. Тёмные шары на весах 5 и 6 напечатаны тёмным по тёмному. Мы насчитали справа 4 шара на весах 5 и 9 шаров на весах 6; при этих числах ответы целые (−3 и −4). Если на листе шаров другое число, напишите — поправим страницу. И ещё два вопроса к ребёнку или учителю: есть ли у листа страница после задания 14 (скорее всего, там просят записать весы 1–6 уравнениями и решить их) и читали ли в классе главу комикса <span lang="es">«El reto de Álgebra»</span>, о которой говорит задание 12.</p>
+</details>
+
+</main>
+<script src="../assets/js/topics.js"></script>
+<script src="../assets/js/notebook.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/notebook-page.js"></script>
+</body>
+</html>

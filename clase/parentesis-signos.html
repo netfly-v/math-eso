@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Раскрываем скобки: плюс и минус перед скобкой · Из тетради</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="clase" data-notebook="parentesis-signos">
+<main id="content" class="wrap clase">
+
+<header class="clase-head">
+  <p class="kicker">Из тетради · Tema 4 · Алгебра</p>
+  <h1>Раскрываем скобки: плюс и минус перед скобкой</h1>
+  <p class="clase-es"><span lang="es">Eliminar paréntesis</span> / <span lang="ca">Eliminar parèntesis</span></p>
+  <p class="clase-meta"><span>Урок: ≈ 10 декабря</span><span>20 мин</span></p>
+  <div class="clase-learn">
+    <b>Что ты узнаешь</b>
+    <ul>
+      <li>зачем в записи стоят скобки и почему их нельзя просто стереть;</li>
+      <li>что делать со знаками внутри, если перед скобкой&nbsp;«+», и что — если&nbsp;«−»;</li>
+      <li>как после скобок собрать короткий ответ и проверить его числом.</li>
+    </ul>
+  </div>
+</header>
+
+<section id="urok">
+  <h2 data-toc="Урок">Что было на уроке</h2>
+  <p>В классе раздали рабочий лист по алгебре. Такой лист по-испански называют <span lang="es">«ficha»</span> (по-валенсийски <span lang="ca">«fitxa»</span>). Он напечатан на испанском. Даты на листе нет. 10 декабря — это день, когда лист сфотографировали ещё не решённым.</p>
+  <p>Эта страница — про задание 10. Вот что в нём просят:</p>
+  <p><span lang="es">«Opera y simplifica eliminando los paréntesis adecuadamente»</span> — «Выполни действия и упрости, правильно убрав скобки».</p>
+  <div class="tetrad">
+    <span class="tag">Как напечатано на листе</span>
+    <p lang="es">10. Opera y simplifica eliminando los paréntesis adecuadamente:</p>
+    <p>a)&nbsp;<span class="nw"><var>x</var> − (<var>x</var> − 2) =</span></p>
+    <p>b)&nbsp;<span class="nw">3<var>x</var> + (2<var>x</var> + 3) =</span></p>
+    <p>c)&nbsp;<span class="nw">(5<var>x</var> − 1) − (2<var>x</var> + 1) =</span></p>
+    <p>d)&nbsp;<span class="nw">(7<var>a</var> − 4) + (1&nbsp;−&nbsp;6<var>a</var>) =</span></p>
+    <p>e)&nbsp;<span class="nw">2<var>x</var> − (<var>x</var> − 3) − (2<var>x</var> − 1) =</span></p>
+    <p>f)&nbsp;<span class="nw">4<var>a</var> − (2<var>a</var> − 1) + 5<var>a</var> − (4<var>a</var> − 2) =</span></p>
+    <p>g)&nbsp;<span class="nw">(<var>x</var> − 2) + (2<var>x</var> + 3) − (5<var>x</var> − 1) =</span></p>
+  </div>
+  <p>В каждом пункте есть скобки. Перед скобкой стоит&nbsp;«+» или&nbsp;«−». Иногда перед ней ничего нет. После знака «=» пусто: туда надо написать ответ.</p>
+  <p>Правила на листе нет. Его надо знать или вывести самому. Мы выведем его вместе — сначала на деньгах, потом на буквах. Правил всего два: одно для плюса, одно для минуса.</p>
+  <p>В задании 11 перед скобкой стоит число: <span class="nw">2 · (3<var>x</var> − 2)</span>. Это уже другая история. Она на следующей странице — <a href="propiedad-distributiva.html">«Число перед скобкой: распределительное свойство»</a>. Здесь только&nbsp;«+» и&nbsp;«−».</p>
+  <p>Задания — из рабочего листа Pedro A. Martínez Ortiz, maths4everything.com (лицензия CC BY-NC-SA 4.0).</p>
+</section>
+
+<section id="obyasnyaem">
+  <h2 data-toc="С нуля">Объясняем с нуля</h2>
+
+  <h3 id="blok-1">Блок 1. Скобка — это пакет</h3>
+  <p>У тебя в кошельке 10&nbsp;€. Ты покупаешь шоколадку. На ценнике написано 5&nbsp;€. Но сегодня на неё скидка 2&nbsp;€.</p>
+  <p>Сколько денег останется?</p>
+  <p>Сначала узнаем цену со скидкой: <span class="nw">5&nbsp;−&nbsp;2</span>. Это одно число. Его и надо вычесть из 10. Чтобы было видно, что вычитаем всю цену целиком, её берут в скобки:</p>
+  <div class="formula"><span class="nw">10 − (5&nbsp;−&nbsp;2)</span></div>
+  <p>Считаем. В скобке: <span class="nw">5&nbsp;−&nbsp;2 = 3</span>. Потом: <span class="nw">10&nbsp;−&nbsp;3 = 7</span>. Останется 7&nbsp;€.</p>
+  <p><b class="term">Скобки <i>paréntesis / parèntesis</i></b> работают как пакет. Всё, что внутри, — одна покупка. Знак перед скобкой относится не к первому числу в ней, а ко всему пакету сразу.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 180" role="img" aria-label="Выражение 10 минус, в скобках 5 минус 2. Скобка обведена как пакет, минус относится ко всему пакету">
+      <defs><marker id="ps-ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+      <rect x="150" y="42" width="168" height="60" rx="12" class="fill-light" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M118 56 Q140 4 194 37" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ps-ar1)"/>
+      <g font-size="32" font-weight="700" text-anchor="middle">
+        <text x="62" y="82" fill="currentColor">10</text>
+        <text x="118" y="82" fill="var(--accent)">−</text>
+        <text x="234" y="82" fill="currentColor">(5 − 2)</text>
+      </g>
+      <text x="180" y="138" font-size="20" text-anchor="middle" fill="currentColor">минус — для всего пакета</text>
+      <text x="180" y="166" font-size="20" text-anchor="middle" fill="var(--muted)">сначала считаем внутри</text>
+    </svg>
+    <figcaption>Скобка — это пакет. Минус перед ней вычитает всё, что в пакете, а не одну пятёрку.</figcaption>
+  </figure>
+  <p>Теперь два слова, которые нужны на всей странице.</p>
+  <ul>
+    <li><b class="term">Слагаемое <i>término / terme</i></b> — один кусок записи. В скобке <span class="nw">(5&nbsp;−&nbsp;2)</span> два слагаемых: 5 и 2. В скобке <span class="nw">(2<var>x</var> + 3)</span> тоже два: 2<var>x</var> и 3. По-русски его ещё называют «член».</li>
+    <li><b class="term">Знак <i>signo / signe</i></b> — это&nbsp;«+» или&nbsp;«−» перед слагаемым. Знак принадлежит тому слагаемому, которое стоит сразу после него. В скобке <span class="nw">(5&nbsp;−&nbsp;2)</span> у двойки знак&nbsp;«−».</li>
+  </ul>
+  <p>А какой знак у пятёрки? Перед ней ничего не написано. Значит, там&nbsp;«+». В начале записи плюс просто не пишут. Никто не пишет «+5&nbsp;€» на ценнике, пишут «5&nbsp;€».</p>
+  <div class="note idea"><b>Невидимый плюс</b>Если перед первым слагаемым нет знака, там&nbsp;«+». <span class="nw">(5&nbsp;−&nbsp;2)</span> — это <span class="nw">(+5&nbsp;−&nbsp;2)</span>. <span class="nw">(<var>x</var> − 2)</span> — это <span class="nw">(+<var>x</var> − 2)</span>. <span class="nw">(2<var>x</var> + 1)</span> — это <span class="nw">(+2<var>x</var> + 1)</span>. Запомни это: на невидимом плюсе держится всё правило про минус.</div>
+  <p>Теперь посмотри на пункт a) с листа: <span class="nw"><var>x</var> − (<var>x</var> − 2)</span>.</p>
+  <p>Тут тоже пакет: <span class="nw">(<var>x</var> − 2)</span>. Но заглянуть в него и посчитать не получится. <var>x</var> — это число, которого мы не знаем. Запись <span class="nw"><var>x</var> − 2</span> короче не станет.</p>
+  <p>Значит, нужен другой способ. Надо записать то же самое без скобок и ничего не считать внутри. Это называется <b class="term">убрать скобки <i>eliminar los paréntesis / eliminar els parèntesis</i></b>. По-русски чаще говорят «раскрыть скобки».</p>
+  <p>В задании есть слово <b lang="es">adecuadamente</b> (по-валенсийски <span lang="ca">adequadament</span>) — «правильно, как положено». Это подсказка. Просто стереть скобки нельзя: иногда при этом надо поменять знаки. Когда именно — зависит от знака перед скобкой.</p>
+
+  <h3 id="blok-2">Блок 2. Плюс перед скобкой: пакет просто открываем</h3>
+  <p>Опять кошелёк. В нём 10&nbsp;€. Бабушка даёт тебе конверт. В конверте 5&nbsp;€ и ещё 2&nbsp;€. Сколько у тебя теперь?</p>
+  <p>Со скобками: <span class="nw">10 + (5&nbsp;+&nbsp;2)</span> <span class="nw">= 10&nbsp;+&nbsp;7</span> <span class="nw">= 17</span>.</p>
+  <p>Без скобок: открыл конверт и переложил деньги в кошелёк. <span class="nw">10&nbsp;+&nbsp;5&nbsp;+&nbsp;2 = 17</span>.</p>
+  <p>Получилось одинаково. Конверт можно просто открыть.</p>
+  <p>А если в скобке есть минус? Проверим: <span class="nw">10 + (5&nbsp;−&nbsp;2)</span>.</p>
+  <p>Со скобками: <span class="nw">10&nbsp;+&nbsp;3 = 13</span>. Без скобок: <span class="nw">10&nbsp;+&nbsp;5&nbsp;−&nbsp;2 = 13</span>. Опять одинаково. Минус внутри так и остался минусом.</p>
+  <p><b>Правило 1. Перед скобкой&nbsp;«+» — скобки убираем, знаки внутри не трогаем.</b></p>
+  <div class="formula"><span class="nw">+(<var>a</var> − <var>b</var>) = <var>a</var> − <var>b</var></span></div>
+  <p>С буквами всё так же. Пусть <var>x</var> — число конфет в одной закрытой коробке. Тогда 3<var>x</var> — это три коробки. А <span class="nw">(2<var>x</var> + 3)</span> — пакет, в котором две коробки и ещё три конфеты.</p>
+  <div class="formula"><span class="nw">3<var>x</var> + (2<var>x</var> + 3)</span> <span class="nw">= 3<var>x</var> + 2<var>x</var> + 3</span></div>
+  <figure class="figure">
+    <svg viewBox="0 0 360 250" role="img" aria-label="Три коробки и пакет, в котором две коробки и три конфеты. Пакет открыли: стало пять коробок и три конфеты. 3x плюс, в скобках 2x плюс 3, равно 5x плюс 3">
+      <defs><marker id="ps-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+      <rect x="162" y="12" width="188" height="60" rx="12" class="fill-light" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5"/>
+      <g fill="var(--card)" stroke="var(--accent)" stroke-width="2.5">
+        <rect x="10" y="24" width="36" height="36" rx="4"/>
+        <rect x="52" y="24" width="36" height="36" rx="4"/>
+        <rect x="94" y="24" width="36" height="36" rx="4"/>
+        <rect x="172" y="24" width="36" height="36" rx="4"/>
+        <rect x="214" y="24" width="36" height="36" rx="4"/>
+        <rect x="32" y="152" width="36" height="36" rx="4"/>
+        <rect x="74" y="152" width="36" height="36" rx="4"/>
+        <rect x="116" y="152" width="36" height="36" rx="4"/>
+        <rect x="158" y="152" width="36" height="36" rx="4"/>
+        <rect x="200" y="152" width="36" height="36" rx="4"/>
+      </g>
+      <g stroke="currentColor" stroke-width="2">
+        <circle cx="274" cy="42" r="10" class="fill-strong"/>
+        <circle cx="300" cy="42" r="10" class="fill-strong"/>
+        <circle cx="326" cy="42" r="10" class="fill-strong"/>
+        <circle cx="266" cy="170" r="10" class="fill-strong"/>
+        <circle cx="292" cy="170" r="10" class="fill-strong"/>
+        <circle cx="318" cy="170" r="10" class="fill-strong"/>
+      </g>
+      <g font-size="20" font-weight="700" font-style="italic" text-anchor="middle" fill="currentColor">
+        <text x="28" y="49">x</text><text x="70" y="49">x</text><text x="112" y="49">x</text>
+        <text x="190" y="49">x</text><text x="232" y="49">x</text>
+        <text x="50" y="177">x</text><text x="92" y="177">x</text><text x="134" y="177">x</text><text x="176" y="177">x</text><text x="218" y="177">x</text>
+      </g>
+      <text x="146" y="50" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor">+</text>
+      <text x="180" y="102" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">3<tspan font-style="italic">x</tspan> + (2<tspan font-style="italic">x</tspan> + 3)</text>
+      <path d="M180 112 V136" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ps-ar2)"/>
+      <text x="196" y="133" font-size="20" fill="var(--muted)">пакет открыли</text>
+      <text x="180" y="226" font-size="24" font-weight="700" text-anchor="middle" fill="var(--accent)">5<tspan font-style="italic">x</tspan> + 3</text>
+    </svg>
+    <figcaption>Перед пакетом плюс. Всё, что в нём лежало, просто добавилось. Ни один знак не поменялся.</figcaption>
+  </figure>
+  <p>Коробок стало <span class="nw">3&nbsp;+&nbsp;2 = 5</span>. Конфеты так и лежат отдельно: 3 штуки. Получается <span class="nw">5<var>x</var> + 3</span>. Как это собирать, разберём в <a href="#blok-4">блоке 4</a>.</p>
+  <p><b>Скобка в самом начале строки.</b> Посмотри на пункт c): <span class="nw">(5<var>x</var> − 1) − (2<var>x</var> + 1)</span>. Перед первой скобкой ничего нет. Мы уже знаем: «ничего» в начале — это невидимый плюс. Значит, первая скобка открывается по правилу 1. Её просто убираем: <span class="nw">5<var>x</var> − 1</span>.</p>
+  <div class="note watch"><b>При плюсе знаки не меняем</b>Есть соблазн менять знаки всегда, раз в задании написано «правильно убери скобки». Не надо. Перед скобкой плюс или ничего — переписываем всё как есть. Знаки меняет только минус.</div>
+
+  <h3 id="blok-3">Блок 3. Минус перед скобкой: каждый знак наоборот</h3>
+  <p>Возвращаемся к шоколадке. В кошельке 10&nbsp;€, цена 5&nbsp;€, скидка 2&nbsp;€.</p>
+  <p>Со скобками мы уже считали: <span class="nw">10 − (5&nbsp;−&nbsp;2)</span> <span class="nw">= 10&nbsp;−&nbsp;3</span> <span class="nw">= 7</span>.</p>
+  <p>Теперь то же самое без скобок. Так, как это бывает на кассе. Ты отдаёшь кассиру 5&nbsp;€. Кассир возвращает тебе 2&nbsp;€.</p>
+  <div class="formula"><span class="nw">10&nbsp;−&nbsp;5&nbsp;+&nbsp;2 = 7</span></div>
+  <p>Ответ тот же: 7&nbsp;€. Значит, <span class="nw">10 − (5&nbsp;−&nbsp;2)</span> и <span class="nw">10&nbsp;−&nbsp;5&nbsp;+&nbsp;2</span> — одно и то же.</p>
+  <p>А что будет, если скобки просто стереть? Получится <span class="nw">10&nbsp;−&nbsp;5&nbsp;−&nbsp;2 = 3</span>. Это уже другая история: ты отдал 5&nbsp;€, и у тебя забрали ещё 2&nbsp;€. Скидка превратилась в доплату. Так нельзя.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 230" role="img" aria-label="Две полоски по десять клеток. В первой закрашено семь клеток: отдал пять, вернули два. Во второй закрашено три клетки: отдал пять и ещё два">
+      <text x="30" y="28" font-size="22" font-weight="700" fill="currentColor">10 − 5 + 2 = 7</text>
+      <g stroke="currentColor" stroke-width="1.5">
+        <rect x="30" y="40" width="30" height="30" class="fill-mid"/>
+        <rect x="60" y="40" width="30" height="30" class="fill-mid"/>
+        <rect x="90" y="40" width="30" height="30" class="fill-mid"/>
+        <rect x="120" y="40" width="30" height="30" class="fill-mid"/>
+        <rect x="150" y="40" width="30" height="30" class="fill-mid"/>
+        <rect x="180" y="40" width="30" height="30" class="fill-strong"/>
+        <rect x="210" y="40" width="30" height="30" class="fill-strong"/>
+        <rect x="30" y="156" width="30" height="30" class="fill-mid"/>
+        <rect x="60" y="156" width="30" height="30" class="fill-mid"/>
+        <rect x="90" y="156" width="30" height="30" class="fill-mid"/>
+      </g>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3">
+        <rect x="240" y="40" width="30" height="30"/>
+        <rect x="270" y="40" width="30" height="30"/>
+        <rect x="300" y="40" width="30" height="30"/>
+        <rect x="120" y="156" width="30" height="30"/>
+        <rect x="150" y="156" width="30" height="30"/>
+        <rect x="180" y="156" width="30" height="30"/>
+        <rect x="210" y="156" width="30" height="30"/>
+        <rect x="240" y="156" width="30" height="30"/>
+        <rect x="270" y="156" width="30" height="30"/>
+        <rect x="300" y="156" width="30" height="30"/>
+      </g>
+      <text x="180" y="96" font-size="20" text-anchor="middle" fill="var(--muted)">отдал 5, вернули 2</text>
+      <text x="30" y="144" font-size="22" font-weight="700" fill="currentColor">10 − 5 − 2 = 3</text>
+      <text x="180" y="212" font-size="20" text-anchor="middle" fill="var(--muted)">отдал 5 и ещё 2</text>
+    </svg>
+    <figcaption>Закрашенные клетки — евро, которые остались в кошельке. Пунктирные — те, что ушли. Две тёмные клетки сверху — 2&nbsp;€, которые вернули. Сверху — как со скобками: <span class="nw">10 − (5&nbsp;−&nbsp;2) = 7</span>. Снизу скобки просто стёрли, и вышло 3. Это разные истории.</figcaption>
+  </figure>
+  <p>Посмотри, что случилось со знаками, когда мы убрали скобки правильно.</p>
+  <ul>
+    <li>В скобке было 5 с невидимым плюсом. Стало «<span class="nw">− 5</span>».</li>
+    <li>В скобке было «<span class="nw">− 2</span>». Стало «<span class="nw">+ 2</span>».</li>
+  </ul>
+  <p>Оба знака перевернулись.</p>
+  <p>Проверим ещё раз, с другой покупкой. В пакете шоколадка за 5&nbsp;€ и сок за 2&nbsp;€. Платишь за весь пакет:</p>
+  <p><span class="nw">10 − (5&nbsp;+&nbsp;2)</span> <span class="nw">= 10&nbsp;−&nbsp;7</span> <span class="nw">= 3</span>.</p>
+  <p>Без скобок: отдал 5&nbsp;€, потом отдал ещё 2&nbsp;€. <span class="nw">10&nbsp;−&nbsp;5&nbsp;−&nbsp;2 = 3</span>. Сошлось. И снова оба знака перевернулись: было «+5» и «+2», стало «−5» и «−2».</p>
+  <p><b>Правило 2. Перед скобкой&nbsp;«−» — скобки убираем и меняем знак у каждого слагаемого внутри.</b> Плюс становится минусом. Минус становится плюсом.</p>
+  <div class="formula"><span class="nw">−(<var>a</var> − <var>b</var>) = −<var>a</var> + <var>b</var></span><br><span class="nw">−(<var>a</var> + <var>b</var>) = −<var>a</var> − <var>b</var></span></div>
+  <p>Здесь <var>a</var> и <var>b</var> — любые слагаемые: числа, 2<var>x</var>, что угодно.</p>
+  <p><b class="term">Поменять знак <i>cambiar el signo / canviar el signe</i></b> — значит поставить вместо него <b class="term">противоположный <i>opuesto / oposat</i></b>. Противоположный к&nbsp;«+» — это&nbsp;«−». Противоположный к&nbsp;«−» — это&nbsp;«+».</p>
+  <p>С буквами правило то же самое. Берём скобку из пункта a):</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 215" role="img" aria-label="Минус перед скобкой: плюс икс минус два. У икса невидимый плюс. После раскрытия скобок: минус икс плюс два. Каждый знак поменялся на противоположный">
+      <defs><marker id="ps-ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
+      <text x="132" y="22" font-size="20" text-anchor="middle" fill="var(--muted)">невидимый плюс</text>
+      <circle cx="132" cy="58" r="20" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <g font-size="30" font-weight="700" text-anchor="middle">
+        <text x="60" y="68" fill="currentColor">−</text>
+        <text x="96" y="68" fill="currentColor">(</text>
+        <text x="132" y="68" fill="var(--muted)">+</text>
+        <text x="168" y="68" fill="currentColor" font-style="italic">x</text>
+        <text x="206" y="68" fill="var(--accent)">−</text>
+        <text x="242" y="68" fill="currentColor">2</text>
+        <text x="276" y="68" fill="currentColor">)</text>
+        <text x="132" y="158" fill="var(--accent)">−</text>
+        <text x="168" y="158" fill="currentColor" font-style="italic">x</text>
+        <text x="206" y="158" fill="var(--accent)">+</text>
+        <text x="242" y="158" fill="currentColor">2</text>
+      </g>
+      <g stroke="var(--accent)" stroke-width="2" fill="none">
+        <path d="M132 88 V120" marker-end="url(#ps-ar3)"/>
+        <path d="M206 88 V120" marker-end="url(#ps-ar3)"/>
+      </g>
+      <text x="180" y="198" font-size="20" text-anchor="middle" fill="currentColor">каждый знак — наоборот</text>
+    </svg>
+    <figcaption>Минус перед скобкой переворачивает каждый знак внутри. Сам этот минус и скобки после этого исчезают.</figcaption>
+  </figure>
+  <div class="formula"><span class="nw">−(<var>x</var> − 2) = −<var>x</var> + 2</span><br><span class="nw">−(2<var>x</var> + 1)</span> <span class="nw">= −2<var>x</var> − 1</span></div>
+  <p>Во второй строчке у 2<var>x</var> знака не видно. Но мы помним про невидимый плюс: <span class="nw">(+2<var>x</var> + 1)</span>. Оба плюса стали минусами.</p>
+  <div class="note idea"><b>Три вопроса перед каждой скобкой</b>1. Какой знак стоит перед скобкой? 2. Какой знак у первого слагаемого внутри? Если его не видно, там плюс — можно дописать его карандашом. 3. Перед скобкой минус? Тогда меняю каждый знак внутри. Плюс? Тогда переписываю как есть.</div>
+  <div class="note watch"><b>Минус работает только до закрывающей скобки</b>В пункте f) написано <span class="nw">4<var>a</var> − (2<var>a</var> − 1) + 5<var>a</var> − (4<var>a</var> − 2)</span>. Первый минус меняет знаки только у 2<var>a</var> и у 1. Скобка закрылась — его работа закончилась. Слагаемое «<span class="nw">+ 5<var>a</var></span>» стоит снаружи, его знак никто не трогает.</div>
+  <div class="note life"><b>Почему минус переворачивает оба знака</b>Минус перед пакетом значит «забери всё, что в пакете». Забрать «+5» — станет на 5 меньше, это «−5». Забрать «−2» — значит отменить уменьшение на 2. То есть вернуть 2, это «+2». Скидку отменили — деньги вернулись. Об этом есть урок <a href="../temas/enteros.html#leccion-3">«Вычитание — это прибавить противоположное»</a>.</div>
+
+  <h3 id="blok-4">Блок 4. После скобок: раскладываем по карманам</h3>
+  <p>Скобок больше нет. Но запись получилась длинная. Вот что вышло в пункте c):</p>
+  <div class="formula"><span class="nw">5<var>x</var> − 1&nbsp;−&nbsp;2<var>x</var> − 1</span></div>
+  <p>В задании сказано <span lang="es">«simplifica»</span> — «упрости». Упростить — значит записать то же самое короче. Для этого надо <b class="term">привести подобные слагаемые <i>reducir términos semejantes / reduir termes semblants</i></b>.</p>
+  <p><b class="term">Подобные слагаемые <i>términos semejantes / termes semblants</i></b> — это слагаемые одного вида. Слагаемые с буквой <var>x</var> — один вид. Просто числа, без буквы, — другой вид. Складывать можно только слагаемые одного вида. Подробно об этом — на странице <a href="monomios-suma-resta.html">«Подобные одночлены: складываем и вычитаем»</a>.</p>
+  <p>На той странице мы называли слагаемые одного вида семьёй. Здесь семей две: семья с буквой и семья чисел.</p>
+  <p>Удобно думать про два кармана — по одному на каждую семью. В один кладём всё, что с буквой. В другой — числа.</p>
+  <p>Главное: каждое слагаемое идёт в карман вместе со своим знаком. Знак — это тот, что стоит перед слагаемым.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 360 270" role="img" aria-label="Слагаемые 5x, минус 1, минус 2x, минус 1 разложены в два кармана. С буквой: 5x минус 2x равно 3x. Числа: минус 1 минус 1 равно минус 2. Ответ: 3x минус 2">
+      <defs>
+        <marker id="ps-ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker>
+        <marker id="ps-ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker>
+      </defs>
+      <g stroke-width="2">
+        <rect x="15" y="14" width="70" height="40" rx="8" class="fill-mid" stroke="var(--accent)"/>
+        <rect x="97" y="14" width="70" height="40" rx="8" fill="var(--card)" stroke="currentColor"/>
+        <rect x="179" y="14" width="70" height="40" rx="8" class="fill-mid" stroke="var(--accent)"/>
+        <rect x="261" y="14" width="70" height="40" rx="8" fill="var(--card)" stroke="currentColor"/>
+      </g>
+      <g font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="50" y="42">5<tspan font-style="italic">x</tspan></text>
+        <text x="132" y="42">− 1</text>
+        <text x="214" y="42">− 2<tspan font-style="italic">x</tspan></text>
+        <text x="296" y="42">− 1</text>
+      </g>
+      <g stroke-width="2" fill="none">
+        <path d="M50 56 L60 95" stroke="var(--accent)" marker-end="url(#ps-ar4)"/>
+        <path d="M214 56 L132 95" stroke="var(--accent)" marker-end="url(#ps-ar4)"/>
+        <path d="M132 56 L228 95" stroke="currentColor" marker-end="url(#ps-ar5)"/>
+        <path d="M296 56 L300 95" stroke="currentColor" marker-end="url(#ps-ar5)"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="15" y="100" width="157" height="72" rx="10"/>
+        <rect x="188" y="100" width="157" height="72" rx="10"/>
+      </g>
+      <g font-size="20" text-anchor="middle" fill="var(--muted)">
+        <text x="93.5" y="126">с буквой</text>
+        <text x="266.5" y="126">числа</text>
+      </g>
+      <g font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">
+        <text x="93.5" y="158">5<tspan font-style="italic">x</tspan> − 2<tspan font-style="italic">x</tspan></text>
+        <text x="266.5" y="158">− 1 − 1</text>
+        <text x="93.5" y="204">= 3<tspan font-style="italic">x</tspan></text>
+        <text x="266.5" y="204">= −2</text>
+      </g>
+      <rect x="116" y="218" width="128" height="42" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text x="180" y="247" font-size="26" font-weight="700" text-anchor="middle" fill="var(--accent)">3<tspan font-style="italic">x</tspan> − 2</text>
+    </svg>
+    <figcaption>Каждое слагаемое идёт в свой карман вместе со своим знаком. Потом считаем в каждом кармане отдельно.</figcaption>
+  </figure>
+  <p>Считаем в каждом кармане.</p>
+  <ul>
+    <li><b>С буквой:</b> <span class="nw">5<var>x</var> − 2<var>x</var></span>. Было пять иксов, два забрали. Осталось три: 3<var>x</var>.</li>
+    <li><b>Числа:</b> <span class="nw">−1&nbsp;−&nbsp;1</span>. Это два раза «минус один». Долг 1&nbsp;€ и ещё долг 1&nbsp;€ — вместе долг 2&nbsp;€. Получается −2.</li>
+  </ul>
+  <p>Ответ: <span class="nw">3<var>x</var> − 2</span>. Дальше не упрощается: 3<var>x</var> и 2 — разного вида, их не сложить.</p>
+  <p>Вся запись в тетради выглядит так:</p>
+  <div class="formula"><span class="nw">(5<var>x</var> − 1) − (2<var>x</var> + 1)</span> <span class="nw">= 5<var>x</var> − 1&nbsp;−&nbsp;2<var>x</var> − 1</span> <span class="nw">= 3<var>x</var> − 2</span></div>
+  <div class="note idea"><b>Приём с подчёркиванием</b>Когда скобки убраны, подчеркни каждое слагаемое с буквой прямой чертой, а каждое число — волнистой. Подчёркивай вместе со знаком перед ним. Потом собери отдельно то, что с прямой чертой, и то, что с волнистой. Так ни одно слагаемое не потеряется.</div>
+  <p>В задании 10 встречаются четыре непривычных случая. Посмотри на них заранее.</p>
+  <div class="table-wrap">
+    <table class="stack-sm">
+      <thead><tr><th>Случай</th><th>Пример</th><th>Что с этим делать</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Буква исчезла</th><td data-label="Пример"><span class="nw"><var>x</var> − <var>x</var> = 0</span></td><td data-label="Что с этим делать">Был один икс, один забрали. Ничего не осталось. Если рядом есть другие слагаемые, ноль не пишем: <span class="nw">0&nbsp;+&nbsp;2</span> — это просто 2. Ответ может быть просто числом.</td></tr>
+        <tr><th scope="row">Одна штука</th><td data-label="Пример"><var>x</var> — это 1<var>x</var></td><td data-label="Что с этим делать">Единицу перед буквой не пишут, но она там есть. <span class="nw">7<var>a</var> − 6<var>a</var> = 1<var>a</var></span>, пишем <var>a</var>.</td></tr>
+        <tr><th scope="row">Забрали больше, чем было</th><td data-label="Пример"><span class="nw">2<var>x</var> − <var>x</var> − 2<var>x</var> = −<var>x</var></span></td><td data-label="Что с этим делать">Считаем числа перед буквой: <span class="nw">2&nbsp;−&nbsp;1&nbsp;−&nbsp;2 = −1</span>. Получается −1<var>x</var>, пишем −<var>x</var>.</td></tr>
+        <tr><th scope="row">Ответ начинается с минуса</th><td data-label="Пример"><span class="nw">−<var>x</var> + 4</span></td><td data-label="Что с этим делать">Это нормальный ответ. Его можно записать и так: <span class="nw">4 − <var>x</var></span>. Это одно и то же.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>С числами без букв бывает так же. <span class="nw">−4&nbsp;+&nbsp;1 = −3</span>: был долг 4&nbsp;€, один евро вернул — долг стал 3&nbsp;€. Если такие примеры идут тяжело, загляни в уроки <a href="../temas/enteros.html#leccion-2">«Сложение целых»</a> и <a href="../temas/enteros.html#leccion-3">«Вычитание — это прибавить противоположное»</a>.</p>
+
+  <h3 id="blok-5">Блок 5. Как проверить себя: подставь число</h3>
+  <p>Буква — это число, которое мы пока не знаем. Значит, вместо неё можно подставить любое число и посчитать.</p>
+  <p>Если скобки убраны правильно, запись со скобками и твой ответ дают одно и то же число. При любом <var>x</var>.</p>
+  <p>Проверим пункт c). Возьмём <span class="nw"><var>x</var> = 10</span>. Между числом и буквой спрятано умножение, поэтому 5<var>x</var> — это <span class="nw">5&nbsp;·&nbsp;10</span>.</p>
+  <ul>
+    <li><b>Как на листе:</b> <span class="nw">(5&nbsp;·&nbsp;10&nbsp;−&nbsp;1) − (2&nbsp;·&nbsp;10&nbsp;+&nbsp;1)</span> <span class="nw">= 49&nbsp;−&nbsp;21</span> <span class="nw">= 28</span>.</li>
+    <li><b>Наш ответ:</b> <span class="nw">3&nbsp;·&nbsp;10&nbsp;−&nbsp;2</span> <span class="nw">= 30&nbsp;−&nbsp;2</span> <span class="nw">= 28</span>.</li>
+  </ul>
+  <p>28 и 28. Совпало — ответ прошёл проверку. Для полной уверенности проверь ещё одно число, например <span class="nw"><var>x</var> = 3</span>.</p>
+  <p>А если бы мы ошиблись? Пусть в пункте b) кто-то написал 8<var>x</var> вместо <span class="nw">5<var>x</var> + 3</span>. Проверяем при <span class="nw"><var>x</var> = 10</span>.</p>
+  <ul>
+    <li><b>Как на листе:</b> <span class="nw">3&nbsp;·&nbsp;10 + (2&nbsp;·&nbsp;10&nbsp;+&nbsp;3)</span> <span class="nw">= 30&nbsp;+&nbsp;23</span> <span class="nw">= 53</span>.</li>
+    <li><b>Ответ 8<var>x</var>:</b> <span class="nw">8&nbsp;·&nbsp;10 = 80</span>.</li>
+  </ul>
+  <p>53 и 80. Не совпало. Значит, в ответе ошибка. А вот <span class="nw">5<var>x</var> + 3</span> даёт <span class="nw">5&nbsp;·&nbsp;10&nbsp;+&nbsp;3 = 53</span> — верно.</p>
+  <div class="note watch"><b>Какое число брать</b>Бери 10, 3 или 5. Не бери 0 и 1: с ними неверный ответ иногда случайно совпадает с верным. Например, при <span class="nw"><var>x</var> = 1</span> и <span class="nw">5<var>x</var> + 3</span>, и 8<var>x</var> дают 8.</div>
+  <p>Теперь фокус. Посмотри на пункт a): <span class="nw"><var>x</var> − (<var>x</var> − 2)</span>. Подставим разные числа.</p>
+  <div class="table-wrap">
+    <table class="stack-sm">
+      <thead><tr><th>Число <var>x</var></th><th>Считаем <span class="nw"><var>x</var> − (<var>x</var> − 2)</span></th><th>Получилось</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="nw"><var>x</var> = 5</span></th><td data-label="Считаем x − (x − 2)"><span class="nw">5 − (5&nbsp;−&nbsp;2)</span> <span class="nw">= 5&nbsp;−&nbsp;3</span></td><td data-label="Получилось">2</td></tr>
+        <tr><th scope="row"><span class="nw"><var>x</var> = 10</span></th><td data-label="Считаем x − (x − 2)"><span class="nw">10 − (10&nbsp;−&nbsp;2)</span> <span class="nw">= 10&nbsp;−&nbsp;8</span></td><td data-label="Получилось">2</td></tr>
+        <tr><th scope="row"><span class="nw"><var>x</var> = 100</span></th><td data-label="Считаем x − (x − 2)"><span class="nw">100 − (100&nbsp;−&nbsp;2)</span> <span class="nw">= 100&nbsp;−&nbsp;98</span></td><td data-label="Получилось">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Какое число ни возьми — выходит 2. Почему? В скобке стоит число, которое на 2 меньше, чем <var>x</var>. Если от числа отнять «на 2 меньше», всегда останется 2. Поэтому в ответе буквы нет совсем: <span class="nw"><var>x</var> − (<var>x</var> − 2) = 2</span>.</p>
+</section>
+
+<section id="zadaniya">
+  <h2 data-toc="Задания">Решаем такие задания</h2>
+  <p>Это пункты задания 10 с листа: <span lang="es">«Opera y simplifica eliminando los paréntesis adecuadamente»</span> — «Выполни действия и упрости, правильно убрав скобки». Идём в том же порядке, что на листе. Сначала попробуй сам на листочке. Потом открывай шаги по одному и сравнивай.</p>
+
+  <h3 id="zadanie-1">Задание 1. Пункт a): минус перед скобкой</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>10&nbsp;a)&nbsp;<span class="nw"><var>x</var> − (<var>x</var> − 2) =</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Знак перед скобкой.</b> Перед скобкой минус. Значит, работает правило 2: меняем каждый знак внутри.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>Невидимый плюс.</b> В скобке два слагаемых: <var>x</var> и 2. Перед <var>x</var> знака нет — там плюс. Перед 2 стоит минус. Читаем скобку так: <span class="nw">(+<var>x</var> − 2)</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>Убираем скобки.</b> «+<var>x</var>» превращается в «−<var>x</var>». «−2» превращается в «+2». Первый <var>x</var> стоит снаружи, его не трогаем. Получается <span class="nw"><var>x</var> − <var>x</var> + 2</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>С буквой.</b> <span class="nw"><var>x</var> − <var>x</var> = 0</span>. Был один икс, один забрали. Буква исчезла.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>Числа.</b> Остаётся +2. Ноль не пишем.</p></div>
+    <div class="step"><span class="tag">Запись в тетради</span><p><span class="nw"><var>x</var> − (<var>x</var> − 2)</span> <span class="nw">= <var>x</var> − <var>x</var> + 2</span> <span class="nw">= 2</span>.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Пусть <span class="nw"><var>x</var> = 10</span>. Как на листе: <span class="nw">10 − (10&nbsp;−&nbsp;2)</span> <span class="nw">= 10&nbsp;−&nbsp;8</span> <span class="nw">= 2</span>. В ответе тоже 2. Сошлось.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="boxed">2</span>. Просто число, без буквы. Так бывает.</p></div>
+  </div>
+
+  <h3 id="zadanie-2">Задание 2. Пункт b): плюс перед скобкой</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>10&nbsp;b)&nbsp;<span class="nw">3<var>x</var> + (2<var>x</var> + 3) =</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Знак перед скобкой.</b> Перед скобкой плюс. Работает правило 1: скобки убираем, знаки внутри не трогаем.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>Убираем скобки.</b> <span class="nw">3<var>x</var> + 2<var>x</var> + 3</span>. У 2<var>x</var> был невидимый плюс. Теперь он стоит между 3<var>x</var> и 2<var>x</var>, и его видно.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>С буквой.</b> <span class="nw">3<var>x</var> + 2<var>x</var> = 5<var>x</var></span>. Три коробки и ещё две коробки — пять коробок.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>Числа.</b> Число одно: +3. Складывать его не с чем.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>Дальше нельзя.</b> 5<var>x</var> и 3 — разного вида. Пять коробок и три конфеты не превращаются в «восемь чего-то». <span class="nw">5<var>x</var> + 3</span> — это и есть ответ. Не 8<var>x</var>.</p></div>
+    <div class="step"><span class="tag">Запись в тетради</span><p><span class="nw">3<var>x</var> + (2<var>x</var> + 3)</span> <span class="nw">= 3<var>x</var> + 2<var>x</var> + 3</span> <span class="nw">= 5<var>x</var> + 3</span>.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Пусть <span class="nw"><var>x</var> = 10</span>. Как на листе: <span class="nw">30 + (20&nbsp;+&nbsp;3)</span> <span class="nw">= 30&nbsp;+&nbsp;23</span> <span class="nw">= 53</span>. Наш ответ: <span class="nw">5&nbsp;·&nbsp;10&nbsp;+&nbsp;3 = 53</span>. Сошлось.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="boxed"><span class="nw">5<var>x</var> + 3</span></span></p></div>
+  </div>
+
+  <h3 id="zadanie-3">Задание 3. Пункт c): скобка в начале строки и минус перед второй</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>10&nbsp;c)&nbsp;<span class="nw">(5<var>x</var> − 1) − (2<var>x</var> + 1) =</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Сколько скобок.</b> Две. С каждой разбираемся отдельно, слева направо.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>Первая скобка.</b> Перед ней ничего нет. «Ничего» в начале строки — это плюс. Просто убираем скобки: <span class="nw">5<var>x</var> − 1</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>Вторая скобка.</b> Перед ней минус. Читаем её с невидимым плюсом: <span class="nw">(+2<var>x</var> + 1)</span>. Меняем оба знака: <span class="nw">−2<var>x</var> − 1</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>Вся строка без скобок.</b> <span class="nw">5<var>x</var> − 1&nbsp;−&nbsp;2<var>x</var> − 1</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>С буквой.</b> <span class="nw">5<var>x</var> − 2<var>x</var> = 3<var>x</var></span>.</p></div>
+    <div class="step"><span class="tag">Шаг 6</span><p><b>Числа.</b> <span class="nw">−1&nbsp;−&nbsp;1 = −2</span>. Два раза по «минус один». Не ноль: единицы здесь не съедают друг друга, обе со знаком минус.</p></div>
+    <div class="step"><span class="tag">Запись в тетради</span><p><span class="nw">(5<var>x</var> − 1) − (2<var>x</var> + 1)</span> <span class="nw">= 5<var>x</var> − 1&nbsp;−&nbsp;2<var>x</var> − 1</span> <span class="nw">= 3<var>x</var> − 2</span>.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Пусть <span class="nw"><var>x</var> = 10</span>. Как на листе: <span class="nw">(50&nbsp;−&nbsp;1) − (20&nbsp;+&nbsp;1)</span> <span class="nw">= 49&nbsp;−&nbsp;21</span> <span class="nw">= 28</span>. Наш ответ: <span class="nw">3&nbsp;·&nbsp;10&nbsp;−&nbsp;2 = 28</span>. Сошлось.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="boxed"><span class="nw">3<var>x</var> − 2</span></span></p></div>
+  </div>
+
+  <h3 id="zadanie-4">Задание 4. Пункт e): две скобки с минусом</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>10&nbsp;e)&nbsp;<span class="nw">2<var>x</var> − (<var>x</var> − 3) − (2<var>x</var> − 1) =</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Что стоит снаружи.</b> В начале стоит 2<var>x</var> без скобок. Его переписываем как есть.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>Первая скобка.</b> Перед ней минус. Внутри <span class="nw">(+<var>x</var> − 3)</span>. Меняем оба знака: <span class="nw">−<var>x</var> + 3</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>Вторая скобка.</b> Перед ней тоже минус. Внутри <span class="nw">(+2<var>x</var> − 1)</span>. Меняем оба знака: <span class="nw">−2<var>x</var> + 1</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>Вся строка без скобок.</b> <span class="nw">2<var>x</var> − <var>x</var> + 3&nbsp;−&nbsp;2<var>x</var> + 1</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>С буквой.</b> <span class="nw">2<var>x</var> − <var>x</var> − 2<var>x</var></span>. Идём по порядку. <span class="nw">2<var>x</var> − <var>x</var> = <var>x</var></span>: было два икса, один забрали. Потом <span class="nw"><var>x</var> − 2<var>x</var></span>: остался один икс, а забрать надо два. Одного не хватает. Получается −<var>x</var>.</p></div>
+    <div class="step"><span class="tag">Шаг 6</span><p><b>То же самое числами.</b> Считаем числа перед буквой: <span class="nw">2&nbsp;−&nbsp;1&nbsp;−&nbsp;2 = −1</span>. Значит, −1<var>x</var>. Единицу не пишем: −<var>x</var>.</p></div>
+    <div class="step"><span class="tag">Шаг 7</span><p><b>Числа.</b> +3 и +1. Вместе 4.</p></div>
+    <div class="step"><span class="tag">Запись в тетради</span><p><span class="nw">2<var>x</var> − (<var>x</var> − 3) − (2<var>x</var> − 1)</span> <span class="nw">= 2<var>x</var> − <var>x</var> + 3&nbsp;−&nbsp;2<var>x</var> + 1</span> <span class="nw">= −<var>x</var> + 4</span>.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Пусть <span class="nw"><var>x</var> = 3</span>. Как на листе: <span class="nw">6 − (3&nbsp;−&nbsp;3) − (6&nbsp;−&nbsp;1)</span> <span class="nw">= 6&nbsp;−&nbsp;0&nbsp;−&nbsp;5</span> <span class="nw">= 1</span>. Наш ответ: <span class="nw">−3&nbsp;+&nbsp;4 = 1</span>. Сошлось.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="boxed"><span class="nw">−<var>x</var> + 4</span></span>. Можно записать и так: <span class="nw">4 − <var>x</var></span>. Оба варианта верные.</p></div>
+  </div>
+
+  <h3 id="zadanie-5">Задание 5. Пункт g): три скобки</h3>
+  <div class="steps">
+    <div class="step"><span class="tag">Задание</span><p>10&nbsp;g)&nbsp;<span class="nw">(<var>x</var> − 2) + (2<var>x</var> + 3) − (5<var>x</var> − 1) =</span></p></div>
+    <div class="step"><span class="tag">Шаг 1</span><p><b>Сколько скобок.</b> Три. Перед каждой смотрим на знак.</p></div>
+    <div class="step"><span class="tag">Шаг 2</span><p><b>Первая скобка.</b> Стоит в начале строки. Перед ней «ничего», то есть плюс. Убираем: <span class="nw"><var>x</var> − 2</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 3</span><p><b>Вторая скобка.</b> Перед ней плюс. Знаки не трогаем: <span class="nw">+ 2<var>x</var> + 3</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 4</span><p><b>Третья скобка.</b> Перед ней минус. Внутри <span class="nw">(+5<var>x</var> − 1)</span>. Меняем оба знака: <span class="nw">−5<var>x</var> + 1</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 5</span><p><b>Вся строка без скобок.</b> <span class="nw"><var>x</var> − 2&nbsp;+&nbsp;2<var>x</var> + 3&nbsp;−&nbsp;5<var>x</var> + 1</span>.</p></div>
+    <div class="step"><span class="tag">Шаг 6</span><p><b>С буквой.</b> <span class="nw"><var>x</var> + 2<var>x</var> − 5<var>x</var></span>. Числа перед буквой: <span class="nw">1&nbsp;+&nbsp;2&nbsp;−&nbsp;5</span>. Сначала <span class="nw">1&nbsp;+&nbsp;2 = 3</span>. Потом <span class="nw">3&nbsp;−&nbsp;5 = −2</span>: есть три, забрать надо пять, двух не хватает. Получается −2<var>x</var>.</p></div>
+    <div class="step"><span class="tag">Шаг 7</span><p><b>Числа.</b> <span class="nw">−2&nbsp;+&nbsp;3&nbsp;+&nbsp;1</span>. Сначала <span class="nw">−2&nbsp;+&nbsp;3 = 1</span>: долг 2&nbsp;€, принесли 3&nbsp;€ — остался 1&nbsp;€. Потом <span class="nw">1&nbsp;+&nbsp;1 = 2</span>.</p></div>
+    <div class="step"><span class="tag">Запись в тетради</span><p><span class="nw">(<var>x</var> − 2) + (2<var>x</var> + 3) − (5<var>x</var> − 1)</span> <span class="nw">= <var>x</var> − 2&nbsp;+&nbsp;2<var>x</var> + 3&nbsp;−&nbsp;5<var>x</var> + 1</span> <span class="nw">= −2<var>x</var> + 2</span>.</p></div>
+    <div class="step"><span class="tag">Проверка</span><p>Пусть <span class="nw"><var>x</var> = 3</span>. Как на листе: <span class="nw">(3&nbsp;−&nbsp;2) + (6&nbsp;+&nbsp;3) − (15&nbsp;−&nbsp;1)</span> <span class="nw">= 1&nbsp;+&nbsp;9&nbsp;−&nbsp;14</span> <span class="nw">= −4</span>. Наш ответ: <span class="nw">−2&nbsp;·&nbsp;3&nbsp;+&nbsp;2</span> <span class="nw">= −6&nbsp;+&nbsp;2</span> <span class="nw">= −4</span>. Сошлось.</p></div>
+    <div class="step"><span class="tag">Ответ</span><p><span class="boxed"><span class="nw">−2<var>x</var> + 2</span></span>. Можно записать и так: <span class="nw">2&nbsp;−&nbsp;2<var>x</var></span>.</p></div>
+  </div>
+
+  <h3 id="sam">Теперь сам: пункты d) и f)</h3>
+  <p>Остались два пункта: d)&nbsp;<span class="nw">(7<var>a</var> − 4) + (1&nbsp;−&nbsp;6<var>a</var>)</span> и f)&nbsp;<span class="nw">4<var>a</var> − (2<var>a</var> − 1) + 5<var>a</var> − (4<var>a</var> − 2)</span>. В них вместо <var>x</var> стоит буква <var>a</var>. Правила те же: буква может быть любой.</p>
+  <p>Подсказка к d): перед обеими скобками плюс — у первой невидимый, у второй написанный. Подсказка к f): скобок две, перед обеими минус, а 4<var>a</var> и 5<var>a</var> стоят снаружи.</p>
+  <p>Реши их сам. Потом открой ответы и сравни.</p>
+
+  <details class="more" id="otvety">
+    <summary>Ответы ко всем пунктам листа</summary>
+    <p>В каждой строке три записи: как на листе, без скобок и короткий ответ.</p>
+    <ul>
+      <li>a)&nbsp;<span class="nw"><var>x</var> − (<var>x</var> − 2)</span> <span class="nw">= <var>x</var> − <var>x</var> + 2</span> <span class="nw">= 2</span></li>
+      <li>b)&nbsp;<span class="nw">3<var>x</var> + (2<var>x</var> + 3)</span> <span class="nw">= 3<var>x</var> + 2<var>x</var> + 3</span> <span class="nw">= 5<var>x</var> + 3</span></li>
+      <li>c)&nbsp;<span class="nw">(5<var>x</var> − 1) − (2<var>x</var> + 1)</span> <span class="nw">= 5<var>x</var> − 1&nbsp;−&nbsp;2<var>x</var> − 1</span> <span class="nw">= 3<var>x</var> − 2</span></li>
+      <li>d)&nbsp;<span class="nw">(7<var>a</var> − 4) + (1&nbsp;−&nbsp;6<var>a</var>)</span> <span class="nw">= 7<var>a</var> − 4&nbsp;+&nbsp;1&nbsp;−&nbsp;6<var>a</var></span> <span class="nw">= <var>a</var> − 3</span></li>
+      <li>e)&nbsp;<span class="nw">2<var>x</var> − (<var>x</var> − 3) − (2<var>x</var> − 1)</span> <span class="nw">= 2<var>x</var> − <var>x</var> + 3&nbsp;−&nbsp;2<var>x</var> + 1</span> <span class="nw">= −<var>x</var> + 4</span></li>
+      <li>f)&nbsp;<span class="nw">4<var>a</var> − (2<var>a</var> − 1) + 5<var>a</var> − (4<var>a</var> − 2)</span> <span class="nw">= 4<var>a</var> − 2<var>a</var> + 1&nbsp;+&nbsp;5<var>a</var> − 4<var>a</var> + 2</span> <span class="nw">= 3<var>a</var> + 3</span></li>
+      <li>g)&nbsp;<span class="nw">(<var>x</var> − 2) + (2<var>x</var> + 3) − (5<var>x</var> − 1)</span> <span class="nw">= <var>x</var> − 2&nbsp;+&nbsp;2<var>x</var> + 3&nbsp;−&nbsp;5<var>x</var> + 1</span> <span class="nw">= −2<var>x</var> + 2</span></li>
+    </ul>
+    <p><b>Пояснение к d).</b> Перед обеими скобками плюс, знаки не меняем. С буквой: <span class="nw">7<var>a</var> − 6<var>a</var> = 1<var>a</var></span>, пишем <var>a</var>. Числа: <span class="nw">−4&nbsp;+&nbsp;1 = −3</span>.</p>
+    <p><b>Пояснение к f).</b> Перед обеими скобками минус. Из <span class="nw">(2<var>a</var> − 1)</span> получается <span class="nw">−2<var>a</var> + 1</span>. Из <span class="nw">(4<var>a</var> − 2)</span> получается <span class="nw">−4<var>a</var> + 2</span>. Слагаемое <span class="nw">+ 5<var>a</var></span> стоит снаружи, его знак не меняется. С буквой: <span class="nw">4&nbsp;−&nbsp;2&nbsp;+&nbsp;5&nbsp;−&nbsp;4 = 3</span>, это 3<var>a</var>. Числа: <span class="nw">1&nbsp;+&nbsp;2 = 3</span>.</p>
+    <p><b>Пояснение к ответам с минусом.</b> Ответы в e) и g) можно записать по-другому: <span class="nw">4 − <var>x</var></span> и <span class="nw">2&nbsp;−&nbsp;2<var>x</var></span>. Это то же самое.</p>
+  </details>
+
+  <details class="more">
+    <summary>Ещё шесть примеров для тренировки</summary>
+    <p>Таких примеров на листе нет. Они для тренировки. Убери скобки и упрости.</p>
+    <div class="steps">
+      <div class="step"><span class="tag">Примеры</span>
+        <ol>
+          <li><span class="nw">5<var>x</var> + (<var>x</var> + 4)</span></li>
+          <li><span class="nw">8 − (3 − <var>x</var>)</span></li>
+          <li><span class="nw">6<var>a</var> − (2<var>a</var> + 5)</span></li>
+          <li><span class="nw">(3<var>x</var> + 2) − (<var>x</var> − 6)</span></li>
+          <li><span class="nw">2<var>x</var> − (5<var>x</var> − 1)</span></li>
+          <li><span class="nw">(<var>a</var> + 4) − (<var>a</var> − 1) + (2<var>a</var> − 5)</span></li>
+        </ol>
+      </div>
+      <div class="step"><span class="tag">Ответы</span>
+        <ol>
+          <li><span class="nw">5<var>x</var> + <var>x</var> + 4</span> <span class="nw">= 6<var>x</var> + 4</span></li>
+          <li><span class="nw">8&nbsp;−&nbsp;3 + <var>x</var> = <var>x</var> + 5</span></li>
+          <li><span class="nw">6<var>a</var> − 2<var>a</var> − 5</span> <span class="nw">= 4<var>a</var> − 5</span></li>
+          <li><span class="nw">3<var>x</var> + 2 − <var>x</var> + 6</span> <span class="nw">= 2<var>x</var> + 8</span></li>
+          <li><span class="nw">2<var>x</var> − 5<var>x</var> + 1</span> <span class="nw">= −3<var>x</var> + 1</span></li>
+          <li><span class="nw"><var>a</var> + 4 − <var>a</var> + 1&nbsp;+&nbsp;2<var>a</var> − 5</span> <span class="nw">= 2<var>a</var></span>. Числа: <span class="nw">4&nbsp;+&nbsp;1&nbsp;−&nbsp;5 = 0</span>, поэтому в ответе осталась только буква.</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="video">
+  <h2 data-toc="Видео">Видео на русском</h2>
+  <div class="note watch yt-tips"><b>Как смотреть эти видео</b>
+    <ul>
+      <li>Смотри кусочками: посмотрел одно правило — поставь на паузу и повтори его своими словами.</li>
+      <li>Если в ролике реклама — пропусти её.</li>
+      <li>Видео остановится само там, где начинается другая тема.</li>
+    </ul>
+  </div>
+  <p>Тема в российской школе называется «Раскрытие скобок», это 6 класс. Рядом с ней идёт тема «Приведение подобных слагаемых».</p>
+  <details class="more">
+    <summary>Как говорят в русских видео</summary>
+    <ul>
+      <li>Убрать скобки по-русски — «раскрыть скобки». Это то же, что <span lang="es">eliminar los paréntesis</span>.</li>
+      <li>Слагаемое — это <span lang="es">término</span>. Подобные слагаемые — <span lang="es">términos semejantes</span>. «Привести подобные слагаемые» — <span lang="es">reducir términos semejantes</span>: собрать слагаемые одного вида.</li>
+      <li>Число перед буквой в русских видео называют «коэффициент» (<span lang="es">coeficiente</span>). В 5<var>x</var> коэффициент — это 5.</li>
+      <li>Учитель может говорить «меняем знаки на противоположные». Это наше «каждый знак наоборот».</li>
+      <li>В русских видео чаще берут буквы <var>a</var>, <var>b</var>, <var>c</var>. На твоём листе — <var>x</var> и <var>a</var>. Буква может быть любой.</li>
+      <li>«Правило фонтанчика» — это когда число умножают на скобку (<span lang="es">propiedad distributiva</span>). Это тема следующей страницы.</li>
+    </ul>
+  </details>
+  <div class="yt" data-yt="df-i1UoQMXc" data-start="0" data-end="488" data-title="Раскрытие скобок и подобные слагаемые – объясняю просто!" data-channel="Математика Без Воды | 6 класс" data-dur="9:33"></div>
+  <p class="yt-why">Здесь оба правила называют по-русски и показывают на примерах. Это наши блоки 2 и 3. Потом после скобок собирают слагаемые с буквой и числа — как в нашем блоке 4 про два кармана.</p>
+  <ul class="yt-times">
+    <li><b>0:18</b> — перед скобкой плюс: знаки не меняем</li>
+    <li><b>1:26</b> — перед скобкой минус: знаки меняем</li>
+    <li><b>2:39</b> — число перед скобкой (это следующая страница)</li>
+    <li><b>4:17</b> — подобные слагаемые: <span class="nw">10<var>x</var> + 7<var>x</var> = 17<var>x</var></span></li>
+    <li><b>6:37</b> — тренируемся: <span class="nw">2<var>x</var> − 3<var>y</var> − 11<var>x</var> + 8<var>y</var></span></li>
+    <li><b>7:15</b> — пример как на листе: <span class="nw">14<var>x</var> − (<var>x</var> − 1) + (2<var>x</var> + 6)</span> <span class="nw">= 15<var>x</var> + 7</span></li>
+  </ul>
+  <p>Кусок с 2:39 до 4:17 можно перемотать. В 6:22 автор секунд 15 рассказывает про свою рабочую тетрадь — это тоже можно пропустить. Последний пример <span class="nw">14<var>x</var> − (<var>x</var> − 1) + (2<var>x</var> + 6)</span> — ровно как пункты листа: минус перед одной скобкой, плюс перед другой.</p>
+  <p>В начале ролика встретятся скобки, где первое слагаемое уже с минусом: <span class="nw">18 − (−5&nbsp;−&nbsp;10)</span>. Правило то же: минус перед скобкой меняет каждый знак, и этот минус тоже. Получается <span class="nw">18&nbsp;+&nbsp;5&nbsp;+&nbsp;10 = 33</span>.</p>
+  <div class="yt" data-yt="ZwOMaxZI2bU" data-start="0" data-end="268" data-title="Раскрытие скобок. 6 класс." data-channel="MEKTEП OnLine MATEMATИKA" data-dur="12:59"></div>
+  <p class="yt-why">Спокойный школьный урок. Одну и ту же запись учительница пишет дважды — с плюсом и с минусом перед скобкой. Сразу видно, что меняется. Сравни со своим листом: правило то же.</p>
+  <ul class="yt-times">
+    <li><b>1:05</b> — плюс: <span class="nw">5<var>a</var> + (3<var>b</var> − 3<var>c</var>)</span> <span class="nw">= 5<var>a</var> + 3<var>b</var> − 3<var>c</var></span></li>
+    <li><b>2:35</b> — минус: <span class="nw">5<var>a</var> − (3<var>b</var> − 3<var>c</var>)</span> <span class="nw">= 5<var>a</var> − 3<var>b</var> + 3<var>c</var></span></li>
+    <li><b>4:10</b> — обе строки рядом</li>
+  </ul>
+  <p>Время примерное. Первую минуту учительница говорит без записей на доске. Подобных слагаемых в этом куске нет: их смотри в первом видео.</p>
+</section>
+
+<section id="slovar">
+  <h2 data-toc="Слова">Словарик темы</h2>
+  <div class="table-wrap">
+    <table class="vocab">
+      <thead><tr><th>Русский</th><th>Español</th><th>Valencià</th></tr></thead>
+      <tbody>
+        <tr><td>рабочий лист</td><td lang="es">ficha</td><td lang="ca">fitxa</td></tr>
+        <tr><td>скобки</td><td lang="es">paréntesis</td><td lang="ca">parèntesis</td></tr>
+        <tr><td>убрать (раскрыть) скобки</td><td lang="es">eliminar (quitar) los paréntesis</td><td lang="ca">eliminar (llevar) els parèntesis</td></tr>
+        <tr><td>правильно, как положено</td><td lang="es">adecuadamente</td><td lang="ca">adequadament</td></tr>
+        <tr><td>выполни действия и упрости</td><td lang="es">opera y simplifica</td><td lang="ca">opera i simplifica</td></tr>
+        <tr><td>знак</td><td lang="es">signo</td><td lang="ca">signe</td></tr>
+        <tr><td>знак перед скобкой</td><td lang="es">signo delante del paréntesis</td><td lang="ca">signe davant del parèntesi</td></tr>
+        <tr><td>поменять знак</td><td lang="es">cambiar el signo</td><td lang="ca">canviar el signe</td></tr>
+        <tr><td>противоположный</td><td lang="es">opuesto</td><td lang="ca">oposat</td></tr>
+        <tr><td>слагаемое, член</td><td lang="es">término</td><td lang="ca">terme</td></tr>
+        <tr><td>подобные слагаемые</td><td lang="es">términos semejantes</td><td lang="ca">termes semblants</td></tr>
+        <tr><td>привести подобные слагаемые</td><td lang="es">reducir términos semejantes</td><td lang="ca">reduir termes semblants</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Лист напечатан только по-испански. Валенсийские слова — на случай, если учитель скажет их на уроке. Слово <span lang="es">«paréntesis»</span> по-испански одинаково пишется для одной скобки и для нескольких. В примерах с одними числами слагаемое называют <span lang="es">«sumando»</span> (по-валенсийски <span lang="ca">«sumand»</span>). В алгебре про куски записи с буквами говорят <span lang="es">«término»</span>.</p>
+</section>
+
+<section id="lovushki">
+  <h2 data-toc="Ловушки">Ловушки</h2>
+  <p>На этих местах спотыкаются почти все, кто впервые убирает скобки. Посмотри на них заранее.</p>
+
+  <h3>1. Минус поменял только первый знак</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw"><var>x</var> − (<var>x</var> − 2)</span> <span class="nw">= <var>x</var> − <var>x</var> − 2</span>. Знак у <var>x</var> поменяли, а у двойки оставили как был.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Минус перед скобкой меняет знак у каждого слагаемого внутри, сколько бы их ни было: <span class="nw"><var>x</var> − (<var>x</var> − 2)</span> <span class="nw">= <var>x</var> − <var>x</var> + 2</span> <span class="nw">= 2</span>. Вспомни кассу: <span class="nw">10 − (5&nbsp;−&nbsp;2)</span> — это <span class="nw">10&nbsp;−&nbsp;5&nbsp;+&nbsp;2</span>. Сдачу тебе возвращают.</p>
+  </div>
+
+  <h3>2. Перед скобкой плюс, а знаки всё равно поменяли</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw">(7<var>a</var> − 4) + (1&nbsp;−&nbsp;6<var>a</var>)</span> <span class="nw">= 7<var>a</var> − 4&nbsp;−&nbsp;1&nbsp;+&nbsp;6<var>a</var></span>. Перед второй скобкой плюс, но знаки в ней перевернули «на всякий случай».</p>
+    <p class="right"><span class="lbl">Так правильно</span>Плюс перед скобкой ничего не меняет. Скобки просто убираем: <span class="nw">7<var>a</var> − 4&nbsp;+&nbsp;1&nbsp;−&nbsp;6<var>a</var></span> <span class="nw">= <var>a</var> − 3</span>. Знаки меняет только минус.</p>
+  </div>
+
+  <h3>3. Минус дотянулся не до своей скобки</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>В пункте f) поменяли знак у 5<var>a</var>, хотя оно стоит снаружи: <span class="nw">4<var>a</var> − 2<var>a</var> + 1&nbsp;−&nbsp;5<var>a</var> − 4<var>a</var> + 2</span>. Или в пункте c) поменяли знаки в первой скобке: <span class="nw">−5<var>x</var> + 1&nbsp;−&nbsp;2<var>x</var> − 1</span>.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Минус действует только на ту скобку, которая стоит сразу после него, — от открывающей скобки до закрывающей. В f): <span class="nw">4<var>a</var> − 2<var>a</var> + 1&nbsp;+&nbsp;5<var>a</var> − 4<var>a</var> + 2</span> <span class="nw">= 3<var>a</var> + 3</span>. В c) первая скобка стоит в начале строки, перед ней невидимый плюс: <span class="nw">5<var>x</var> − 1&nbsp;−&nbsp;2<var>x</var> − 1</span> <span class="nw">= 3<var>x</var> − 2</span>.</p>
+  </div>
+
+  <h3>4. Сложили букву с числом</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span><span class="nw">3<var>x</var> + 2<var>x</var> + 3 = 8<var>x</var></span>. Сложили всё подряд: <span class="nw">3&nbsp;+&nbsp;2&nbsp;+&nbsp;3</span>.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Складываем только слагаемые одного вида. С буквой: <span class="nw">3<var>x</var> + 2<var>x</var> = 5<var>x</var></span>. Число 3 остаётся отдельно. Ответ: <span class="nw">5<var>x</var> + 3</span>. Пять коробок и три конфеты — это не восемь коробок.</p>
+  </div>
+
+  <h3>5. Потеряли знак, когда собирали числа</h3>
+  <div class="trap">
+    <p class="wrong"><span class="lbl">Так неправильно</span>В строке <span class="nw">5<var>x</var> − 1&nbsp;−&nbsp;2<var>x</var> − 1</span> посчитали числа как <span class="nw">1&nbsp;−&nbsp;1 = 0</span> и написали ответ 3<var>x</var>. Минус перед первой единицей потерялся.</p>
+    <p class="right"><span class="lbl">Так правильно</span>Знак перед слагаемым — его часть. Берём оба числа вместе с их минусами: <span class="nw">−1&nbsp;−&nbsp;1 = −2</span>. Ответ: <span class="nw">3<var>x</var> − 2</span>. Чтобы знак не терялся, подчёркивай слагаемое вместе со знаком перед ним.</p>
+  </div>
+</section>
+
+<section id="proverka">
+  <h2 data-toc="Тест">Проверь себя</h2>
+  <div class="check" data-save="final">
+    <h3>Девять вопросов про скобки</h3>
+    <script type="application/json">
+[
+  {"type":"tf","q":"Верно ли это? 4x + (x − 6) = 4x + x − 6.","answer":true,"hint":"Посмотри на знак перед скобкой. Что он делает со знаками внутри?","solution":"Верно. Перед скобкой плюс, поэтому скобки просто убираем: 4x + (x − 6) = 4x + x − 6. Знаки внутри остались как были. Дальше можно собрать подобные: 5x − 6."},
+  {"type":"number","q":"Посчитай: 20 − (8 − 3).","answer":"15","hint":"Сначала посчитай в скобке: 8 − 3. Потом вычти это из 20.","solution":"8 − 3 = 5, потом 20 − 5 = 15. Без скобок выходит так же: 20 − 8 + 3 = 15. А вот 20 − 8 − 3 = 9 — это уже другой пример."},
+  {"type":"tf","q":"Верно ли это? 9 − (4 + 2) = 9 − 4 + 2.","answer":false,"hint":"Посчитай отдельно то, что слева от знака «=», и то, что справа.","solution":"Неверно. Слева: 9 − 6 = 3. Справа: 5 + 2 = 7. Минус перед скобкой меняет оба знака: 9 − (4 + 2) = 9 − 4 − 2 = 3."},
+  {"type":"choice","q":"Убери скобки: −(x − 5).","options":["−x − 5","−x + 5","x − 5","x + 5"],"answer":1,"hint":"У x в скобке невидимый плюс. Минус перед скобкой меняет каждый знак.","solution":"−(x − 5) = −x + 5. В скобке было +x и −5, стало −x и +5. В записи −x − 5 поменяли только первый знак."},
+  {"type":"choice","q":"Убери скобки и упрости: 5x + (3x − 2).","options":["8x − 2","2x − 2","8x + 2","6x"],"answer":0,"hint":"Перед скобкой плюс — знаки не меняем. Потом собери слагаемые с буквой.","solution":"8x − 2. Перед скобкой плюс, знаки не меняем: 5x + 3x − 2. С буквой: 5x + 3x = 8x. Число −2 остаётся отдельно."},
+  {"type":"number","q":"Убери скобки и упрости: a − (a − 7). Буква исчезнет, останется одно число. Какое?","answer":"7","hint":"Минус меняет оба знака: a − a + 7. Чему равно a − a?","solution":"a − (a − 7) = a − a + 7. Буквы съедают друг друга: a − a = 0. Остаётся 7."},
+  {"type":"choice","q":"Убери скобки и упрости: (4x − 3) − (x + 2).","options":["3x − 1","5x − 5","3x − 5","3x + 5"],"answer":2,"hint":"Первая скобка стоит в начале строки — её просто убираем. Перед второй минус: меняем оба знака.","solution":"3x − 5. Без скобок: 4x − 3 − x − 2. С буквой: 4x − x = 3x. Числа: −3 − 2 = −5. Ответ 3x − 1 получается, если у двойки забыли поменять знак."},
+  {"type":"choice","q":"Убери скобки и упрости: (x − 4) + (2x + 1) − (5x − 6).","options":["−2x − 9","8x + 3","2x + 3","−2x + 3"],"answer":3,"hint":"Три скобки — три знака. Первая и вторая: ничего не меняем. Третья стоит после минуса: меняем оба знака.","solution":"−2x + 3. Без скобок: x − 4 + 2x + 1 − 5x + 6. С буквой: 1 + 2 − 5 = −2, это −2x. Числа: −4 + 1 + 6 = 3."},
+  {"type":"choice","q":"Убери скобки и упрости: 5x − (2x − 4) − (x + 1).","options":["2x + 3","2x − 5","2x + 5","4x + 3"],"answer":0,"hint":"Перед обеими скобками минус. В каждой скобке меняй каждый знак. Не забудь про невидимый плюс.","solution":"2x + 3. Без скобок: 5x − 2x + 4 − x − 1. С буквой: 5 − 2 − 1 = 2, это 2x. Числа: 4 − 1 = 3."}
+]
+    </script>
+  </div>
+</section>
+
+<section id="svyaz">
+  <h2 data-toc="Ещё уроки">Связанные уроки</h2>
+  <div class="related">
+    <a href="../temas/algebra.html#leccion-6"><b>Алгебра · урок 6</b><span>Скобка и квадрат суммы: минус перед скобкой меняет каждый знак внутри</span></a>
+    <a href="../temas/algebra.html#leccion-4"><b>Алгебра · урок 4</b><span>Сложение подобных: что делать после того, как скобки убраны</span></a>
+    <a href="../temas/enteros.html#leccion-3"><b>Целые числа · урок 3</b><span>Вычитание — это прибавить противоположное: откуда берётся правило про минус</span></a>
+    <a href="../temas/enteros.html#leccion-2"><b>Целые числа · урок 2</b><span>Сложение целых: как считать <span class="nw">−1&nbsp;−&nbsp;1</span> и <span class="nw">−4&nbsp;+&nbsp;1</span></span></a>
+    <a href="../temas/naturales.html#leccion-4"><b>Натуральные числа · урок 4</b><span>Скобки: скобки в примерах с одними числами</span></a>
+  </div>
+</section>
+
+<details class="parents">
+  <summary>Для родителей</summary>
+  <p>Это задание 10 из печатного рабочего листа по алгебре, который раздали в классе в начале декабря (на фото он ещё не решён, даты на нём нет). Лист только на испанском; валенсийские слова на странице — наш перевод на случай, если их скажет учитель. Правила на листе нет: предполагается, что ученик его знает или выведет сам. В российской школе это тема «Раскрытие скобок» и «Приведение подобных слагаемых», 6 класс; в 7 классе её повторяют в начале курса алгебры.</p>
+  <p><b>Как идти по заданию 10.</b> Сначала блоки 1–3 на деньгах, без букв: попросите посчитать <span class="nw">10 − (5&nbsp;−&nbsp;2)</span> двумя способами — со скобками и «как на кассе». Потом пункты листа в таком порядке: b) — плюс, самый простой; a) — минус; c) — две скобки; d) пусть сделает сам; e) — два минуса; f) сам; g) — три скобки. Перед каждой скобкой задавайте одни и те же три вопроса: «Какой знак перед скобкой?», «Какой знак у первого слагаемого внутри?», «Что будет с каждым знаком?». Невидимый плюс полезно первое время дописывать карандашом. Когда скобки убраны, пусть подчеркнёт слагаемые с буквой прямой чертой, а числа — волнистой, вместе со знаками, и соберёт их отдельно. Каждый ответ проверяйте подстановкой: <span class="nw"><var>x</var> = 10</span> или <span class="nw"><var>x</var> = 3</span> в строку с листа и в ответ.</p>
+  <p><b>Как понять, что тема усвоена.</b> Спросите: «Чему равно <span class="nw">−(<var>a</var> − 4)</span>?» (<span class="nw">−<var>a</var> + 4</span>) и «Что делает плюс перед скобкой?» (ничего, скобки просто убираем). Типичные сбои три: меняет знак только у первого слагаемого; меняет знаки и после плюса; правильно убирает скобки, но спотыкается на счёте вроде <span class="nw">−1&nbsp;−&nbsp;1</span> или <span class="nw">3&nbsp;−&nbsp;5</span>. Третье — это не алгебра, а отрицательные числа: тогда вернитесь на десять минут к теме «Целые числа» (ссылки в «Связанных уроках»).</p>
+  <p><b>Что стоит узнать у ребёнка или учителя:</b> на каком задании листа класс сейчас и что из него задано на дом. Следующее задание листа, 11-е (число перед скобкой), разобрано на следующей странице раздела. Задания взяты из рабочего листа Pedro A. Martínez Ortiz (maths4everything.com, лицензия CC BY-NC-SA 4.0); рисунки на странице свои.</p>
+</details>
+
+</main>
+<script src="../assets/js/topics.js"></script>
+<script src="../assets/js/notebook.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script src="../assets/js/notebook-page.js"></script>
+</body>
+</html>
