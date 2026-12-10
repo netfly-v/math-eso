@@ -16,6 +16,7 @@ export const meta = {
 // Перед запуском: tools/prep-photos.sh <batch> [--raw NN] <фото...>
 // args.infra: true — только для самой первой порции (строит каркас раздела); дальше false.
 // args.forceLow: true — продолжить, даже если тема какой-то страницы распознана неуверенно.
+// args.rounds: сколько кругов ревью видео и раскладки (по умолчанию 3; в последнем круге находки только возвращаются).
 
 const A = args || {}
 const ROOT = '/Users/netfly/Projects/math'
@@ -61,7 +62,7 @@ dates — ISO-даты уроков (по датам в тетради); approx:
 `
 
 const PAGE_CONTRACT = `
-КОНТРАКТ СТРАНИЦЫ clase/<slug>.html (эталон — шаблон ${ROOT}/.claude/templates/clase.html, если он уже есть):
+КОНТРАКТ СТРАНИЦЫ clase/<slug>.html (эталон — шаблон ${ROOT}/.claude/templates/clase.html; полные и актуальные правила — ${ROOT}/CLAUDE.md, раздел «Из тетради»: компактная шапка и короткий kicker, data-toc у h2, details.more, table.stack-sm, ul.yt-times, .yt-tips, <code> в тестах, node tools/nw-math.mjs после правок. При расхождении с этим кратким списком прав CLAUDE.md):
 - <body data-page="clase" data-notebook="<slug>">, <main id="content" class="wrap clase">.
 - Скрипты внизу: ../assets/js/topics.js, ../assets/js/notebook.js, ../assets/js/app.js, ../assets/js/quiz.js, ../assets/js/notebook-page.js.
 - Секции <section id="..."> с <h2> внутри, в таком порядке: urok («Что было на уроке»), obyasnyaem («Объясняем с нуля»), zadaniya («Решаем такие задания»), video («Видео на русском»), slovar («Словарик темы»), lovushki («Ловушки»), proverka («Проверь себя»), svyaz («Связанные уроки»); в конце <details class="parents"> «Для родителей». Перед секциями — шапка с h1, ES / VAL, датой урока, «что ты узнаешь».
@@ -450,7 +451,8 @@ ${PAGE_CONTRACT}
 
 const rounds = []
 let lastV = null, lastL = null
-for (let round = 1; round <= 3; round++) {
+const MAXR = A.rounds || 3
+for (let round = 1; round <= MAXR; round++) {
   const [v, l] = await parallel([
     () => (round === 1 || (lastV && lastV.findings.length) ? reviewVideos() : Promise.resolve({ summary: 'без изменений', findings: [] })),
     () => reviewLayout(),
@@ -460,7 +462,7 @@ for (let round = 1; round <= 3; round++) {
   const all = [...lastV.findings, ...lastL.findings].filter(f => f.severity !== 'minor' || round === 1)
   rounds.push({ round, videos: lastV.summary, layout: lastL.summary, count: all.length })
   log('Ревью, круг ' + round + ': находок ' + all.length)
-  if (!all.length || round === 3) break
+  if (!all.length || round === MAXR) break
   const codeF = all.filter(f => f.kind !== 'text')
   const textF = all.filter(f => f.kind === 'text')
   if (codeF.length) {

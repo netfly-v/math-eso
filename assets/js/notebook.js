@@ -87,6 +87,11 @@ window.ESO_NOTEBOOK = {
     { slug: "lenguaje-algebraico", tema: "algebra", order: 1, dates: ["2026-12-01"], approx: true,
       title: "Язык алгебры: буквы вместо чисел", es: "Lenguaje algebraico", val: "Llenguatge algebraic",
       blurb: "Что значат 2b, n + 7 и 6x + 20 и как испанскую фразу превратить в запись с буквой.",
-      related: ["algebra", "fracciones", "naturales"], minutes: 20 }
+      related: ["algebra", "fracciones", "naturales"], minutes: 20 },
+    /* временная шпаргалка к рабочему листу 10.12 — уберётся, когда появятся подробные страницы */
+    { slug: "ficha-algebra", tema: "algebra", order: 9, dates: ["2026-12-10"], approx: true,
+      title: "Лист по алгебре: правила и ответы", es: "Monomios, paréntesis y balanzas", val: "Monomis, parèntesis i balances",
+      blurb: "Шпаргалка к листу: что вписать в серые рамки, как складывать и умножать одночлены, раскрывать скобки и решать весы. Ответы ко всем пунктам.",
+      related: ["algebra", "potencias", "ecuaciones"], minutes: 15 }
   ]
 };
