@@ -121,6 +121,7 @@ function checkRegistry() {
     ["title", "es", "val"].forEach((k) => { if (!t[k]) W.push(`notebook.js: тема ${t.id}: нет поля ${k}`); });
   });
   const seen = new Set();
+  const kickers = new Map();
   pages.forEach((p, i) => {
     if (!p || !p.slug) { E.push(`notebook.js: pages[${i}] без slug`); return; }
     const where = `notebook.js: страница ${p.slug}`;
@@ -136,8 +137,67 @@ function checkRegistry() {
     if (p.minutes != null && typeof p.minutes !== "number") E.push(`${where}: minutes должен быть числом`);
     (p.related || []).forEach((r) => { if (!topicSlugs.has(r)) E.push(`${where}: related "${r}" — нет такой темы в temas/`); });
     if (!fs.existsSync(path.join(ROOT, "clase", p.slug + ".html"))) E.push(`${where}: нет файла clase/${p.slug}.html`);
+    else {
+      const k = checkRegistryPage(p, temas.find((t) => t && t.id === p.tema), where, E, W);
+      if (k) kickers.set(p.slug, k);
+    }
+  });
+  /* kicker у всех страниц одной школьной темы одинаковый */
+  const byTema = new Map();
+  pages.forEach((p) => {
+    const k = p && kickers.get(p.slug);
+    if (!k) return;
+    if (!byTema.has(p.tema)) byTema.set(p.tema, new Map());
+    const m = byTema.get(p.tema);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(p.slug);
+  });
+  byTema.forEach((m, tema) => {
+    if (m.size < 2) return;
+    E.push(`notebook.js: у страниц темы ${tema} разные kicker: ` + [...m].map(([k, slugs]) => `«${k}» (${slugs.join(", ")})`).join("; "));
   });
   return pages;
+}
+
+/* Реестр и шапка страницы говорят одно и то же: минуты (minutes ↔ «20 мин»), даты (dates ↔ «30 октября»;
+   dates: [] ↔ чип «в тетради без даты»), «≈» ↔ approx: true; kicker «Из тетради · …», с «Tema n ·», если у темы есть n.
+   Возвращает текст kicker (его сверяем между страницами одной темы). */
+const MONTHS_GEN = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+function checkRegistryPage(p, tema, where, E, W) {
+  const html = fs.readFileSync(path.join(ROOT, "clase", p.slug + ".html"), "utf8");
+  const plain = (h) => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;|\u00a0/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const headM = html.match(/<header class="clase-head">([\s\S]*?)<\/header>/);
+  if (!headM) return ""; /* шапку проверяет контракт страницы */
+  const head = headM[1];
+  const metaM = head.match(/<p class="clase-meta">([\s\S]*?)<\/p>/);
+  const kickerM = head.match(/<p class="kicker">([\s\S]*?)<\/p>/);
+  let kicker = "";
+  if (kickerM) {
+    kicker = plain(kickerM[1]);
+    const k = kicker;
+    if (!/^Из тетради · /.test(k)) W.push(`${where}: kicker «${k}» — должен начинаться с «Из тетради · »`);
+    if (tema && Number.isInteger(tema.n) && !k.includes(`Tema ${tema.n} · `)) E.push(`${where}: kicker «${k}» — у темы ${tema.id} есть номер, нужно «Из тетради · Tema ${tema.n} · …»`);
+  }
+  if (!metaM) return kicker;
+  const meta = plain(metaM[1]);
+  const mm = meta.match(/(\d+)\s*мин/);
+  if (typeof p.minutes === "number") {
+    if (!mm) E.push(`${where}: minutes: ${p.minutes}, а в .clase-meta нет «${p.minutes} мин» (видно: «${meta}»)`);
+    else if (Number(mm[1]) !== p.minutes) E.push(`${where}: minutes: ${p.minutes}, а в .clase-meta «${mm[0]}»`);
+  }
+  const dates = Array.isArray(p.dates) ? p.dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)) : [];
+  if (!dates.length) {
+    if (!/в тетради без даты/.test(meta)) E.push(`${where}: dates: [], а в .clase-meta нет чипа «в тетради без даты» (видно: «${meta}»)`);
+    return kicker;
+  }
+  dates.forEach((d) => {
+    const day = String(Number(d.slice(8, 10)));
+    const month = MONTHS_GEN[Number(d.slice(5, 7)) - 1];
+    if (!new RegExp(`(^|\\D)${day}(\\D|$)`).test(meta) || !meta.includes(month)) E.push(`${where}: дата ${d} из реестра не видна в .clase-meta (нужно «${day} ${month}», видно: «${meta}»)`);
+  });
+  const approx = meta.includes("≈");
+  if (!!p.approx !== approx) W.push(`${where}: approx: ${!!p.approx}, а в .clase-meta ${approx ? "есть" : "нет"} «≈» (видно: «${meta}»)`);
+  return kicker;
 }
 const registryPages = checkRegistry();
 
@@ -621,11 +681,99 @@ function layoutProbe(opts) {
   });
   if (fracBreaks > 5) (strictSvg ? out.errors : out.warnings).push("…и ещё " + (fracBreaks - 5) + " разорванных выражений с дробями");
 
-  /* Число — знак — число («3 · 3», «18 : 3») или число — единица («5 cm», «0,92 g», «25 %») разорваны по строкам.
-     Разрыв у «=» разрешён: так переносим длинную цепочку. Внутри .nw, code, pre, svg и дробей не ищем.
-     Лечится неразрывным пробелом: node tools/nw-math.mjs (в тестах clase/ его ставит quiz.js). */
-  const NUM_OP = /(?:\d[a-z]|[\d²³])[\s\u00a0]+[·:×+−][\s\u00a0]+\d/g; /* и одночлен: «6x + 20» */
-  const NUM_UNIT = /\d[\s\u00a0]+(?:(?:cm|dm|mm|km|kg|ml|m|g|l)[²³]?(?![A-Za-zÀ-ɏЀ-ӿ])|%|€)/g;
+  /* Операнд — знак — операнд разорваны по строкам: «3 + ⏎ 5», «a − ⏎ 7», «4 · ⏎ (−3)», «x ⏎ − 1», «x⁴ + ⏎ 2».
+     Операнд — цифра, степень ²³⁴…, скобка, π, дробь или короткое латинское слово (x, ab, cm — до 3 букв;
+     «BALANZA 1 · BALANZA 2», «ancho · largo» — не выражение). Те же правила, что у неразрывных пробелов
+     в tools/nw-math.mjs и quiz.js. Символы собираем через все текстовые узлы блока (<var> разбивает текст),
+     дробь — один операнд. Разрыв у «=» разрешён: так переносим длинную цепочку; перенос перед знаком в начале
+     своего .nw («<span class="nw">a + b</span> <span class="nw">+ c</span>») — тоже: звенья расставлены нарочно.
+     Разрыв вплотную к дроби ищет проверка выше. В тестах страниц clase/ — ошибка, в остальном тексте — предупреждение.
+     Лечится неразрывным пробелом: node tools/nw-math.mjs (в тестах его ставит quiz.js). */
+  const MBLK = ".q-text, .opt, .feedback, p, li, td, th, h1, h2, h3, h4, figcaption, .formula, .yt-why, .step, .note, .tetrad, dd, label";
+  const SIGNS = "·:×+−";
+  const SUPS = "¹²³⁰⁴⁵⁶⁷⁸⁹";
+  const LAT = /[A-Za-z]/;
+  const ANY_LETTER = /[A-Za-zÀ-ÖØ-öø-ɏЀ-ӿ]/;
+  const isSpace = (c) => !!c && !c.frac && /[\s   ]/.test(c.ch);
+  const shortWord = (a, j, dir) => {
+    let k = j;
+    while (a[k] && !a[k].frac && LAT.test(a[k].ch)) k += dir;
+    return Math.abs(k - j) <= 3 && !(a[k] && !a[k].frac && ANY_LETTER.test(a[k].ch));
+  };
+  const opndL = (a, j) => {
+    const c = a[j];
+    if (!c) return false;
+    if (c.frac) return true;
+    return /[0-9)π]/.test(c.ch) || SUPS.includes(c.ch) || (LAT.test(c.ch) && shortWord(a, j, -1));
+  };
+  const opndR = (a, j) => {
+    const c = a[j];
+    if (!c) return false;
+    if (c.frac) return true;
+    return /[0-9(−π]/.test(c.ch) || (LAT.test(c.ch) && shortWord(a, j, 1));
+  };
+  const rgO = document.createRange();
+  const boxOf = (c) => {
+    if (c.frac) return c.frac.getBoundingClientRect();
+    rgO.setStart(c.node, c.i);
+    rgO.setEnd(c.node, c.i + 1);
+    const rs = rgO.getClientRects();
+    return rs.length ? rs[0] : null;
+  };
+  const apart = (x, y) => {
+    const a = boxOf(x);
+    const b = boxOf(y);
+    if (!a || !b) return false;
+    return Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) > Math.max(a.height, b.height) * 0.6;
+  };
+  const blocksM = new Map();
+  const twM = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  for (let t = twM.nextNode(); t; t = twM.nextNode()) {
+    const pe = t.parentElement;
+    if (!pe || pe.closest("code, pre, svg, script, style, template")) continue;
+    const blk = pe.closest(MBLK) || pe;
+    let arr = blocksM.get(blk);
+    if (!arr) { arr = []; blocksM.set(blk, arr); }
+    let fr = pe.closest(".frac");
+    while (fr && fr.parentElement && fr.parentElement.closest(".frac")) fr = fr.parentElement.closest(".frac");
+    if (fr) { if (!arr.length || arr[arr.length - 1].frac !== fr) arr.push({ frac: fr }); continue; }
+    for (let i = 0; i < t.nodeValue.length; i++) arr.push({ node: t, i, ch: t.nodeValue[i] });
+  }
+  let opBreaksErr = 0;
+  const strTxt = (a, x, y) => a.slice(Math.max(0, x), Math.min(a.length, y)).map((c) => (c.frac ? fracTxt(c.frac) : c.ch)).join("").replace(/\s+/g, " ").trim();
+  let numBreaks = 0;
+  blocksM.forEach((a, blk) => {
+    if (!a.some((c) => !c.frac && SIGNS.includes(c.ch)) || !visible(blk)) return;
+    const inQuiz = !!blk.closest(".check");
+    for (let k = 1; k < a.length - 1; k++) {
+      const c = a[k];
+      if (c.frac || !SIGNS.includes(c.ch) || !isSpace(a[k - 1]) || !isSpace(a[k + 1])) continue;
+      let l = k - 1;
+      while (isSpace(a[l])) l--;
+      let r = k + 1;
+      while (isSpace(a[r])) r++;
+      if (!opndL(a, l) || !opndR(a, r)) continue;
+      let what = "";
+      if (!a[l].frac && apart(a[l], c)) {
+        const nw = c.node.parentElement.closest(".nw");
+        const intended = nw && !nw.contains(a[l].node) && nw.textContent.trim().startsWith(c.ch);
+        if (!intended) what = strTxt(a, l, l + 1) + " ⏎ " + c.ch + " " + strTxt(a, r, r + 1);
+      } else if (!a[r].frac && apart(c, a[r])) {
+        what = strTxt(a, l, l + 1) + " " + c.ch + " ⏎ " + strTxt(a, r, r + 1);
+      }
+      if (!what) continue;
+      const strict = inQuiz && strictSvg;
+      const n = strict ? ++opBreaksErr : ++numBreaks;
+      if (n > 5) continue;
+      const ctx = strTxt(a, l - 24, r + 14);
+      (strict ? out.errors : out.warnings).push("знак и операнд на разных строках («" + what + "») — нужен &nbsp; (" + (inQuiz ? "в тестах его ставит quiz.js" : "node tools/nw-math.mjs") + "): «…" + ctx + "…» в " + (inQuiz ? "тесте: " : "") + desc(blk).split(" «")[0]);
+    }
+  });
+  if (opBreaksErr > 5) out.errors.push("…и ещё " + (opBreaksErr - 5) + " разрывов «операнд — знак — операнд» в тестах");
+
+  /* Число — единица («5 cm», «0,92 g», «25 %») разорваны по строкам. Внутри .nw, code, pre, svg и дробей не ищем.
+     Лечится неразрывным пробелом: node tools/nw-math.mjs (в тестах его ставит quiz.js). */
+  const NUM_UNIT = /\d[\s ]+(?:(?:cm|dm|mm|km|kg|ml|m|g|l)[²³]?(?![A-Za-zÀ-ɏЀ-ӿ])|%|€)/g;
   const rgN = document.createRange();
   const charBox = (node, i) => {
     rgN.setStart(node, i);
@@ -633,29 +781,26 @@ function layoutProbe(opts) {
     const rs = rgN.getClientRects();
     return rs.length ? rs[0] : null;
   };
-  let numBreaks = 0;
   const twN = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
   for (let t = twN.nextNode(); t; t = twN.nextNode()) {
     const s = t.nodeValue;
     if (!/\d/.test(s)) continue;
     const pe = t.parentElement;
     if (!pe || pe.closest(".nw, code, pre, svg, script, style, .frac") || !visible(pe)) continue;
-    [NUM_OP, NUM_UNIT].forEach((re) => {
-      re.lastIndex = 0;
-      for (let m = re.exec(s); m; m = re.exec(s)) {
-        re.lastIndex = m.index + 1; /* цепочка «2 · 3 · 4»: и «2 · 3», и «3 · 4» */
-        const a = charBox(t, m.index);
-        const z = charBox(t, m.index + m[0].length - 1);
-        if (!a || !z) continue;
-        if (Math.abs((a.top + a.bottom) / 2 - (z.top + z.bottom) / 2) <= Math.max(a.height, z.height) * 0.6) continue;
-        numBreaks += 1;
-        if (numBreaks > 5) continue;
-        const ctx = s.slice(Math.max(0, m.index - 25), m.index + m[0].length + 15).replace(/\s+/g, " ").trim();
-        out.warnings.push((re === NUM_OP ? "число и знак" : "число и единица") + " на разных строках («" + m[0].replace(/[\s\u00a0]+/g, " ") + "») — нужен &nbsp; (node tools/nw-math.mjs): «…" + ctx + "…» в " + desc(blockOf(pe)).split(" «")[0]);
-      }
-    });
+    const re = NUM_UNIT;
+    re.lastIndex = 0;
+    for (let m = re.exec(s); m; m = re.exec(s)) {
+      const a = charBox(t, m.index);
+      const z = charBox(t, m.index + m[0].length - 1);
+      if (!a || !z) continue;
+      if (Math.abs((a.top + a.bottom) / 2 - (z.top + z.bottom) / 2) <= Math.max(a.height, z.height) * 0.6) continue;
+      numBreaks += 1;
+      if (numBreaks > 5) continue;
+      const ctx = s.slice(Math.max(0, m.index - 25), m.index + m[0].length + 15).replace(/\s+/g, " ").trim();
+      out.warnings.push("число и единица на разных строках («" + m[0].replace(/[\s ]+/g, " ") + "») — нужен &nbsp; (node tools/nw-math.mjs): «…" + ctx + "…» в " + desc(blockOf(pe)).split(" «")[0]);
+    }
   }
-  if (numBreaks > 5) out.warnings.push("…и ещё " + (numBreaks - 5) + " разрывов «число — знак / единица»");
+  if (numBreaks > 5) out.warnings.push("…и ещё " + (numBreaks - 5) + " разрывов «операнд — знак / число — единица»");
 
   /* Длина строки на планшете: не больше ~75 знаков (дальше глаз теряет начало следующей).
      Мерим первую строку абзаца (p, li), а у блоков с текстом прямо внутри (.note, .step, .clase-learn) —
@@ -1542,6 +1687,17 @@ async function testReadByScroll(browser, base, pagePath, device, theme, slug, R,
     await page.waitForTimeout(200);
     if (noIO && (await page.evaluate(() => "IntersectionObserver" in window))) R.warn(`${label}: не удалось убрать IntersectionObserver`);
     if (await readNow()) R.error(`${label}: страница отмечена прочитанной сразу при открытии, до прокрутки`);
+    /* прыжок по оглавлению — не чтение: нажали чип «Тест», чуть полистали сам тест — «прочитано» не появляется */
+    const chip = page.locator('.toc a[href="#proverka"]');
+    if (!noIO && (await chip.count())) {
+      await chip.first().click();
+      await page.waitForTimeout(1200);
+      await page.mouse.wheel(0, 300);
+      await page.waitForTimeout(400);
+      if (await readNow()) R.error(`${label}: страница отмечена прочитанной после одного нажатия на чип «Тест» в оглавлении — так её не читали`);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await page.waitForTimeout(150);
+    }
     /* листаем по экрану до «Проверь себя», как пальцем */
     await page.evaluate(async () => {
       const target = document.getElementById("proverka") || document.querySelector("main").lastElementChild;

@@ -81,13 +81,16 @@
   function lastDate(p) {
     return p.dates.length ? p.dates[p.dates.length - 1] : "";
   }
-  /* Страницы от самой свежей даты урока к старой. */
+  /* Страницы от самой свежей даты урока к старой (главная берёт первую, меню — три первые).
+     В один день — по order: сначала начало цепочки объяснений этого урока, с него и стоит начинать.
+     Шпаргалка с ответами (cheatsheet: true) — не объяснение: здесь её нет, она только в разделе clase/. */
   function nbRecent() {
-    return NB.pages.slice().sort(function (a, b) {
+    const lessons = NB.pages.filter(function (p) { return !p.cheatsheet; });
+    return (lessons.length ? lessons : NB.pages.slice()).sort(function (a, b) {
       const da = lastDate(a);
       const db = lastDate(b);
       if (da !== db) return da < db ? 1 : -1;
-      return b.order - a.order;
+      return a.order - b.order;
     });
   }
   /* Группы по школьным темам: сначала тема с самой свежей датой, внутри — по order. */

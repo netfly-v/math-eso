@@ -17,7 +17,9 @@
               [] — даты в тетради не видно (карточка покажет «дата не видна»);
     related — slug'и тем основного курса (temas/<slug>.html);
     minutes — сколько минут читать.
-    blurb   — между числом и единицей или знаком пишем   («1 %», «3.600 kg»): иначе на телефоне
+    cheatsheet — true у шпаргалки с ответами (не объяснение): её нет на главной и в меню, только в разделе.
+              На главной и в меню первой идёт страница с самой свежей датой, в один день — с меньшим order.
+    blurb  — между числом и единицей или знаком пишем   («1 %», «3.600 kg»): иначе на телефоне
               строка рвётся посередине (check-site об этом предупреждает).
 
   Пустой реестр — нормальное состояние: сайт и раздел работают и без записей.
@@ -67,11 +69,11 @@ window.ESO_NOTEBOOK = {
     /* ---------- Объём, литры и плотность ---------- */
     { slug: "volumen-cubo-ortoedro", tema: "volumen", order: 1, dates: ["2026-11-05"], approx: false,
       title: "Объём куба и коробки", es: "Volumen del cubo y del ortoedro", val: "Volum del cub i de l'ortoedre",
-      blurb: "Объём — это число кубиков. Коробка: ширина × длина × высота. Куб: a · a · a = a³.",
+      blurb: "Объём — это число кубиков. Коробка: ширина × длина × высота. Куб: a\u00a0·\u00a0a\u00a0·\u00a0a = a³.",
       related: ["volumen", "potencias", "multiplicacion"], minutes: 20 },
     { slug: "volumen-cilindro", tema: "volumen", order: 2, dates: ["2026-11-05"], approx: false,
       title: "Объём цилиндра", es: "Volumen del cilindro", val: "Volum del cilindre",
-      blurb: "Формула V = π · r² · h: что взять, радиус или диаметр, в каком порядке считать и как записать ответ в cm³, m³ и литрах.",
+      blurb: "Формула V = π\u00a0·\u00a0r²\u00a0·\u00a0h: что взять, радиус или диаметр, в каком порядке считать и как записать ответ в cm³, m³ и литрах.",
       related: ["volumen", "areas", "triangulos", "potencias", "decimales"], minutes: 15 },
     { slug: "unidades-volumen", tema: "volumen", order: 3, dates: ["2026-11-05"], approx: false,
       title: "Единицы объёма и литры", es: "Unidades de volumen y capacidad", val: "Unitats de volum i capacitat",
@@ -86,10 +88,32 @@ window.ESO_NOTEBOOK = {
     /* ---------- Tema 4 · Алгебра ---------- */
     { slug: "lenguaje-algebraico", tema: "algebra", order: 1, dates: ["2026-12-01"], approx: true,
       title: "Язык алгебры: буквы вместо чисел", es: "Lenguaje algebraico", val: "Llenguatge algebraic",
-      blurb: "Что значат 2b, n + 7 и 6x + 20 и как испанскую фразу превратить в запись с буквой.",
+      blurb: "Что значат 2b, n\u00a0+\u00a07 и 6x\u00a0+\u00a020 и как испанскую фразу превратить в запись с буквой.",
       related: ["algebra", "fracciones", "naturales"], minutes: 20 },
-    /* временная шпаргалка к рабочему листу 10.12 — уберётся, когда появятся подробные страницы */
-    { slug: "ficha-algebra", tema: "algebra", order: 9, dates: ["2026-12-10"], approx: true,
+    /* рабочий лист 10.12: одночлены, скобки, весы — подробные страницы по пунктам листа */
+    { slug: "monomios-suma-resta", tema: "algebra", order: 2, dates: ["2026-12-10"], approx: true,
+      title: "Подобные одночлены: складываем и вычитаем", es: "Monomios semejantes: suma y resta", val: "Monomis semblants: suma i resta",
+      blurb: "Какие одночлены можно складывать и вычитать, что вписать в серые рамки листа и как решать задания 8 и\u00a09.",
+      related: ["algebra", "enteros", "fracciones"], minutes: 20 },
+    { slug: "monomios-producto-division", tema: "algebra", order: 3, dates: ["2026-12-10"], approx: true,
+      title: "Умножение, деление и степень одночленов", es: "Producto, división y potencia de monomios", val: "Producte, divisió i potència de monomis",
+      blurb: "Три таблицы с листа: при умножении показатели складываем, при делении вычитаем, при возведении в степень умножаем. И готовые фразы для серых рамок.",
+      related: ["algebra", "potencias", "enteros"], minutes: 20 },
+    { slug: "parentesis-signos", tema: "algebra", order: 4, dates: ["2026-12-10"], approx: true,
+      title: "Раскрываем скобки: плюс и минус перед скобкой", es: "Eliminar paréntesis", val: "Eliminar parèntesis",
+      blurb: "Плюс перед скобкой — знаки внутри остаются. Минус — каждый знак меняется на противоположный. Задание 10 рабочего листа по шагам.",
+      related: ["algebra", "enteros", "naturales"], minutes: 20 },
+    { slug: "propiedad-distributiva", tema: "algebra", order: 5, dates: ["2026-12-10"], approx: true,
+      title: "Число перед скобкой: распределительное свойство", es: "Propiedad distributiva", val: "Propietat distributiva",
+      blurb: "Число перед скобкой умножают на каждое слагаемое: 2 · (3x − 2) = 6x − 4. С минусом, без точки и все пять пунктов задания 11.",
+      related: ["algebra", "multiplicacion", "enteros"], minutes: 15 },
+    { slug: "balanzas-ecuaciones", tema: "algebra", order: 6, dates: ["2026-12-10"], approx: true,
+      title: "Весы и уравнение: что лежит в коробке?", es: "Balanzas y ecuaciones", val: "Balances i equacions",
+      blurb: "Весы стоят ровно — это знак «=». Коробка — это x, светлый шар — +1, тёмный — −1. Узнаём, что лежит в коробке, и записываем весы уравнением.",
+      related: ["ecuaciones", "enteros", "algebra"], minutes: 20 },
+    /* временная шпаргалка к рабочему листу 10.12: ответы ко всем пунктам и ссылки на подробные страницы (order 2–6).
+       cheatsheet: true — это не объяснение: на главной и в меню её нет (там начало цепочки — order 2), она только в разделе */
+    { slug: "ficha-algebra", tema: "algebra", order: 9, dates: ["2026-12-10"], approx: true, cheatsheet: true,
       title: "Лист по алгебре: правила и ответы", es: "Monomios, paréntesis y balanzas", val: "Monomis, parèntesis i balances",
       blurb: "Шпаргалка к листу: что вписать в серые рамки, как складывать и умножать одночлены, раскрывать скобки и решать весы. Ответы ко всем пунктам.",
       related: ["algebra", "potencias", "ecuaciones"], minutes: 15 }

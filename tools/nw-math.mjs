@@ -13,11 +13,16 @@
   - длинная цепочка — звеньями по «=»: <span class="nw">a + b</span> <span class="nw">= c</span>;
     переносить можно только перед «=»;
   - знак препинания или кавычка вплотную к дроби («, (, ., ,, :, ;, », ?) — в тот же .nw;
+  - минус вплотную перед дробью (−3/2) и буквы вплотную после неё (3/4<var>xy</var>², одночлен с дробным
+    коэффициентом) — часть операнда: такая дробь попадает в .nw, даже если она одна. Склейка &#8288;
+    (U+2060) между минусом, дробью и буквами тоже понимается — так писали до этого правила;
   - старые .nw, внутри которых только математика, сначала снимаются и расставляются заново;
     .nw, вложенный в другой .nw, снимается (остаётся внешний); внутри оставшихся .nw ничего не меняется —
     повторный прогон ничего не добавляет;
-  - неразрывные пробелы (&nbsp;) во всём тексте, не только рядом с дробями: между числами вокруг знака
-    («3 · 3», «18 : 3», «10 − 4», «1² · 2») и между числом и единицей («5 cm», «0,92 g», «25 %», «0,07 €»).
+  - неразрывные пробелы (&nbsp;) во всём тексте, не только рядом с дробями: между операндами вокруг знака
+    («3 · 3», «18 : 3», «10 − 4», «1² · 2», «<var>x</var> − 1», «<var>a</var>² · <var>a</var>», «4 · (−3) + 5»,
+    «3<var>x</var> + (2<var>x</var> + 3)»; операнд-слово — не длиннее 3 латинских букв, «BALANZA 1 · BALANZA 2»
+    не склеивается) и между числом и единицей («5 cm», «0,92 g», «25 %», «0,07 €»).
     У «=» пробелы остаются обычными: длинная цепочка переносится только перед «=». Те же правила —
     в quiz.js для текста тестов;
   - комментарии <!-- -->, <script>, <style>, <svg>, <pre> не трогаются.
@@ -29,8 +34,12 @@ const SP = String.raw`(?:[ \t\n   ]|&nbsp;|&thinsp;|&#8239;)`;
 const UNIT = String.raw`(?:${SP}?(?:%|€|g\/cm³|kg\/m³|kg\/dm³|g\/ml|km\/h|kg|g|cm³|dm³|m³|cm²|m²|cm|dm|mm|km|m|l|ml|cl)(?![\p{L}\p{N}\/]))`;
 const NUM = String.raw`(?<![\p{L}\p{N}.,])[−-]?\d+(?:[.,]\d+)*[²³]?${UNIT}?(?![\p{L}\p{N}])`;
 const LETTER = String.raw`(?<![\p{L}\p{N}&#<\/])[a-zA-Z](?![\p{L}\p{N};])`;
-const VAR = String.raw`\d*<var>[^<]*</var>`;
-const CORE = String.raw`(?:${FRAC}|${VAR}|${NUM}|${LETTER}|\?|…)`;
+const WJ = String.raw`(?:&#8288;|\u2060)?`;
+const VARS = String.raw`(?:<var>[^<]*</var>[²³⁴]*)+`;
+const VAR = String.raw`\d*${VARS}`;
+/* дробь: минус вплотную слева (−3/2) и буквы вплотную справа (3/4<var>xy</var>²) — часть операнда */
+const FRAC_OPND = String.raw`(?:(?<![\p{L}\p{N}])−${WJ})?${FRAC}(?:${WJ}${VARS})?`;
+const CORE = String.raw`(?:${FRAC_OPND}|${VAR}|${NUM}|${LETTER}|\?|…)`;
 const PRE = String.raw`[«(]*`;
 const SUF = String.raw`\)*`;
 const OPND = String.raw`${PRE}${CORE}${SUF}`;
@@ -48,7 +57,7 @@ const LIMIT = 16;
 const textLen = (html) => html.replace(/<[^>]+>/g, "").replace(/&nbsp;|&thinsp;|&#8239;/g, " ").trim().length;
 function width(core) {
   const m = core.match(/<span class="n">((?:[^<]|<var>[^<]*<\/var>)*)<\/span><span class="d">((?:[^<]|<var>[^<]*<\/var>)*)<\/span>/);
-  if (m) return Math.max(textLen(m[1]), textLen(m[2])) + 1;
+  if (m) return Math.max(textLen(m[1]), textLen(m[2])) + 1 + textLen(core.replace(FRAC_RE, "").replace(/&#8288;|\u2060/g, ""));
   return textLen(core);
 }
 
@@ -91,7 +100,9 @@ function rewriteRun(s) {
   const opnds = items.filter((i) => i.kind === "opnd");
   const ops = items.filter((i) => i.kind === "op");
   if (!opnds.some((i) => FRAC_RE.test(i.core))) return s;
-  const glued = opnds.some((i) => FRAC_RE.test(i.core) && i.pre) || (endp && FRAC_RE.test(opnds[opnds.length - 1].core));
+  /* дробь с минусом или буквами вплотную — уже выражение: в .nw, даже если она одна */
+  const signed = opnds.some((i) => FRAC_RE.test(i.core) && i.core.replace(FRAC_RE, "") !== "");
+  const glued = signed || opnds.some((i) => FRAC_RE.test(i.core) && i.pre) || (endp && FRAC_RE.test(opnds[opnds.length - 1].core));
   if (!ops.length && !glued && !lead) return s;
   const total = opnds.reduce((a, i) => a + width(i.core) + i.pre.length + i.suf.length, 0) + ops.length * 2;
   const hasEq = ops.some((o) => o.sign === "=");
@@ -178,11 +189,10 @@ function unwrapNestedNw(html) {
   return out.join("");
 }
 
-/* Применить fn только к кускам вне элементов с классом nw (их содержимое — как есть). */
-function outsideNw(html, fn) {
+/* Где в html элементы с классом nw: [[начало, конец), …] (вложенные — внутри внешнего). */
+function nwRanges(html) {
   const OPEN = /<(span|b|i|em|strong)\b[^>]*\bclass="(?:[^"]*\s)?nw(?:\s[^"]*)?"[^>]*>/g;
-  let res = "";
-  let last = 0;
+  const out = [];
   for (let m = OPEN.exec(html); m; m = OPEN.exec(html)) {
     const tag = m[1];
     const re = new RegExp(`<${tag}\\b[^>]*>|</${tag}>`, "g");
@@ -194,26 +204,90 @@ function outsideNw(html, fn) {
       else depth++;
     }
     if (end < 0) break;
-    res += fn(html.slice(last, m.index)) + html.slice(m.index, end);
-    last = end;
+    out.push([m.index, end]);
     OPEN.lastIndex = end;
   }
+  return out;
+}
+
+/* Применить fn только к кускам вне элементов с классом nw (их содержимое — как есть). */
+function outsideNw(html, fn) {
+  let res = "";
+  let last = 0;
+  nwRanges(html).forEach(([a, z]) => {
+    res += fn(html.slice(last, a)) + html.slice(a, z);
+    last = z;
+  });
   return res + fn(html.slice(last));
 }
 
-/* Неразрывные пробелы в тексте (не внутри тегов): число — знак — число, число — единица. */
-const NB = "(?: |&nbsp;|\u00a0)";
-const GLUE_OP = new RegExp(String.raw`(\d[a-z]|[\d²³])${NB}([·:×+−])${NB}(?=\d)`, "g"); /* слева число или одночлен «6x» */
+/* Неразрывные пробелы в тексте (не внутри тегов): операнд — знак — операнд, число — единица. */
 const GLUE_UNIT = /(\d) (?=(?:cm|dm|mm|km|kg|ml|m|g|l)[²³]?(?![A-Za-zÀ-ɏЀ-ӿ])|%|€)/g;
-/* уже неразрывный пробел (&nbsp; или сам символ U+00A0) оставляем как есть, обычный — меняем на &nbsp; */
-const nb = (sp) => (sp === " " ? "&nbsp;" : sp);
+/* Знак между операндами — те же правила, что в quiz.js: слева цифра, степень ²³⁴…, «)», π или короткое
+   латинское слово (до 3 букв: x, ab, cm), справа цифра, «(», «−», π или такое же слово. Операнды ищем
+   в видимом тексте, сквозь строчные теги: «<var>x</var> − 1», «<var>a</var>² · <var>a</var>»,
+   «4 · (−3) + 5», «3<var>x</var> + (2<var>x</var> + 3)». Блочные теги (p, li, td, br…) разделяют текст. */
+const GLUE_SIGNS = "·:×+−";
+const GLUE_SUP = "¹²³⁰⁴⁵⁶⁷⁸⁹";
+const LAT = /[A-Za-z]/;
+const ANY_LETTER = /[A-Za-zÀ-ÖØ-öø-ɏЀ-ӿ]/;
+const INLINE_TAG = /^<\/?(?:var|sup|sub|b|i|em|strong|span|a|code|small|abbr|mark|u|s|q)\b/i;
+function shortWord(v, j, dir) {
+  let k = j;
+  while (k >= 0 && k < v.length && LAT.test(v[k])) k += dir;
+  return Math.abs(k - j) <= 3 && !ANY_LETTER.test(v[k] || "");
+}
+function opndLeft(v, j) {
+  const c = v[j] || "";
+  if (!c) return false;
+  if (/[0-9)π]/.test(c) || GLUE_SUP.includes(c)) return true;
+  return LAT.test(c) && shortWord(v, j, -1);
+}
+function opndRight(v, j) {
+  const c = v[j] || "";
+  if (!c) return false;
+  if (/[0-9(−π]/.test(c)) return true;
+  return LAT.test(c) && shortWord(v, j, 1);
+}
+function glueOps(html) {
+  if (!/[·:×+−]/.test(html)) return html;
+  /* видимый текст: v[k] — символ, at[k] — где он в html (кусок html и его начало) */
+  const v = [];
+  const at = [];
+  const re = /<[^>]*>|&[a-zA-Z#0-9]+;|[\s\S]/g;
+  for (let m = re.exec(html); m; m = re.exec(html)) {
+    const t = m[0];
+    if (t.length > 1 && t[0] === "<") {
+      if (!INLINE_TAG.test(t)) { v.push("\u0001"); at.push(null); }
+      continue;
+    }
+    if (t === "&#8288;" || t === "\u2060") continue; /* склейка нулевой ширины — прозрачна */
+    let ch = t;
+    if (t.length > 1) ch = t === "&nbsp;" ? "\u00a0" : t === "&minus;" ? "−" : "\u0002";
+    v.push(ch);
+    at.push({ i: m.index, s: t });
+  }
+  let fix = [];
+  for (let k = 2; k < v.length - 2; k++) {
+    if (!GLUE_SIGNS.includes(v[k])) continue;
+    if (!/[ \u00a0]/.test(v[k - 1]) || !/[ \u00a0]/.test(v[k + 1])) continue;
+    if (!opndLeft(v, k - 2) || !opndRight(v, k + 2)) continue;
+    fix.push({ op: at[k].i, sp: [k - 1, k + 1].filter((j) => at[j].s === " ").map((j) => at[j].i) });
+  }
+  if (!fix.length) return html;
+  /* внутри готовых .nw ничего не меняем: там и так не переносится. Знак внутри .nw — тоже: там звенья
+     расставлены нарочно («<span class="nw">a + b</span> <span class="nw">+ c</span>» — перенос перед «+») */
+  const inNw = nwRanges(html);
+  const free = (i) => !inNw.some((r) => i >= r[0] && i < r[1]);
+  fix = fix.filter((f) => free(f.op)).flatMap((f) => f.sp.filter(free));
+  fix.sort((a, b) => a - b);
+  let out = "";
+  let last = 0;
+  fix.forEach((i) => { out += html.slice(last, i) + "&nbsp;"; last = i + 1; });
+  return out + html.slice(last);
+}
 function glue(html) {
-  return html.split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p
-    .replace(GLUE_OP, (m, a, op) => {
-      const sps = m.slice(a.length).split(op);
-      return a + nb(sps[0]) + op + nb(sps[1]);
-    })
-    .replace(GLUE_UNIT, "$1&nbsp;"))).join("");
+  return glueOps(html).split(/(<[^>]*>)/).map((p, i) => (i % 2 ? p : p.replace(GLUE_UNIT, "$1&nbsp;"))).join("");
 }
 
 /* Обрабатывать только текст вне комментариев, script, style, svg, pre. nbspOnly — без .nw, только &nbsp;. */

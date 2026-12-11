@@ -3,7 +3,8 @@
   a) оглавление-чипы из section[id] > h2, липкое под верхней панелью;
      подпись чипа — data-toc у h2 (или у section), иначе текст h2;
   b) видео-заглушки .yt[data-yt] → iframe youtube-nocookie по нажатию;
-  c) отметка «прочитано» (долистал до «Проверь себя» / конца или прошёл тест);
+  c) отметка «прочитано» (долистал до «Проверь себя», видел бо́льшую часть страницы, или прошёл тест;
+     прыжок по оглавлению не в счёт);
   d) список других страниц этой же школьной темы в «Связанных уроках»;
   e) ссылка на якорь внутри свёрнутого <details> (details.more) раскрывает этот блок.
   Работает и без записи в реестре (assets/js/notebook.js).
@@ -234,27 +235,71 @@
     else toast("✓ Тема отмечена как прочитанная");
   }
 
+  /* «Прочитано» прокруткой: долистал до «Проверь себя» и по дороге видел бо́льшую часть страницы — не меньше
+     READ_SHARE высоты от первой секции до #proverka (считаем полосками по READ_BINS). Прыжок по оглавлению
+     или ссылке-якорю и плавная прокрутка после него не в счёт: одно нажатие на чип «Тест» страницу не отмечает.
+     Работает и без IntersectionObserver: обычный scroll, не чаще раза за кадр. */
+  const READ_BINS = 40;
+  const READ_SHARE = 0.6;
   function watchRead() {
     if (!slug) return;
-    if (App.Store.nb(slug).read) showReadChip();
+    if (App.Store.nb(slug).read) { showReadChip(); return; }
     const target = document.getElementById("proverka") || main.querySelector(".nb-pager") || main.lastElementChild;
     if (!target) return;
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) {
-          markRead();
-          io.disconnect();
-        }
-      });
-      io.observe(target);
-    } else {
-      window.addEventListener("scroll", function onScroll() {
-        if (target.getBoundingClientRect().top < window.innerHeight) {
-          markRead();
-          window.removeEventListener("scroll", onScroll);
-        }
-      }, { passive: true });
+    const first = main.querySelector("section[id]") || main.firstElementChild;
+    const seen = [];
+    for (let i = 0; i < READ_BINS; i++) seen.push(false);
+    let done = false;
+    let jumping = false;
+    let settle = 0;
+    function settleIn(ms) {
+      clearTimeout(settle);
+      settle = setTimeout(function () { jumping = false; }, ms);
     }
+    function jumpStart() {
+      jumping = true;
+      settleIn(400);
+    }
+    function sample(check) {
+      const y0 = first.getBoundingClientRect().top + window.scrollY;
+      const y1 = target.getBoundingClientRect().top + window.scrollY;
+      const h = y1 - y0;
+      if (h > 0) {
+        const a = (window.scrollY - y0) / h;
+        const b = (window.scrollY + window.innerHeight - y0) / h;
+        const to = Math.min(READ_BINS, Math.ceil(b * READ_BINS));
+        for (let i = Math.max(0, Math.floor(a * READ_BINS)); i < to; i++) seen[i] = true;
+      }
+      if (!check || target.getBoundingClientRect().top >= window.innerHeight) return;
+      const share = seen.filter(Boolean).length / READ_BINS;
+      if (h <= 0 || share >= READ_SHARE) {
+        done = true;
+        markRead();
+      }
+    }
+    let ticking = false;
+    window.addEventListener("scroll", function () {
+      if (done) return;
+      /* плавная прокрутка после прыжка идёт, пока приходят события; закончилась — снова считаем */
+      if (jumping) { settleIn(150); return; }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        if (!jumping && !done) sample(true);
+      });
+    }, { passive: true });
+    /* в фазе захвата: раньше, чем браузер начнёт прокрутку к якорю */
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest('a[href^="#"]')) jumpStart();
+    }, true);
+    window.addEventListener("hashchange", jumpStart);
+    /* палец, колесо или клавиша — это уже сам ученик листает (и браузер прерывает плавную прокрутку) */
+    ["touchstart", "wheel", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { jumping = false; clearTimeout(settle); }, { passive: true });
+    });
+    if (location.hash) jumpStart();
+    sample(false);
   }
 
   document.addEventListener("quizdone", function (e) {

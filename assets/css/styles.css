@@ -27,6 +27,10 @@
   --fill-light: 0.18;
   --fill-mid: 0.35;
   --fill-strong: 0.55;
+  /* «светлый» и «тёмный» предмет в рисунке (шары на весах): цвет один в обеих темах,
+     иначе в тёмной теме тёмный шар становится светлым пятном; контур — currentColor */
+  --ball-light: #fffdf8;
+  --ball-dark: #44403c;
   color-scheme: light dark;
   font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
 }
@@ -458,7 +462,11 @@ pre.divbox {
 .feedback.good { background: var(--good-bg); }
 .feedback.bad { background: var(--bad-bg); }
 .feedback.hint { background: var(--hint-bg); }
-.solution { white-space: pre-line; }
+/* решение — не жёлтое, как подсказка: фон карточки и зелёная рамка; у обоих метка сверху */
+.feedback.solution { background: var(--card); border: 2px solid var(--good-bg); white-space: pre-line; }
+.feedback > .lbl { display: block; font-size: 0.78em; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: normal; }
+.feedback.hint > .lbl { color: var(--hint); }
+.feedback.solution > .lbl { color: var(--good); }
 .gate {
   margin-top: 8px;
   color: var(--hint);
@@ -778,6 +786,9 @@ body[data-page="topic"] #content :is(p, li):not(.wrong, .right, .remind) { max-w
 /* Мелкие помощники для страниц раздела */
 /* не переносить внутри: «дробь + знак», «51 : 3» (рядом с inline-flex .frac &nbsp; не спасает) */
 .nw { white-space: nowrap; }
+/* степень в тестах раздела (quiz.js): обычные цифры шрифта, а не ⁴–⁹ — у Avenir Next их нет, они приходят
+   из другого шрифта, мелкие и жирнее; line-height 0 — строка с показателем не становится выше */
+sup.exp { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; top: -0.5em; }
 /* π: в Avenir Next она выглядит как русская «п» — берём шрифт с засечками */
 .pi { font-family: "Times New Roman", Times, Georgia, serif; font-size: 1.12em; line-height: 1; }
 /* ответ в рамке, как обводят в тетради */

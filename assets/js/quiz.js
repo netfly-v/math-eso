@@ -52,18 +52,52 @@
      Буквенные дроби с числом внизу (n/2, 2d/3) — тоже «этажами», буква в <var>, как на странице.
      Не трогаем: текст внутри <code> (так пишем, как вводить ответ: <code>3/2</code>), единицы
      (g/cm³, km/h: внизу буквы), даты 16/10/2026, десятичные 1,5/2. Поле ввода и сравнение ответов не меняются.
-     Неразрывные пробелы (как tools/nw-math.mjs) — на всех страницах, и в temas/ тоже: между числами вокруг
-     знака «3 · 3», «18 : 3» и между числом и единицей «5 cm», «0,92 g», «25 %». У «=» пробелы обычные:
-     длинная цепочка переносится только там.
+     Неразрывные пробелы (как tools/nw-math.mjs) — на всех страницах, и в temas/ тоже: между операндами вокруг
+     знака «3 · 3», «18 : 3», «4x + x», «a − (a − 7)» и между числом и единицей «5 cm», «0,92 g», «25 %».
+     У «=» пробелы обычные: длинная цепочка переносится только там.
      Без lookbehind в регулярках: старый Safari на iPad их не понимает. */
   const NB_MATH = !!document.body && document.body.dataset.page === "clase";
   const WORD = /[0-9A-Za-zÀ-ɏЀ-ӿ]/;
   const DIGIT = /[0-9]/;
   const FRAC_Y = /(\d*[a-z]|\d+|\?)\/(\d+|\?)/y;
-  const GLUE_OP = /(\d[a-z]|[\d²³])[ \u00a0]([·:×+−])[ \u00a0](?=\d)/g; /* слева число или одночлен «6x» */
   const GLUE_UNIT = /(\d) (?=(?:cm|dm|mm|km|kg|ml|m|g|l)[²³]?(?![A-Za-zÀ-ɏЀ-ӿ])|%|€)/g;
+  /* Знак между операндами: «3 · 3», «4x + x», «a − (a − 7)», «2 · (−3)», «x² + 1». Операнд слева — цифра,
+     степень ²³⁴…, «)», π или короткое латинское слово (до 3 букв: x, ab, cm); справа — цифра, «(», «−», π
+     или такое же короткое слово. Длинные слова («BALANZA 1 · BALANZA 2») не склеиваем. Те же правила —
+     в tools/nw-math.mjs и в проверке разрывов tools/check-site.mjs. */
+  const GLUE_SIGNS = "·:×+−";
+  const GLUE_SUP = "¹²³⁰⁴⁵⁶⁷⁸⁹";
+  const LAT = /[A-Za-z]/;
+  const ANY_LETTER = /[A-Za-zÀ-ÖØ-öø-ɏЀ-ӿ]/;
+  function shortWord(s, j, dir) {
+    let k = j;
+    while (k >= 0 && k < s.length && LAT.test(s[k])) k += dir;
+    return Math.abs(k - j) <= 3 && !ANY_LETTER.test(s[k] || "");
+  }
+  function opndLeft(s, j) {
+    const c = s[j] || "";
+    if (!c) return false;
+    if (/[0-9)π]/.test(c) || GLUE_SUP.indexOf(c) >= 0) return true;
+    return LAT.test(c) && shortWord(s, j, -1);
+  }
+  function opndRight(s, j) {
+    const c = s[j] || "";
+    if (!c) return false;
+    if (/[0-9(−π]/.test(c)) return true;
+    return LAT.test(c) && shortWord(s, j, 1);
+  }
+  function glueOps(s) {
+    if (!/[·:×+−]/.test(s)) return s;
+    const a = s.split("");
+    for (let i = 2; i < s.length - 2; i++) {
+      if (GLUE_SIGNS.indexOf(s[i]) < 0) continue;
+      if (!/[ \u00a0]/.test(s[i - 1]) || !/[ \u00a0]/.test(s[i + 1])) continue;
+      if (opndLeft(s, i - 2) && opndRight(s, i + 2)) { a[i - 1] = "\u00a0"; a[i + 1] = "\u00a0"; }
+    }
+    return a.join("");
+  }
   function glue(s) {
-    return s.replace(GLUE_OP, "$1\u00a0$2\u00a0").replace(GLUE_UNIT, "$1\u00a0");
+    return glueOps(s).replace(GLUE_UNIT, "$1\u00a0");
   }
   const NUM_Y = /\d+(?:[.,]\d+)*[²³]?/y;
   const UNIT_Y = /\s?(?:%|€|cm³|dm³|m³|cm²|m²|km|cm|dm|mm|kg|ml|m|g|l)/y;
@@ -239,6 +273,127 @@
     if (text) out.push(document.createTextNode(text));
     return out;
   }
+  /* ---------- Одночлены в тестах раздела «Из тетради» ----------
+     В вариантах «6a⁶b³ / 8a⁵b³ / 8a⁶b³» различается только показатель, а ⁴–⁹ в Avenir Next нарисованы другим
+     шрифтом и мелко. Поэтому в одночлене степень — <sup class="exp"> из обычных цифр, а буквы — <var>, как в тексте
+     страницы (буквы — только если сама страница пишет их в <var>). Одночлен: число впереди (необязательно) и до
+     3 латинских букв, у каждой может быть степень: 6a⁶b³, x², 2ab, m⁴n²p. Буквы без числа и степени — одночлен,
+     только если рядом знак (x + 3, (a − 7)) или это одна буква в русской фразе («перед x в ответе»).
+     Не трогаем: слова и испанские фразы («opera y simplifica», «el doble de n»), единицы (5 cm³), «c)» в начале
+     пункта, буквы в кавычках «de», текст в <code>, дроби и готовые <var>. */
+  const MONO_RUN = /[0-9A-Za-z⁰¹²³⁴⁵⁶⁷⁸⁹]+/g;
+  const MONO = /^(\d*)((?:[A-Za-z][⁰¹²³⁴⁵⁶⁷⁸⁹]*){1,3})$/;
+  const MONO_UNIT = /^(?:cm|dm|mm|km|kg|ml|cl|m|g|l|h|s)[²³]?$/;
+  const SUP_DIGIT = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  const MONO_OP = /[+−·:×=]/;
+  const PAGE_VAR = NB_MATH && !!document.querySelector("main var");
+  function nearChar(s, i, dir) {
+    let k = i;
+    while (k >= 0 && k < s.length && /[ \u00a0]/.test(s[k])) k += dir;
+    return s[k] || "";
+  }
+  /* соседнее слово (через пробелы и знаки препинания) — испанское или валенсийское: от 4 латинских букв
+     (menos, veces), с ударением (más) или короткое служебное (de, el, un). Тогда буква рядом — часть фразы
+     «el doble de n», «opera y simplifica». Соседние «my», «mx» — это одночлены, не слова. */
+  const ES_WORDS = /^(?:de|del|el|la|las|los|lo|en|es|un|una|al|con|por|que|se|su|més)$/i;
+  const LATIN_LETTER = /[A-Za-zÀ-ÖØ-öø-ɏ]/;
+  function spanishNear(s, i, dir) {
+    let k = i;
+    while (k >= 0 && k < s.length && /[ \u00a0,.;:!?«»"()]/.test(s[k])) k += dir;
+    let w = "";
+    while (k >= 0 && k < s.length && ANY_LETTER.test(s[k])) {
+      if (!LATIN_LETTER.test(s[k])) return false;
+      w = dir < 0 ? s[k] + w : w + s[k];
+      k += dir;
+    }
+    return !!w && (w.length >= 4 || /[^A-Za-z]/.test(w) || ES_WORDS.test(w));
+  }
+  /* скобка перед позицией i ещё не закрыта: «(x · x · x)» — это выражение, а не пункт «c)» */
+  function inParens(s, i) {
+    let d = 0;
+    for (let k = 0; k < i; k++) {
+      if (s[k] === "(") d += 1;
+      else if (s[k] === ")" && d > 0) d -= 1;
+    }
+    return d > 0;
+  }
+  function isMono(s, a, z, m) {
+    const before = s[a - 1] || "";
+    const after = s[z] || "";
+    if (ANY_LETTER.test(before) || ANY_LETTER.test(after) || /[\/'’]/.test(before) || /[\/'’]/.test(after)) return false;
+    const letters = m[2].replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, "");
+    const hasSup = letters.length !== m[2].length;
+    if (!m[1] && MONO_UNIT.test(m[2]) && /[0-9]/.test(nearChar(s, a - 1, -1))) return false; /* 5 cm³ */
+    if (m[1] || hasSup) return true;
+    if (letters.length === 1 && after === ")" && !inParens(s, a)) return false; /* «c) …» */
+    if (ES_WORDS.test(letters) || (letters.length > 1 && MONO_UNIT.test(letters))) return false; /* «de», «cm» */
+    const l = nearChar(s, a - 1, -1);
+    const r = nearChar(s, z, 1);
+    if (MONO_OP.test(l) || MONO_OP.test(r) || before === "(" || after === ")") return true;
+    if (before === "«" || after === "»" || before === "\"" || after === "\"") return false;
+    return /^[a-z]+$/.test(letters) && !spanishNear(s, a - 1, -1) && !spanishNear(s, z, 1);
+  }
+  function monoNodes(m, withVar) {
+    const out = [];
+    if (m[1]) out.push(document.createTextNode(m[1]));
+    m[2].replace(/([A-Za-z])([⁰¹²³⁴⁵⁶⁷⁸⁹]*)/g, function (_, ch, sup) {
+      if (withVar) {
+        const v = document.createElement("var");
+        v.textContent = ch;
+        out.push(v);
+      } else {
+        out.push(document.createTextNode(ch));
+      }
+      if (sup) {
+        const e = el("sup", "exp", null);
+        e.textContent = sup.split("").map(function (c) { return SUP_DIGIT[c]; }).join("");
+        out.push(e);
+      }
+      return "";
+    });
+    return out;
+  }
+  /* степень вне одночлена — «2³», «(2x³)³», «cm³»: тоже обычными цифрами, чтобы все показатели теста были одинаковыми */
+  function supNodes(tok) {
+    const out = [];
+    tok.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)|[^⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (part, sup) {
+      if (!sup) { out.push(document.createTextNode(part)); return ""; }
+      const e = el("sup", "exp", null);
+      e.textContent = sup.split("").map(function (c) { return SUP_DIGIT[c]; }).join("");
+      out.push(e);
+      return "";
+    });
+    return out;
+  }
+  function monomify(root) {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const list = [];
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+      if (t.parentElement && t.parentElement.closest("code, .frac, var, sup, svg")) continue;
+      if (/[A-Za-z⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(t.nodeValue)) list.push(t);
+    }
+    list.forEach(function (t) {
+      const s = t.nodeValue;
+      const parts = [];
+      let last = 0;
+      MONO_RUN.lastIndex = 0;
+      for (let r = MONO_RUN.exec(s); r; r = MONO_RUN.exec(s)) {
+        const m = MONO.exec(r[0]);
+        const hasSup = /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(r[0]);
+        const mono = !!m && isMono(s, r.index, r.index + r[0].length, m) && (PAGE_VAR || hasSup);
+        if (!mono && !hasSup) continue;
+        if (r.index > last) parts.push(document.createTextNode(s.slice(last, r.index)));
+        parts.push.apply(parts, mono ? monoNodes(m, PAGE_VAR) : supNodes(r[0]));
+        last = r.index + r[0].length;
+      }
+      if (!parts.length) return;
+      if (last < s.length) parts.push(document.createTextNode(s.slice(last)));
+      const frag = document.createDocumentFragment();
+      parts.forEach(function (n) { frag.appendChild(n); });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
   /* Применить к готовому элементу (вопрос, вариант, подсказка, решение). Вне clase/ — только неразрывные пробелы. */
   function fracify(root) {
     if (!root) return root;
@@ -259,6 +414,7 @@
       nodes.forEach(function (n) { frag.appendChild(n); });
       t.parentNode.replaceChild(frag, t);
     });
+    if (NB_MATH) monomify(root);
     return root;
   }
 
@@ -394,6 +550,7 @@
           let box = art.querySelector(".hintbox");
           if (!box) {
             box = fracify(el("div", "feedback hint hintbox", item.hint));
+            box.insertBefore(el("span", "lbl", "Подсказка"), box.firstChild);
             art.appendChild(box);
           }
         });
@@ -407,7 +564,9 @@
           st.resolved = true;
           let box = art.querySelector(".solution");
           if (!box) {
-            box = fracify(el("div", "feedback hint solution", item.solution));
+            /* своя рамка и метка: открытые одна под другой подсказка и готовый ответ не сливаются */
+            box = fracify(el("div", "feedback solution", item.solution));
+            box.insertBefore(el("span", "lbl", "Решение"), box.firstChild);
             art.appendChild(box);
           }
           finishMaybe();
